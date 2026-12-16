@@ -1,5 +1,8 @@
 # Historia zmian
 
+## 0.30.0 – 2026-12-17
+- Doktor roślin: po dotknięciu objawu ekran przewija się do porady.
+
 ## 0.29.0 – 2026-12-16
 - Przycisk instalacji apki na telefonie.
 

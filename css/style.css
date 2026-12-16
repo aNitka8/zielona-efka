@@ -119,3 +119,4 @@ main .folders a { display: flex; flex-direction: column; align-items: center; ga
 main .gallery a { text-decoration: none; color: var(--muted); text-align: center; min-width: 0; }
 .gallery img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; display: block; }
 label.btn { display: block; text-align: center; box-sizing: border-box; cursor: pointer; }
+.symptom { scroll-margin-top: 6rem; }

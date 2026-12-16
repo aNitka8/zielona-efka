@@ -253,12 +253,16 @@
   }
   function doctor() {
     var on = {}, out = h('div', {}), view = h('div', {}), note = h('p', { cls: 'muted' }), online = h('div', {});
-    var chips = h('div', { cls: 'chips wrap' }, ZE.problems.map(function (p) { return h('button', { 'data-k': p[0], onclick: function () { on[p[0]] = !on[p[0]]; draw(); } }, p[1]); }));
+    var chips = h('div', { cls: 'chips wrap' }, ZE.problems.map(function (p) { return h('button', { 'data-k': p[0], onclick: function () {
+      on[p[0]] = !on[p[0]]; draw();
+      /* porada jest pod przyciskami – przewiń do niej, żeby było widać, że przycisk zadziałał */
+      var card = out.querySelector('[data-p="' + p[0] + '"]'); if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } }, p[1]); }));
     function draw() {
       [].forEach.call(chips.children, function (b) { b.className = on[b.getAttribute('data-k')] ? 'on' : ''; });
       out.innerHTML = '';
       ZE.problems.filter(function (p) { return on[p[0]]; }).forEach(function (p) {
-        out.appendChild(h('div', { cls: 'card' }, h('h2', {}, p[1]), p[2].map(function (c, i) { return h('details', { open: i ? null : 'open' }, h('summary', {}, c[0]), h('p', {}, h('b', {}, 'Sprawdź: '), c[1]), h('p', {}, h('b', {}, 'Jak wyleczyć: '), c[2])); })));
+        out.appendChild(h('div', { cls: 'card symptom', 'data-p': p[0] }, h('h2', {}, p[1]), p[2].map(function (c, i) { return h('details', { open: i ? null : 'open' }, h('summary', {}, c[0]), h('p', {}, h('b', {}, 'Sprawdź: '), c[1]), h('p', {}, h('b', {}, 'Jak wyleczyć: '), c[2])); })));
       });
       if (out.firstChild) out.appendChild(h('div', { cls: 'card' }, h('h2', {}, '🌱 Jak odbudować roślinę'), h('ol', {}, ['Odstaw ją od innych roślin na 2 tygodnie.', 'Obetnij czystymi nożyczkami to, co zgniłe lub mocno chore. Nie wyrzucaj na kompost.', 'Postaw w jasnym miejscu bez ostrego słońca i przeciągu.', 'Podlewaj dopiero, gdy ziemia przeschnie. Nie nawoź, dopóki nie pojawi się nowy listek.', 'Obejrzyj co kilka dni i zrób zdjęcie, żeby porównać.', 'Gdy się nie da uratować – zetnij zdrowy pęd i ukorzeń go w wodzie (kaktus: obeschnięty odrost w suchej ziemi).'].map(function (t) { return h('li', {}, t); }))));
     }
@@ -268,7 +272,7 @@
       var f = colours(c); on = {}; f.forEach(function (k) { on[k] = true; });
       note.textContent = f.length ? 'Po kolorach na zdjęciu zaznaczyłam też możliwe objawy (liczy się również tło) – popraw, jeśli trzeba.' : 'Zaznacz poniżej, co widzisz na roślinie.'; draw();
       var who = h('div', {}), ill = h('div', {}); online.innerHTML = ''; online.appendChild(who); online.appendChild(ill); if (S.key) plantnet(c, who); diseases(c, ill);
-    }, 1000), view, online, note, h('h2', {}, 'Co widzisz na roślinie?'), chips, out);
+    }, 1000), view, online, note, h('h2', {}, 'Co widzisz na roślinie?'), h('p', { cls: 'muted' }, 'Dotknij objawu, a pokażę poradę.'), chips, out);
   }
 
   /* ===== Katalogi i moje rośliny ===== */
