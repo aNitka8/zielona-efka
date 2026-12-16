@@ -54,6 +54,15 @@
     return h('div', { cls: 'card' }, h('b', {}, '💡 Czy wiesz, że… '), t, h('div', {}, h('button', { cls: 'btn ghost', onclick: function () { i = (i + 1) % ZE.facts.length; t.textContent = ZE.facts[i]; } }, 'Jeszcze jedną')));
   }
 
+  function goodToKnow() {
+    return h('details', { cls: 'card know' }, h('summary', {}, '💡 Dobrze wiedzieć'),
+      h('p', {}, h('b', {}, '🌿 Rośliny i zwierzaki. '), 'Niektóre rośliny domowe szkodzą kotom i psom, na przykład lilia (dla kota bardzo groźna), difenbachia, gwiazda betlejemska i jemioła. Gdy pupil coś zje, od razu zadzwoń do weterynarza.'),
+      h('p', {}, h('b', {}, '🍄 Grzyby i zioła. '), 'Zdjęcie ani apka nie dają pewności. Nie jedz niczego, czego nie znasz na 100%. Grzyby pokaż grzyboznawcy w sanepidzie. Zioła potrafią kłócić się z lekami, więc zapytaj lekarza lub farmaceutę.'),
+      h('p', {}, h('b', {}, '🧘 Ćwiczenia i joga. '), 'Ruszaj się łagodnie, bez bólu. Przy chorobach serca, ciśnienia, stawów, kręgosłupa lub po operacji najpierw porozmawiaj z lekarzem. Ból w klatce, duszność albo zawroty głowy to znak, żeby przerwać.'),
+      h('p', {}, h('b', {}, '🆘 Nagły wypadek. '), 'Zatrucie, silny ból lub kłopoty z oddychaniem: dzwoń pod 112.'),
+      h('p', {}, h('b', {}, '📱 W telefonie. '), 'W menu przeglądarki wybierz „Dodaj do ekranu głównego”, a apka będzie jak zwykła aplikacja. Twoje rośliny i zestawy zapisują się tylko na tym urządzeniu. Rozpoznawanie ze zdjęcia wymaga internetu i wysyła zdjęcie do serwisu Pl@ntNet.'),
+      h('p', {}, h('b', {}, '📚 Skąd wiedza. '), 'Opisy i zdjęcia pochodzą m.in. z Wikipedii i iNaturalist, rozpoznawanie z Pl@ntNet. Porady to ogólna wiedza, nie sprawdzał ich specjalista, więc traktuj je jak życzliwą podpowiedź.'));
+  }
   /* ===== Start ===== */
   function todayCard() {
     var t = ZE.today(new Date());
@@ -75,6 +84,7 @@
       h('div', { cls: 'duo' }, [['#/moves', 'Butelki nad głowę', 1, 'Ćwiczenia dla lenia'], ['#/yoga', 'Drzewo', 2, 'Joga dla Boga']].map(function (t) { var pic = h('span', {}); pic.innerHTML = ZE.icon(t[1], t[2]); return h('a', { href: t[0] }, pic, t[3]); })),
       factCard(),
       h('div', { cls: 'card' }, h('b', {}, '📅 W tym miesiącu: '), ZE.months[new Date().getMonth()]),
+      goodToKnow(),
       h('p', { cls: 'sign' }, 'stworzone przez: aNitka ;)'));
   }
 

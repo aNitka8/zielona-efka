@@ -1,5 +1,8 @@
 # Historia zmian
 
+## 0.24.0 – 2026-12-16
+- Na stronie startowej „💡 Dobrze wiedzieć”.
+
 ## 0.23.0 – 2026-12-16
 - Na dole strony startowej podpis „stworzone przez: aNitka ;)”.
 
