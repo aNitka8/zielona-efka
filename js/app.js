@@ -71,8 +71,8 @@
     var thirsty = S.mine.filter(function (p) { return due(p) <= 0; });
     put(h('h1', {}, 'Czym zajmuje się dziś Efcia? 🌿'), todayCard(), h('div', { cls: 'row' }, q, mic(q, go), h('button', { cls: 'btn', 'aria-label': 'Szukaj', onclick: go }, '🔎')),
       thirsty.length ? item('#/mine', '💧', 'Czas podlać: ' + thirsty.length, thirsty.map(function (p) { return p.name; }).join(', ')) : null,
-      h('div', { cls: 'tiles' }, [['#/scan', '📷', 'Co to jest?'], ['#/doctor', '🩺', 'Doktor roślin'], ['#/mine', '🌺', 'Moje rośliny'], ['#/plants/k', '🌵', 'Kaktusy'], ['#/plants/d', '🌱', 'Doniczkowe'], ['#/herbs', '🌿', 'Zioła'], ['#/vinegar', '🍶', 'Octy'], ['#/nature/animals', '🐾', 'Zwierzątka'], ['#/nature/wild', '🌳', 'Przyroda']].map(function (t) { return h('a', { href: t[0] }, h('span', {}, t[1]), t[2]); })),
-      h('div', { cls: 'duo' }, [['#/moves', '🦥', 'Ćwiczenia dla lenia'], ['#/yoga', '🧘', 'Joga dla Boga']].map(function (t) { return h('a', { href: t[0] }, h('span', {}, t[1]), t[2]); })),
+      h('div', { cls: 'tiles' }, [['#/scan', '📷', 'Co to jest?'], ['#/doctor', '🩺', 'Doktor roślin'], ['#/mine', '🌺', 'Moje rośliny'], ['#/plants/k', '🌵', 'Kaktusy'], ['#/plants/d', '🌱', 'Doniczkowe'], ['#/herbs', '🌿', 'Zioła'], ['#/vinegar', '🍶', 'Octy'], ['#/nature/animals', '🐾', 'Zwierzątka'], ['#/nature/wild', '🌳', 'Przyroda'], ['#/mushrooms', '🍄', 'Grzyby']].map(function (t) { return h('a', { href: t[0] }, h('span', {}, t[1]), t[2]); })),
+      h('div', { cls: 'duo' }, [['#/moves', 'Butelki nad głowę', 1, 'Ćwiczenia dla lenia'], ['#/yoga', 'Drzewo', 2, 'Joga dla Boga']].map(function (t) { var pic = h('span', {}); pic.innerHTML = ZE.icon(t[1], t[2]); return h('a', { href: t[0] }, pic, t[3]); })),
       factCard(),
       h('div', { cls: 'card' }, h('b', {}, '📅 W tym miesiącu: '), ZE.months[new Date().getMonth()]));
   }
@@ -257,11 +257,43 @@
         if (save()) location.hash = '#/mine'; else S.mine.pop();
       } }, 'Zapisz (podlana dziś)'));
   }
+  /* karta rozwijana – treść i zdjęcie ładują się dopiero po otwarciu */
+  function fold(title, make, cls) {
+    var inside = h('div', {}), card = h('details', { cls: 'card' + (cls ? ' ' + cls : '') }, h('summary', {}, title), inside);
+    card.ontoggle = function () { if (card.open && !inside.firstChild) make().forEach(function (x) { if (x) inside.appendChild(x); }); };
+    return card;
+  }
+  var RATE = { j: ['Jadalny', '#2f8f5b'], o: ['Ostrożnie', '#b7791f'], n: ['Niejadalny', '#6b7280'], t: ['TRUJĄCY', '#c2410c'], s: ['ŚMIERTELNIE TRUJĄCY', '#9f1239'] };
+  function mushrooms() {
+    var chosen = '', q = h('input', { cls: 'inp', type: 'search', placeholder: 'Szukaj: kurka, muchomor…' }), box = h('div', {});
+    var chips = h('div', { cls: 'chips' }, [''].concat(Object.keys(RATE)).map(function (k) { return h('button', { cls: k ? '' : 'on', onclick: function (e) { chosen = k; [].forEach.call(chips.children, function (c) { c.className = ''; }); e.currentTarget.className = 'on'; draw(); } }, k ? RATE[k][0] : 'Wszystkie'); }));
+    function draw() {
+      box.innerHTML = '';
+      var list = ZE.mushrooms.filter(function (m) { return (!chosen || m[0] === chosen) && plain(m[1] + ' ' + m[2] + ' ' + m[3]).indexOf(plain(q.value)) >= 0; });
+      box.appendChild(h('p', { cls: 'muted' }, 'Grzybów: ' + list.length));
+      list.slice().sort(function (x, y) { return x[1].localeCompare(y[1], 'pl'); }).forEach(function (m) {
+        var r = RATE[m[0]], badge = h('em', { cls: 'badge' }, r[0]); badge.style.background = r[1];
+        var card = fold(m[1], function () {
+          return [h('p', { cls: 'muted' }, h('i', {}, m[2])), figure(m[2], m[1]), h('p', {}, m[3]), h('p', {}, '⚠️ ' + m[4]), about(m[2])];
+        }, 'mush');
+        card.firstChild.appendChild(badge); card.style.borderLeftColor = r[1];
+        box.appendChild(card);
+      });
+    }
+    q.oninput = draw; draw();
+    put(h('h1', {}, 'Grzyby'), h('div', { cls: 'card warn' }, h('b', {}, 'Nigdy nie jedz grzyba na podstawie zdjęcia ani tej apki. '), 'Zbiór pokaż grzyboznawcy – w sanepidzie sprawdzają za darmo. Po zatruciu od razu dzwoń 112.'), q, chips, box);
+  }
   function herbs() {
     var q = h('input', { cls: 'inp', type: 'search', placeholder: 'Zioło albo na co…' }), box = h('div', {});
     function draw() {
       box.innerHTML = '';
-      ZE.herbs.forEach(function (z) { if (plain(z.join(' ')).indexOf(plain(q.value)) < 0) return; box.appendChild(h('details', { cls: 'card' }, h('summary', {}, '🌿 ' + z[0] + ' – ' + z[2]), h('p', { cls: 'muted' }, h('i', {}, z[1])), figure(z[1], z[0]), h('p', {}, h('b', {}, 'Uprawa: '), z[3]), h('p', {}, h('b', {}, 'Suszenie i napar: '), z[4]), h('p', {}, '⚠️ ' + z[5]), about(z[1]), h('a', { href: '#/search/' + encodeURIComponent(z[1]) }, '📚 Zdjęcia i opis'))); });
+      var list = ZE.herbs.slice().sort(function (x, y) { return x[0].localeCompare(y[0], 'pl'); }).filter(function (z) { return plain(z.join(' ')).indexOf(plain(q.value)) >= 0; });
+      list.forEach(function (z) {
+        box.appendChild(fold('🌿 ' + z[0] + ' – ' + z[2], function () {
+          return [h('p', { cls: 'muted' }, h('i', {}, z[1])), figure(z[1], z[0]), h('p', {}, h('b', {}, 'Uprawa: '), z[3]), h('p', {}, h('b', {}, 'Suszenie i napar: '), z[4]), h('p', {}, '⚠️ ' + z[5]), about(z[1]), h('a', { href: '#/search/' + encodeURIComponent(z[1]) }, '📚 Zdjęcia i opis')];
+        }));
+      });
+      box.insertBefore(h('p', { cls: 'muted' }, 'Ziół: ' + list.length), box.firstChild);
     }
     q.oninput = draw; draw();
     put(h('h1', {}, 'Zioła'), h('p', { cls: 'muted' }, 'Zioła nie zastępują lekarza. Przy lekach, ciąży i chorobach najpierw zapytaj.'), q, box);
@@ -307,7 +339,7 @@
 
   /* ===== Ćwiczenia dla lenia ===== */
   var timer = null;
-  var SETS = { moves: { title: 'Ćwiczenia dla lenia 🦥', list: 'moves', key: 'moved' }, yoga: { title: 'Joga dla Boga 🧘', list: 'yoga', key: 'yoga' } };
+  var SETS = { moves: { title: 'Ćwiczenia dla lenia', list: 'moves', key: 'moved' }, yoga: { title: 'Joga dla Boga', list: 'yoga', key: 'yoga' } };
   function doneToday(k) { return (S[k] || {})[today()] || []; }
   function markDone(k, i) { S[k] = S[k] || {}; var d = S[k][today()] = doneToday(k); if (d.indexOf(i) < 0) d.push(i); save(); }
   function streak(k) { var n = 0, d = today(); if (!(S[k] || {})[d]) d--; while ((S[k] || {})[d]) { n++; d--; } return n; }
@@ -326,6 +358,9 @@
     if (window.speechSynthesis) speechSynthesis.cancel();
     [].forEach.call(document.querySelectorAll('button.on[data-t]'), function (x) { x.classList.remove('on'); x.textContent = x.getAttribute('data-t'); });
   }
+  var CHEERS = ['Brawo, Efka! 💪', 'Pięknie Ci poszło! ✨', 'Twoje ciało mówi: dziękuję! 💚', 'Jeszcze jedna do kolekcji! 🌟', 'Kaktusy biją brawo! 🌵'];
+  var BOOST = ['Nie musisz być idealna – wystarczy, że zaczniesz.', 'Pięć minut dla siebie to nie egoizm, to podlewanie.', 'Dziś trochę, jutro trochę – i nagle schody są łatwiejsze.', 'Twoje plecy czekały na to cały dzień.', 'Silna kobieta to nie ta, co dźwiga wszystko, tylko ta, co dba o siebie.',
+    'Włącz ulubioną piosenkę i zrób pierwsze ćwiczenie. Reszta pójdzie sama.', 'Rośliny podlewasz regularnie – teraz kolej na Ciebie.', 'Najtrudniej wstać z kanapy. Reszta to już z górki.', 'Każde powtórzenie to prezent dla Ciebie za dziesięć lat.', 'Nie porównuj się z nikim. Wczoraj zero, dziś jedno – to wygrana.'];
   function moveCard(set, i) {
     var m = ZE[set.list][i], done = doneToday(set.key).indexOf(i) >= 0;
     var label = '▶ Start (' + m[4] + ' s)';
@@ -343,7 +378,7 @@
           }
           return;
         }
-        clearInterval(timer); b.classList.remove('on'); b.textContent = '✅ Brawo! Jeszcze raz?'; markDone(set.key, i); say('Brawo! Koniec.'); if (navigator.vibrate) navigator.vibrate(300); toast('Zrobione! 🦥💪');
+        clearInterval(timer); b.classList.remove('on'); b.textContent = '✅ Brawo! Jeszcze raz?'; markDone(set.key, i); say('Brawo! Koniec.');  if (navigator.vibrate) navigator.vibrate(300); toast(CHEERS[Math.floor(Math.random() * CHEERS.length)]);
       }
       timer = setInterval(tick, 250); tick();
     }
@@ -359,7 +394,8 @@
       count(); lead = setInterval(count, 1500);
     };
     var pic = h('div', { cls: 'pic' }); pic.innerHTML = ZE.draw(m[2]);
-    return h('div', { cls: 'card' }, h('b', {}, m[1] + ' ' + m[2] + (done ? ' ✅' : '')), h('div', { cls: 'muted' }, m[0]), pic, h('p', {}, m[3]), b);
+    var ico = h('span', {}); ico.innerHTML = ZE.icon(m[2], i);
+    return h('div', { cls: 'card move' }, h('div', { cls: 'mhead' }, ico, h('div', {}, h('b', {}, m[2] + (done ? ' ✅' : '')), h('div', { cls: 'muted' }, m[0]))), pic, h('p', {}, m[3]), b);
   }
   function voiceLabel() { return S.mute ? '🔇 Głos wyłączony' : '🔊 Głos włączony'; }
   function practice(id, place) {
@@ -367,7 +403,7 @@
     var places = all.map(function (m) { return m[0]; }).filter(function (x, i, a) { return a.indexOf(x) === i; });
     var start = today() % all.length, daily = [0, 1, 2, 3, 4].map(function (k) { return (start + k * Math.floor(all.length / 5)) % all.length; });
     var list = all.map(function (m, i) { return i; }).filter(function (i) { return place ? all[i][0] === place : daily.indexOf(i) >= 0; });
-    put(h('h1', {}, set.title), h('p', {}, 'Dziś zrobione: ', h('b', {}, doneToday(set.key).length), ' · dni z rzędu: ', h('b', {}, streak(set.key))),
+    put(h('h1', {}, set.title), h('div', { cls: 'boost' }, BOOST[(today() + (id === 'yoga' ? 5 : 0)) % BOOST.length]), h('p', {}, 'Dziś zrobione: ', h('b', {}, doneToday(set.key).length), ' · dni z rzędu: ', h('b', {}, streak(set.key))),
       h('div', { cls: 'chips' }, [''].concat(places).map(function (x) { return h('button', { cls: x === place ? 'on' : '', onclick: function () { location.hash = '#/' + id + (x ? '/' + encodeURIComponent(x) : ''); } }, x || 'Zestaw na dziś'); })),
       h('button', { cls: 'btn ghost', onclick: function (e) { S.mute = !S.mute; save(); stopAll(); e.currentTarget.textContent = voiceLabel(); } }, voiceLabel()),
       list.map(function (i) { return moveCard(set, i); }),
@@ -379,7 +415,7 @@
   function route() {
     stopAll();
     var p = location.hash.slice(2).split('/'), r = p[0] || 'home', a = p[1] ? decodeURIComponent(p[1]) : '';
-    var pages = { home: home, search: search, taxon: taxon, scan: scan, settings: settings, doctor: doctor, plants: plants, care: care, mine: mine, add: add, herbs: herbs, vinegar: vinegar, nature: nature, org: org, moves: moves, yoga: yoga };
+    var pages = { home: home, search: search, taxon: taxon, scan: scan, settings: settings, doctor: doctor, plants: plants, care: care, mine: mine, add: add, herbs: herbs, mushrooms: mushrooms, vinegar: vinegar, nature: nature, org: org, moves: moves, yoga: yoga };
     (pages[r] || home)(a);
     [].forEach.call(document.querySelectorAll('.tabs a'), function (t) { t.classList.toggle('on', t.getAttribute('data-t') === r); });
     window.scrollTo(0, 0);

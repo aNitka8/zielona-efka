@@ -1,5 +1,10 @@
 # Historia zmian
 
+## v0.9.0 (2026-12-16)
+- Nowy dział Grzyby (jadalne, niejadalne, trujące) z ostrzeżeniami.
+- Dużo więcej ziół.
+- Nowe rysunki i ikonki ćwiczeń i jogi, 20 nowych ćwiczeń i 14 pozycji jogi, hasła zachęcające.
+
 ## v0.8.0 (2026-12-16)
 - Na stronie startowej „dzień dzisiejszy”: święta, imieniny, przysłowie i porada dnia (codziennie inne).
 
