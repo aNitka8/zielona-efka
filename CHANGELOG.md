@@ -1,5 +1,8 @@
 # Historia zmian
 
+## 0.22.0 – 2026-12-16
+- Postać dokładnie jak w próbce B, łagodniejsza animacja.
+
 ## 0.21.0 – 2026-12-16
 - Postać zgodna z wybraną próbką B (smukła sylwetka z koczkiem), bardziej kolorowa.
 

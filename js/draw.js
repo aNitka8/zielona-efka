@@ -74,7 +74,7 @@
 
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* płynny ruch: chwila na starcie, przejście, chwila w pozycji, powrót */
-  var TIME = ' keyTimes="0;.15;.45;.7;1" dur="4.2s" repeatCount="indefinite"/>';
+  var TIME = ' calcMode="spline" keySplines="0 0 1 1;.42 0 .58 1;0 0 1 1;.42 0 .58 1" keyTimes="0;.12;.47;.65;1" dur="5s" repeatCount="indefinite"/>';
   function anim(attr, a, b) { return still || a === b ? '' : '<animate attributeName="' + attr + '" values="' + [a, a, b, b, a].join(';') + '"' + TIME; }
   function r1(n) { return Math.round(n * 10) / 10; }
   function xy(s) { var p = s.split(','); return [+p[0], +p[1]]; }
@@ -95,12 +95,9 @@
     var mv = still || A === B ? '' : '<animateTransform attributeName="transform" type="translate" values="' + [A, A, B, B, A].join(';') + '"' + TIME;
     return '<g transform="translate(' + A + ')">' + mv + inner + '</g>';
   }
-  /* smukła sylwetka z koczkiem (styl B wybrany przez Anitę) */
+  /* smukła biała sylwetka z koczkiem – dokładnie jak próbka B wybrana przez Anitę */
   function head(P, Q) {
-    var dx = P[0][0] - P[1][0], dy = P[0][1] - P[1][1], l = Math.sqrt(dx * dx + dy * dy) || 1;
-    /* koczek po przeciwnej stronie niż twarz, u góry głowy */
-    var bun = l && Math.abs(dx) > Math.abs(dy) ? [dx > 0 ? 6 : -6, -7] : [-7.5, -5.5];
-    return moving(P[0], Q[0], '<circle cx="' + bun[0] + '" cy="' + bun[1] + '" r="5" fill="#6a2c91"/><circle r="8.8" fill="#ffc9a0"/><path d="M-8.8 1C-10-12 8-13 8.6-2C3-6-5-5-8.8 1Z" fill="#6a2c91"/>');
+    return moving(P[0], Q[0], '<circle r="8.5" fill="#fff"/><circle cx="-8" cy="-5" r="5" fill="#fff"/>');
   }
   var seq = 0;
   /* frame: 1 = sam początek, 2 = sam ruch, brak = animacja; view = wycinek obrazka */
@@ -112,20 +109,18 @@
     function arm(el, ha, color) {
       return seg(SH[0], P[el], SH[1], Q[el], 4, 3, color) + s(el, ha, 3, 2, color);
     }
-    function leg(kn, ft, color, shoe) {
-      return s(2, kn, 6.5, 4, color) + s(kn, ft, 4, 2.2, color) + moving(P[ft], Q[ft], '<ellipse cx="2" cy="0" rx="5" ry="2.8" fill="' + shoe + '"/>');
-    }
+    function leg(kn, ft, color) { return s(2, kn, 6.5, 4, color) + s(kn, ft, 4, 2.2, color); }
     function weight(i) {
       if (props.indexOf('bottles') >= 0) return moving(P[i], Q[i], '<rect x="-3.5" y="-10" width="7" height="14" rx="2.5" fill="#7dd3fc"/><rect x="-1.8" y="-13" width="3.6" height="3.5" fill="#2563eb"/>');
       return props.indexOf('weights') >= 0 ? moving(P[i], Q[i], '<rect x="-7" y="-1.5" width="14" height="3" fill="#e2e8f0"/><rect x="-9" y="-6" width="4.5" height="12" rx="2" fill="#ffd166"/><rect x="4.5" y="-6" width="4.5" height="12" rx="2" fill="#ffd166"/>') : '';
     }
     return '<svg viewBox="' + (view || '0 0 200 130') + '" role="img" aria-label="Rysunek: ' + name + '">' +
-      '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#155e6b"/><stop offset="1" stop-color="#2a9d74"/></linearGradient></defs>' +
-      '<rect x="-60" y="-60" width="320" height="250" fill="url(#' + id + ')"/><circle cx="50" cy="40" r="30" fill="#fff" opacity=".07"/><circle cx="160" cy="80" r="42" fill="#fff" opacity=".06"/><rect x="-60" y="119" width="320" height="70" fill="#0d3f3a" opacity=".45"/>' +
+      '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12454f"/><stop offset="1" stop-color="#1f7a5a"/></linearGradient></defs>' +
+      '<rect x="-60" y="-60" width="320" height="250" fill="url(#' + id + ')"/><ellipse cx="100" cy="119" rx="74" ry="4" fill="#000" opacity=".25"/>' +
       props.map(function (k) { return k === 'pillow' || k === 'bottles' || k === 'weights' || k === 'band' ? '' : ZE.props[k] || ''; }).join('') +
-      arm(5, 6, '#e8a27a') + leg(9, 10, '#8fd3bd', '#e8637a') +
-      seg(SH[0], P[2], SH[1], Q[2], 7.5, 5.8, '#ffd166') +
-      leg(7, 8, '#ffffff', '#ff7a8a') + head(P, Q) + arm(3, 4, '#ffc9a0') +
+      arm(5, 6, '#8fd3bd') + leg(9, 10, '#8fd3bd') +
+      seg(SH[0], P[2], SH[1], Q[2], 7.5, 5.5, '#fff') +
+      leg(7, 8, '#fff') + head(P, Q) + arm(3, 4, '#ffd166') +
       (props.indexOf('band') >= 0 ? seg(P[4], P[6], Q[4], Q[6], 1.6, 1.6, '#ffd166') : '') + weight(4) + weight(6) + (props.indexOf('pillow') >= 0 ? ZE.props.pillow : '') + '</svg>';
   };
   /* jeden duży ruszający się obrazek; przy wyłączonych animacjach w systemie – start i ruch */
