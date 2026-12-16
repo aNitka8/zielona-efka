@@ -1,5 +1,8 @@
 # Historia zmian
 
+## v0.17.0 (2026-12-16)
+- Spokojniejszy głos i łagodne słowa; relaksujące tło (muzyka, śpiew kosa, drozda i słowika – nagrania CC0 z iNaturalist) w ćwiczeniach i jodze.
+
 ## v0.16.4 (2026-12-16)
 - Poprawiony wybór głosu: apka naprawdę wybiera damski.
 

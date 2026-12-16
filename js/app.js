@@ -490,18 +490,18 @@
     function end() { if (ended) return; ended = true; clearTimeout(guard); if (done) done(); }
     if (S.mute || !window.speechSynthesis) { if (done) setTimeout(end, 800); return; }
     speechSynthesis.cancel();
-    var u = new SpeechSynthesisUtterance(text), v = voice(); u.lang = 'pl-PL'; u.rate = .92; u.pitch = v && who(v) < 0 ? 1.6 : 1.1;
+    var calm = text.replace(/!/g, '.').replace(/\. /g, '.  '), u = new SpeechSynthesisUtterance(calm), v = voice(); u.lang = 'pl-PL'; u.rate = .8; u.volume = .85; u.pitch = v && who(v) < 0 ? 1.4 : 1;
     if (v) u.voice = v;
-    if (done) { var id = ++speaking; u.onend = u.onerror = function () { if (id === speaking) end(); }; guard = setTimeout(function () { if (id === speaking) end(); }, 3000 + text.length * 110); }
+    if (done) { var id = ++speaking; u.onend = u.onerror = function () { if (id === speaking) end(); }; guard = setTimeout(function () { if (id === speaking) end(); }, 4000 + text.length * 140); }
     speechSynthesis.speak(u);
   }
   var speaking = 0;
   if (window.speechSynthesis) speechSynthesis.getVoices();
-  var SOFT = ['Świetnie Ci idzie.', 'Pięknie, oddychaj spokojnie.', 'Jesteś wspaniała, tak trzymaj.', 'Bardzo dobrze, jeszcze troszeczkę.', 'Robisz to dla siebie. Brawo.'];
+  var SOFT = ['Oddychaj spokojnie.', 'Pięknie. Delikatnie, bez pośpiechu.', 'Jesteś we właściwym miejscu.', 'Rozluźnij ramiona. Dobrze Ci idzie.', 'Ten czas jest tylko dla Ciebie.', 'Czujesz, jak ciało budzi się do życia.', 'Każdy ruch Cię wzmacnia.'];
   function soft() { return SOFT[Math.floor(Math.random() * SOFT.length)]; }
   var NUMS = ['', 'jeden', 'dwa', 'trzy', 'cztery', 'pięć', 'sześć', 'siedem', 'osiem', 'dziewięć', 'dziesięć'];
   function stopAll() {
-    clearInterval(timer); clearInterval(lead); speaking++;
+    clearInterval(timer); clearInterval(lead); speaking++; ZE.ambient.stop();
     if (window.speechSynthesis) speechSynthesis.cancel();
     [].forEach.call(document.querySelectorAll('button.on[data-t]'), function (x) { x.classList.remove('on'); x.textContent = x.getAttribute('data-t'); });
   }
@@ -558,13 +558,14 @@
           }
           return;
         }
-        clearInterval(timer); b.classList.remove('on'); b.textContent = '✅ Brawo! Jeszcze raz?'; markDone(set.key, i); say('Brawo, kochana! Zrobione. ' + soft());  if (navigator.vibrate) navigator.vibrate(300); toast(CHEERS[Math.floor(Math.random() * CHEERS.length)]);
+        clearInterval(timer); b.classList.remove('on'); b.textContent = '✅ Brawo! Jeszcze raz?'; markDone(set.key, i); say('Zrobione. Pięknie o siebie dbasz.', function () { ZE.ambient.stop(); });  if (navigator.vibrate) navigator.vibrate(300); toast(CHEERS[Math.floor(Math.random() * CHEERS.length)]);
       }
       timer = setInterval(tick, 250); tick();
     }
     b.onclick = function () {
       var running = b.classList.contains('on'); stopAll();
       if (running) return;
+      ZE.ambient.start(S.amb || 'both');
       b.classList.add('on'); b.setAttribute('data-t', label);
       b.textContent = '⏸ Posłuchaj, co robić…';
       var mine = ++speaking;
@@ -573,7 +574,7 @@
         var n = 3;
         function count() {
           if (n > 0) { b.textContent = '⏸ Przygotuj się… ' + n; say(NUMS[n]); n--; return; }
-          clearInterval(lead); say('Zaczynamy!'); run();
+          clearInterval(lead); say('Zacznijmy, spokojnie.'); run();
         }
         count(); lead = setInterval(count, 1500);
       }
@@ -593,6 +594,11 @@
     fill(); if (window.speechSynthesis) speechSynthesis.onvoiceschanged = fill;
     return h('details', { cls: 'pick' }, h('summary', {}, '🎙 Wybierz głos'), sel, h('button', { cls: 'btn ghost', onclick: function () { say('Cześć! Świetnie, że jesteś. Zaczniemy spokojnie.'); } }, '▶ Posłuchaj'));
   }
+  function ambientChoice() {
+    var sel = h('select', { cls: 'inp', 'aria-label': 'Tło', onchange: function () { S.amb = sel.value; save(); ZE.ambient.stop(); } },
+      [['both', '🎶 Muzyka i ptaki'], ['birds', '🐦 Same ptaki'], ['music', '🎵 Sama muzyka'], ['off', '🔕 Bez tła']].map(function (o) { var x = h('option', { value: o[0] }, o[1]); if ((S.amb || 'both') === o[0]) x.selected = true; return x; }));
+    return h('details', { cls: 'pick' }, h('summary', {}, '🌿 Relaksujące tło'), sel, h('button', { cls: 'btn ghost', onclick: function () { ZE.ambient.start(S.amb || 'both'); } }, '▶ Posłuchaj'), h('button', { cls: 'btn ghost', onclick: function () { ZE.ambient.stop(); } }, '⏹ Cisza'));
+  }
   function practice(id, place) {
     var set = SETS[id], all = ZE[set.list];
     var places = all.map(function (m) { return m[0]; }).filter(function (x, i, a) { return a.indexOf(x) === i; });
@@ -603,7 +609,7 @@
       h('div', { cls: 'chips' }, [''].concat(places).map(function (x) { return h('button', { cls: x === place ? 'on' : '', onclick: function () { location.hash = '#/' + id + (x ? '/' + encodeURIComponent(x) : ''); } }, x || 'Zestaw na dziś'); })),
       h('div', { cls: 'row' }, h('a', { cls: 'btn', href: '#/mysets' }, '❤️ Moje zestawy'),
         h('button', { cls: 'btn ghost', onclick: function (e) { S.mute = !S.mute; save(); stopAll(); e.currentTarget.textContent = voiceLabel(); } }, voiceLabel())),
-      voiceChoice(),
+      voiceChoice(), ambientChoice(),
       list.map(function (i) { return moveCard(set, i); }),
       h('div', { cls: 'card warn' }, 'Ćwicz spokojnie, bez bólu. Przy bólu, zawrotach głowy lub duszności przerwij. Jeśli masz kłopoty ze zdrowiem albo jesteś w ciąży, najpierw zapytaj lekarza.'));
   }
@@ -630,7 +636,7 @@
     if (!pr) return moves('');
     var steps = pr[2].map(exercise).filter(Boolean); if (!steps.length) return mySets();
     var box = h('div', {}), k = 0, left = 0, rest = true, paused = false;
-    var go = h('button', { cls: 'btn block', onclick: function () { clearInterval(timer); show(true); tick(); timer = setInterval(tick, 1000); } }, '▶ Zaczynamy');
+    var go = h('button', { cls: 'btn block', onclick: function () { clearInterval(timer); ZE.ambient.start(S.amb || 'both'); show(true); tick(); timer = setInterval(tick, 1000); } }, '▶ Zaczynamy');
     var time = h('div', { cls: 'bigtime' }), pause = h('button', { cls: 'btn ghost', onclick: function () { paused = !paused; pause.textContent = paused ? '▶ Dalej' : '⏸ Pauza'; if (paused && window.speechSynthesis) speechSynthesis.cancel(); } }, '⏸ Pauza');
     function show(start) {
       var m = steps[k], pic = h('div', { cls: 'pic' }); pic.innerHTML = ZE.draw(m[2]);
@@ -641,7 +647,7 @@
     }
     function next() {
       if (++k >= steps.length) {
-        clearInterval(timer); box.innerHTML = ''; box.appendChild(h('div', { cls: 'boost' }, 'Cały trening zrobiony! Brawo, Efka! 🏆')); say('Brawo, kochana! Cały trening za Tobą. Jestem z Ciebie dumna.');
+        clearInterval(timer); box.innerHTML = ''; box.appendChild(h('div', { cls: 'boost' }, 'Cały trening zrobiony! Brawo, Efka! 🏆')); say('Cały trening za Tobą. Weź głęboki oddech. Jestem z Ciebie dumna.', function () { ZE.ambient.stop(); });
         steps.forEach(function (m) { var k2 = ZE.moves.indexOf(m); if (k2 >= 0) markDone('moved', k2); else markDone('yoga', ZE.yoga.indexOf(m)); }); return;
       }
       show(true);
@@ -649,7 +655,7 @@
     function tick() {
       if (paused) return;
       time.textContent = (rest ? 'Za chwilę: ' : 'Ćwicz: ') + left + ' s';
-      if (left <= 0) { if (rest) { rest = false; left = steps[k][4]; say('Zaczynamy!'); } else next(); return; }
+      if (left <= 0) { if (rest) { rest = false; left = steps[k][4]; say('Zacznijmy, spokojnie.'); } else next(); return; }
       if (left <= 3) say(NUMS[left]); else if (!rest && left % 20 === 0 && left !== steps[k][4]) say('Jeszcze ' + left + ' sekund');
       left--;
     }
