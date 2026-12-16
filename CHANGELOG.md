@@ -1,5 +1,8 @@
 # Historia zmian
 
+## v0.4.1
+- Joga ma nową nazwę: „Joga dla szukających wymówki”.
+
 ## v0.4.0
 - Joga dla leniwych; dwa kwadratowe kafelki na start.
 
