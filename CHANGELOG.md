@@ -1,5 +1,8 @@
 # Historia zmian
 
+## v0.12.0 (2026-12-16)
+- Nowa, nowocześniejsza ikona z kaktusem; nagłówek z logo Home PROJEKT.
+
 ## v0.11.0 (2026-12-16)
 - Moje zestawy ćwiczeń (ulubione, dni tygodnia, własne) i trening z zestawu.
 - Łagodny damski głos z zachętami, czyta instrukcję; wybór głosu.

@@ -89,3 +89,8 @@ main .programs a { display: block; background: linear-gradient(135deg, #0f766e, 
 .pick { margin-top: .5rem; font-size: .9rem; }
 .pick summary { cursor: pointer; font-weight: 700; color: #2f8f5b; }
 .setrow { display: flex; justify-content: space-between; align-items: center; gap: .5rem; border-top: 1px solid var(--line); padding: .2rem 0; }
+.logo img { width: 52px; height: 52px; border-radius: 15px; box-shadow: 0 3px 10px rgba(0,0,0,.28); }
+.logo small { display: block; white-space: nowrap; }
+.logo small i { font-size: 1.45rem; color: #ffd54a; }
+.logo small em { font-style: normal; font-weight: 800; font-size: .82rem; letter-spacing: .14em; }
+@media (max-width: 360px) { .logo small { font-size: .62rem; } .logo img { width: 44px; height: 44px; } }
