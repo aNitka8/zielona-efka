@@ -199,21 +199,54 @@
     if (y / all > 0.12) found.push('yellow'); if (b / all > 0.12) found.push('brown'); if (p / all > 0.4) found.push('pale');
     return found;
   }
+  /* choroby ze zdjęcia: Pl@ntNet (darmowy klucz), a bez klucza – wyszukanie zdjęciem w Google */
+  function diseases(canvas, out) {
+    if (!S.key) { out.innerHTML = ''; out.appendChild(h('div', { cls: 'card warn' }, 'Żeby apka sama rozpoznawała chorobę ze zdjęcia, potrzebny jest darmowy klucz Pl@ntNet – raz wpisany w ', h('a', { href: '#/settings' }, 'Ustawieniach'), '. Bez niego użyj przycisku „Wyszukaj to zdjęcie w internecie”.')); return; }
+    out.textContent = 'Sprawdzam zdjęcie w internecie…';
+    canvas.toBlob(function (blob) {
+      var f = new FormData(); f.append('organs', 'auto'); f.append('images', blob, 'foto.jpg');
+      fetch('https://my-api.plantnet.org/v2/diseases/identify?lang=pl&nb-results=4&include-related-images=true&api-key=' + encodeURIComponent(S.key), { method: 'POST', body: f })
+        .then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (d) {
+          out.innerHTML = '';
+          out.appendChild(h('h2', {}, 'Co to może być'));
+          (d.results || []).slice(0, 4).forEach(function (r) {
+            var name = r.description || r.label || r.name, pic = r.images && r.images[0], src = pic && pic.url && (pic.url.m || pic.url.s), more = h('p', {});
+            var card = h('div', { cls: 'card' }, h('b', {}, name + (r.score ? ' – ' + Math.round(r.score * 100) + '%' : '')), src ? h('img', { cls: 'big', src: src, alt: name }) : null, src && pic.author ? h('p', { cls: 'muted' }, 'Zdjęcie przykładowe: ' + pic.author) : null, more,
+              h('a', { cls: 'btn block', href: 'https://www.google.com/search?q=' + encodeURIComponent(name + ' roślina jak leczyć zwalczanie'), target: '_blank', rel: 'noopener' }, '💊 Jak to leczyć (internet)'));
+            out.appendChild(card);
+            wiki(name.split(' – ')[0]).then(function (w) { more.textContent = w.extract.split('\n==')[0].slice(0, 500) + '… (Wikipedia)'; }).catch(function () {});
+          });
+          if (!out.querySelector('.card')) out.appendChild(h('div', { cls: 'card' }, 'Nie widzę na zdjęciu znanej choroby. Zrób ostre zdjęcie chorego liścia z bliska.'));
+        }).catch(function (s) { out.textContent = s === 404 ? 'Nie widzę na zdjęciu znanej mi choroby (ta usługa zna głównie rośliny uprawne). Zobacz objawy poniżej albo wyszukaj zdjęcie w internecie.' : s === 401 || s === 403 ? 'Klucz Pl@ntNet nie działa – sprawdź go w Ustawieniach.' : s === 429 ? 'Dzisiejszy darmowy limit się skończył.' : 'Nie udało się połączyć. Potrzebny jest internet.'; });
+    }, 'image/jpeg', 0.9);
+  }
+  /* telefon: „Udostępnij” zdjęcie do Obiektywu Google; komputer: otwiera Obiektyw */
+  function webSearch(canvas) {
+    canvas.toBlob(function (blob) {
+      var file = new File([blob], 'chora-roslina.jpg', { type: 'image/jpeg' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file], text: 'Co dolega tej roślinie?' }).catch(function () {}); return; }
+      var link = h('a', { href: URL.createObjectURL(blob), download: 'chora-roslina.jpg' }); document.body.appendChild(link); link.click(); link.remove();
+      window.open('https://lens.google.com/', '_blank', 'noopener'); toast('Zdjęcie zapisane – dodaj je w Obiektywie Google.');
+    }, 'image/jpeg', 0.9);
+  }
   function doctor() {
-    var on = {}, out = h('div', {}), view = h('div', {}), note = h('p', { cls: 'muted' });
-    var chips = h('div', { cls: 'chips' }, ZE.problems.map(function (p) { return h('button', { 'data-k': p[0], onclick: function () { on[p[0]] = !on[p[0]]; draw(); } }, p[1]); }));
+    var on = {}, out = h('div', {}), view = h('div', {}), note = h('p', { cls: 'muted' }), online = h('div', {});
+    var chips = h('div', { cls: 'chips wrap' }, ZE.problems.map(function (p) { return h('button', { 'data-k': p[0], onclick: function () { on[p[0]] = !on[p[0]]; draw(); } }, p[1]); }));
     function draw() {
       [].forEach.call(chips.children, function (b) { b.className = on[b.getAttribute('data-k')] ? 'on' : ''; });
       out.innerHTML = '';
       ZE.problems.filter(function (p) { return on[p[0]]; }).forEach(function (p) {
-        out.appendChild(h('div', { cls: 'card' }, h('h2', {}, p[1]), p[2].map(function (c, i) { return h('details', { open: i ? null : 'open' }, h('summary', {}, c[0]), h('p', {}, h('b', {}, 'Sprawdź: '), c[1]), h('p', {}, h('b', {}, 'Co zrobić: '), c[2])); })));
+        out.appendChild(h('div', { cls: 'card' }, h('h2', {}, p[1]), p[2].map(function (c, i) { return h('details', { open: i ? null : 'open' }, h('summary', {}, c[0]), h('p', {}, h('b', {}, 'Sprawdź: '), c[1]), h('p', {}, h('b', {}, 'Jak wyleczyć: '), c[2])); })));
       });
+      if (out.firstChild) out.appendChild(h('div', { cls: 'card' }, h('h2', {}, '🌱 Jak odbudować roślinę'), h('ol', {}, ['Odstaw ją od innych roślin na 2 tygodnie.', 'Obetnij czystymi nożyczkami to, co zgniłe lub mocno chore. Nie wyrzucaj na kompost.', 'Postaw w jasnym miejscu bez ostrego słońca i przeciągu.', 'Podlewaj dopiero, gdy ziemia przeschnie. Nie nawoź, dopóki nie pojawi się nowy listek.', 'Obejrzyj co kilka dni i zrób zdjęcie, żeby porównać.', 'Gdy się nie da uratować – zetnij zdrowy pęd i ukorzeń go w wodzie (kaktus: obeschnięty odrost w suchej ziemi).'].map(function (t) { return h('li', {}, t); }))));
     }
-    put(h('h1', {}, 'Doktor roślin 🩺'), h('p', { cls: 'muted' }, 'Dodaj zdjęcie chorej rośliny albo od razu zaznacz, co widzisz.'), picker(function (c) {
+    put(h('h1', {}, 'Doktor roślin 🩺'), h('p', { cls: 'muted' }, 'Zrób zdjęcie chorego liścia z bliska – poszukam, co mu dolega.'), picker(function (c) {
       view.innerHTML = ''; view.appendChild(h('img', { cls: 'big', src: c.toDataURL('image/jpeg', 0.85), alt: 'Chora roślina' }));
+      view.appendChild(h('button', { cls: 'btn block', onclick: function () { webSearch(c); } }, '🌐 Wyszukaj to zdjęcie w internecie'));
       var f = colours(c); on = {}; f.forEach(function (k) { on[k] = true; });
-      note.textContent = f.length ? 'Po kolorach na zdjęciu zaznaczyłam, co może być nie tak. To tylko wskazówka (liczy się też tło) – popraw, jeśli trzeba.' : 'Po kolorach nie widzę nic pewnego – zaznacz objawy sama.'; draw();
-    }, 500), view, note, chips, out);
+      note.textContent = f.length ? 'Po kolorach na zdjęciu zaznaczyłam też możliwe objawy (liczy się również tło) – popraw, jeśli trzeba.' : 'Zaznacz poniżej, co widzisz na roślinie.'; draw();
+      diseases(c, online);
+    }, 1000), view, online, note, h('h2', {}, 'Co widzisz na roślinie?'), chips, out);
   }
 
   /* ===== Katalogi i moje rośliny ===== */

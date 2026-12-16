@@ -1,5 +1,9 @@
 # Historia zmian
 
+## v0.16.0 (2026-12-16)
+- Doktor roślin: rozpoznawanie choroby ze zdjęcia (Pl@ntNet), wyszukanie zdjęciem w internecie, więcej objawów, plan odbudowy.
+- Naprawione przyciski aparatu.
+
 ## v0.15.0 (2026-12-16)
 - Mój ogródek: warzywa i owoce, kalendarz, sąsiedztwo, kompost, ziemia, szkodniki, ciekawostka i porada dnia.
 
