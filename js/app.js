@@ -207,20 +207,6 @@
       inp, h('button', { cls: 'btn block', onclick: function () { S.key = inp.value.trim(); if (save()) toast('Zapisano'); } }, 'Zapisz klucz'),
       h('p', { cls: 'muted' }, 'Klucz zostaje tylko w tym telefonie. Zdjęcie jest wysyłane do Pl@ntNet, gdy wybierzesz „To roślina”. Zwierzątka apka rozpoznaje sama w telefonie.')));
   }
-
-  /* ===== Doktor roślin ===== */
-  function colours(c) {
-    var d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data, g = 0, y = 0, b = 0, p = 0;
-    for (var i = 0; i < d.length; i += 16) {
-      var r = d[i] / 255, gg = d[i + 1] / 255, bb = d[i + 2] / 255, mx = Math.max(r, gg, bb), mn = Math.min(r, gg, bb), s = mx ? (mx - mn) / mx : 0;
-      if (s < 0.2 || mx < 0.15) continue;
-      var hue = mx === r ? ((gg - bb) / (mx - mn) * 60 + 360) % 360 : mx === gg ? (bb - r) / (mx - mn) * 60 + 120 : (r - gg) / (mx - mn) * 60 + 240;
-      if (hue >= 70 && hue < 170) { if (mx > 0.6 && s < 0.4) p++; else g++; } else if (hue >= 42 && hue < 70) y++; else if (hue >= 10 && hue < 42 && mx < 0.65) b++;
-    }
-    var all = g + y + b + p, found = []; if (all < 200) return found;
-    if (y / all > 0.12) found.push('yellow'); if (b / all > 0.12) found.push('brown'); if (p / all > 0.4) found.push('pale');
-    return found;
-  }
   /* choroby ze zdjęcia: Pl@ntNet (darmowy klucz), a bez klucza – wyszukanie zdjęciem w Google */
   function diseases(canvas, out) {
     if (!S.key) { out.innerHTML = ''; out.appendChild(h('div', { cls: 'card warn' }, 'Żeby apka sama rozpoznawała chorobę ze zdjęcia, potrzebny jest darmowy klucz Pl@ntNet – raz wpisany w ', h('a', { href: '#/settings' }, 'Ustawieniach'), '. Bez niego użyj przycisku „Wyszukaj to zdjęcie w internecie”.')); return; }
@@ -277,8 +263,8 @@
     put(h('h1', {}, 'Doktor roślin 🩺'), h('p', { cls: 'muted' }, 'Zrób zdjęcie chorego liścia z bliska – poszukam, co mu dolega.'), picker(function (c) {
       view.innerHTML = ''; view.appendChild(h('img', { cls: 'big', src: c.toDataURL('image/jpeg', 0.85), alt: 'Chora roślina' }));
       view.appendChild(h('button', { cls: 'btn block', onclick: function () { webSearch(c); } }, '🌐 Wyszukaj to zdjęcie w internecie'));
-      var f = colours(c); on = {}; f.forEach(function (k) { on[k] = true; });
-      note.textContent = f.length ? 'Po kolorach na zdjęciu zaznaczyłam też możliwe objawy (liczy się również tło) – popraw, jeśli trzeba.' : 'Zaznacz poniżej, co widzisz na roślinie.'; draw();
+      /* objawy zaznacza tylko Efka – zgadywanie po kolorach myliło tło z chorobą */
+      on = {}; note.textContent = 'Zaznacz poniżej, co widzisz na roślinie.'; draw();
       var who = h('div', {}), ill = h('div', {}); online.innerHTML = ''; online.appendChild(who); online.appendChild(ill); if (S.key) plantnet(c, who); diseases(c, ill);
     }, 1000), view, online, note, h('h2', {}, 'Co widzisz na roślinie?'), h('p', { cls: 'muted' }, 'Dotknij objawu, a pokażę poradę.'), chips, out);
   }

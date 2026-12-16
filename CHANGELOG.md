@@ -1,5 +1,8 @@
 # Historia zmian
 
+## 0.35.0 – 2026-12-17
+- Doktor roślin nie zaznacza już sam objawów po kolorach zdjęcia.
+
 ## 0.34.0 – 2026-12-17
 - Doktor roślin: 14 kolejnych objawów, przyciski w grupach.
 
