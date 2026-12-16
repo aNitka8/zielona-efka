@@ -1,5 +1,8 @@
 # Historia zmian
 
+## 0.31.0 – 2026-12-17
+- Ptaki: 300 gatunków (dodane 60). Uzupełnione zdjęcia warzyw.
+
 ## 0.30.0 – 2026-12-17
 - Doktor roślin: po dotknięciu objawu ekran przewija się do porady.
 
