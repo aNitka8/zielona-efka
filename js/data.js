@@ -1,0 +1,67 @@
+/* Wiedza w apce. Orientacyjna, spisana z ogólnej wiedzy ogrodniczej i zielarskiej – nie sprawdzał jej specjalista. */
+window.ZE = {};
+/* [nazwa, łacińska, grupa k=kaktusy i sukulenty / d=doniczkowe, światło, podlewanie co ile dni latem, zimą, trujące dla kota i psa (1/0), rada] */
+ZE.plants = [
+  ['Kaktus (większość gatunków)', 'Cactaceae', 'k', 'Pełne słońce', 14, 40, 0, 'Ziemia do kaktusów z piaskiem i doniczka z dziurką. Zimą chłodno (8–12°C) i prawie sucho – wtedy chętniej kwitnie. Uwaga na kolce.'],
+  ['Opuncja', 'Opuntia', 'k', 'Pełne słońce', 14, 45, 0, 'Lubi upał. Drobne kolce łatwo wchodzą w skórę – przesadzaj w grubych rękawicach.'],
+  ['Mammillaria', 'Mammillaria', 'k', 'Pełne słońce', 14, 40, 0, 'Kwitnie wianuszkiem po chłodnym i suchym zimowaniu.'],
+  ['Grudnik', 'Schlumbergera', 'k', 'Jasno, bez ostrego słońca', 7, 10, 0, 'To kaktus z lasu: lubi lekko wilgotną ziemię. Gdy ma pąki, nie przestawiaj go, bo je zrzuci.'],
+  ['Aloes', 'Aloe vera', 'k', 'Dużo słońca', 14, 30, 1, 'Lej po brzegu doniczki, nie w środek rozety.'],
+  ['Eszeweria', 'Echeveria', 'k', 'Pełne słońce', 10, 30, 0, 'Gdy się wyciąga i blednie, ma za mało światła.'],
+  ['Haworsja', 'Haworthia', 'k', 'Jasno', 14, 30, 0, 'Dobra na północne i wschodnie okno.'],
+  ['Drzewko szczęścia (grubosz)', 'Crassula ovata', 'k', 'Jasno, trochę słońca', 12, 30, 1, 'Pomarszczone liście to pragnienie, miękkie i żółte to nadmiar wody.'],
+  ['Kalanchoe', 'Kalanchoe blossfeldiana', 'k', 'Jasno', 10, 20, 1, 'Po kwitnieniu przytnij przekwitłe pędy.'],
+  ['Wilczomlecz (udaje kaktus)', 'Euphorbia', 'k', 'Słońce', 14, 30, 1, 'Biały sok parzy skórę i oczy. Rękawiczki obowiązkowe.'],
+  ['Litops (żywe kamienie)', 'Lithops', 'k', 'Pełne słońce', 21, 60, 0, 'Bardzo łatwo go przelać. Gdy zmienia liście, nie podlewaj wcale.'],
+  ['Sansewieria', 'Dracaena trifasciata', 'd', 'Od cienia po słońce', 14, 30, 1, 'Znosi zapominanie. Zgniłe liście to przelanie.'],
+  ['Zamiokulkas', 'Zamioculcas zamiifolia', 'd', 'Półcień', 14, 30, 1, 'Magazynuje wodę w bulwach, więc podlewaj oszczędnie.'],
+  ['Monstera', 'Monstera deliciosa', 'd', 'Jasno, światło rozproszone', 7, 12, 1, 'Daj jej podporę. Dziury w liściach pojawiają się przy dobrym świetle.'],
+  ['Epipremnum', 'Epipremnum aureum', 'd', 'Jasno lub półcień', 7, 12, 1, 'Łatwo się ukorzenia w szklance wody.'],
+  ['Skrzydłokwiat', 'Spathiphyllum', 'd', 'Półcień', 5, 8, 1, 'Gdy klapnie, chce pić. Lubi wilgotne powietrze.'],
+  ['Fikus', 'Ficus', 'd', 'Jasno', 7, 12, 1, 'Nie lubi przestawiania i przeciągów – zrzuca wtedy liście.'],
+  ['Storczyk (falenopsis)', 'Phalaenopsis', 'd', 'Jasno, bez ostrego słońca', 7, 10, 0, 'Zanurz doniczkę na 15 minut i dobrze odsącz. Srebrne korzenie chcą wody, zielone nie.'],
+  ['Zielistka', 'Chlorophytum comosum', 'd', 'Jasno lub półcień', 6, 12, 0, 'Brązowe końce: suche powietrze albo twarda woda.'],
+  ['Paprotka', 'Nephrolepis exaltata', 'd', 'Półcień', 3, 6, 0, 'Ziemia stale lekko wilgotna, częste zraszanie.'],
+  ['Kalatea', 'Calathea', 'd', 'Półcień', 5, 8, 0, 'Lubi miękką wodę i wilgotne powietrze.'],
+  ['Pelargonia', 'Pelargonium', 'd', 'Słońce', 3, 21, 1, 'Obrywaj przekwitłe kwiaty. Zimuj jasno i chłodno.'],
+  ['Fiołek afrykański', 'Saintpaulia', 'd', 'Jasno, bez słońca', 5, 8, 0, 'Podlewaj od spodka, nie po liściach.']
+];
+/* [nazwa, łacińska, na co stosowane tradycyjnie, uprawa, suszenie i parzenie, uwaga] */
+ZE.herbs = [
+  ['Mięta', 'Mentha', 'trawienie, orzeźwienie', 'Wilgotna ziemia, słońce lub półcień. Sadź w donicy, bo się rozrasta.', 'Susz w cieniu. Łyżeczka na szklankę, 5–10 minut pod przykryciem.', 'Przy zgadze może ją nasilać.'],
+  ['Melisa', 'Melissa officinalis', 'uspokojenie, sen, trawienie', 'Słońce, żyzna ziemia.', 'Zbieraj przed kwitnieniem. Parz pod przykryciem 10 minut.', 'Ostrożnie przy chorej tarczycy i lekach nasennych.'],
+  ['Rumianek', 'Matricaria chamomilla', 'żołądek, łagodzenie podrażnień', 'Słońce, lekka ziemia.', 'Susz same koszyczki.', 'Może uczulać osoby z alergią na rośliny astrowate.'],
+  ['Szałwia', 'Salvia officinalis', 'płukanie gardła i jamy ustnej', 'Słońce, przepuszczalna ziemia, mało wody.', 'Liście susz cienko rozłożone.', 'Nie w ciąży i przy karmieniu; nie pij długo.'],
+  ['Tymianek', 'Thymus vulgaris', 'kaszel, przyprawa', 'Pełne słońce, sucho.', 'Susz całe gałązki w pęczkach.', 'Olejku nie pij.'],
+  ['Pokrzywa', 'Urtica dioica', 'napar „na włosy i skórę”, zupy', 'Rośnie dziko; zbieraj z dala od dróg.', 'Młode listki. Po suszeniu nie parzy.', 'Ostrożnie przy chorych nerkach, sercu i lekach moczopędnych.'],
+  ['Nagietek', 'Calendula officinalis', 'skóra, maceraty w oleju', 'Słońce, łatwy z nasion.', 'Susz płatki w przewiewie.', 'Możliwe uczulenie (astrowate).'],
+  ['Lawenda', 'Lavandula', 'wyciszenie, zapach w szafie', 'Słońce, sucha wapienna ziemia.', 'Ścinaj, gdy pąki się otwierają.', 'Olejek może drażnić i szkodzi kotom.'],
+  ['Rozmaryn', 'Salvia rosmarinus', 'przyprawa, płukanka do włosów', 'Słońce; zimą jasno i chłodno.', 'Susz gałązki.', 'Dużych ilości nie jedz w ciąży.'],
+  ['Bazylia', 'Ocimum basilicum', 'przyprawa', 'Ciepło, słońce, podlewaj od dołu.', 'Lepiej świeża lub mrożona.', 'Nie znosi zimna.'],
+  ['Babka lancetowata', 'Plantago lanceolata', 'syrop na gardło', 'Dziko na łąkach.', 'Młode liście, susz szybko.', 'Uważaj, by nie pomylić rośliny.'],
+  ['Krwawnik', 'Achillea millefolium', 'trawienie, przemywanie', 'Słońce, znosi suszę.', 'Susz kwiatostany.', 'Nie w ciąży; może uczulać (astrowate).'],
+  ['Lipa', 'Tilia', 'przeziębienie, rozgrzanie', 'Drzewo – zbieraj kwiaty z przylistkami.', 'Parz 10 minut.', 'Zbieraj z dala od ruchliwych ulic.'],
+  ['Czarny bez (kwiat)', 'Sambucus nigra', 'napar, syrop', 'Dziko rosnący krzew.', 'Susz całe baldachy.', 'Surowe owoce, liście i łodygi są trujące.'],
+  ['Dziurawiec', 'Hypericum perforatum', 'nastrój, trawienie', 'Słońce, suche łąki.', 'Susz ziele z kwiatami.', 'WAŻNE: osłabia wiele leków (m.in. antykoncepcję i leki na serce) i uwrażliwia na słońce. Najpierw spytaj lekarza.']
+];
+/* [nazwa, ikona, składniki, kroki] */
+ZE.vinegars = [
+  ['Ocet jabłkowy', '🍎', 'jabłka lub obierki i gniazda nasienne; woda przegotowana, ostudzona; 1 łyżka cukru na szklankę wody', ['Napełnij czysty słój do połowy jabłkami.', 'Zalej wodą z rozpuszczonym cukrem tak, by owoce były przykryte.', 'Przykryj gazą i postaw w cieple bez słońca.', 'Przez 2 tygodnie mieszaj codziennie czystą łyżką, zatapiając owoce.', 'Przecedź i zostaw pod gazą na 4–6 tygodni.', 'Gdy pachnie ostro i kwaśno, przelej do butelek.']],
+  ['Ocet gruszkowy', '🍐', 'dojrzałe gruszki, woda, cukier jak w jabłkowym', ['Pokrój gruszki i włóż do słoja.', 'Dalej tak samo jak ocet jabłkowy.']],
+  ['Ocet malinowy', '🍓', 'maliny, woda, 1 łyżka cukru lub miodu na szklankę', ['Zalej owoce słodką wodą.', 'Mieszaj codziennie przez 10 dni.', 'Przecedź i dojrzewaj 4 tygodnie pod gazą.']],
+  ['Ocet z dzikiej róży', '🌹', 'owoce dzikiej róży (umyte, nacięte), woda, cukier', ['Jak ocet jabłkowy, ale dojrzewaj dłużej – około 2 miesięcy.']],
+  ['Ocet ziołowy', '🌿', 'gotowy ocet jabłkowy i suszone zioła (np. tymianek, rozmaryn, szałwia)', ['Włóż garść suszonych ziół do butelki.', 'Zalej octem i zamknij.', 'Odstaw w ciemne miejsce na 2–3 tygodnie i przecedź.']],
+  ['Ocet do sprzątania', '🍋', 'ocet spirytusowy i skórki cytrusów', ['Zalej skórki octem w słoiku.', 'Po 2 tygodniach przecedź i rozcieńcz wodą pół na pół.', 'Nie używaj na marmur i kamień. Nigdy nie mieszaj z wybielaczem!']]
+];
+ZE.vinegarWarn = ['Pojawiła się puszysta albo kolorowa pleśń? Wyrzuć całość. Gładka, galaretowata błona to zwykle „matka octowa”.', 'Domowego octu nie używaj do zaprawiania i przechowywania przetworów – nie znasz jego mocy.', 'Do picia zawsze mocno rozcieńczaj. Niszczy szkliwo i drażni żołądek; przy lekach i chorobach spytaj lekarza.'];
+/* objawy: [klucz, nazwa, [ [przyczyna, jak sprawdzić, co zrobić] ]] */
+ZE.problems = [
+  ['yellow', '🟡 Żółte liście', [['Za dużo wody', 'Ziemia długo mokra, liście miękkie.', 'Przestań podlewać, aż ziemia przeschnie. Wylej wodę z podstawki.'], ['Za mało wody', 'Ziemia sucha i odstaje od doniczki.', 'Zanurz doniczkę w wodzie na 15 minut i odsącz.'], ['Brak składników', 'Liście żółkną, a nerwy zostają zielone.', 'Od wiosny do jesieni nawoź co 2–4 tygodnie.'], ['Naturalne starzenie', 'Pojedyncze liście na samym dole.', 'Usuń je – to normalne.']]],
+  ['brown', '🟤 Brązowe końce lub plamy', [['Suche powietrze', 'Grzejnik w pobliżu, suche brzegi.', 'Odsuń od grzejnika, ustaw na tacy z mokrym keramzytem.'], ['Poparzenie słońcem', 'Jasne lub brązowe plamy od strony okna.', 'Przestaw w miejsce z rozproszonym światłem.'], ['Twarda woda lub za dużo nawozu', 'Biały osad na ziemi.', 'Lej odstaną lub przefiltrowaną wodę, przepłucz ziemię.'], ['Choroba grzybowa', 'Okrągłe plamy z żółtą obwódką.', 'Obetnij chore liście, nie zraszaj, przewietrz.']]],
+  ['drop', '🌸 Opadają kwiaty lub pąki', [['Przestawienie lub przeciąg', 'Roślina niedawno zmieniła miejsce.', 'Zostaw ją w jednym miejscu.'], ['Nierówne podlewanie', 'Raz sucho, raz mokro.', 'Podlewaj regularnie, gdy przeschnie góra ziemi.'], ['Koniec kwitnienia', 'Kwiaty po prostu przekwitły.', 'Obetnij i daj roślinie odpocząć.']]],
+  ['soft', '🥀 Miękka, więdnie', [['Gnicie korzeni', 'Ziemia mokra, brzydki zapach, ciemna nasada.', 'Wyjmij z doniczki, obetnij czarne korzenie, przesadź do suchej świeżej ziemi i nie podlewaj kilka dni.'], ['Przesuszenie', 'Ziemia sucha, doniczka bardzo lekka.', 'Zanurz w wodzie na 15 minut.'], ['Zimno', 'Stała przy zimnym oknie.', 'Przenieś w cieplejsze miejsce i usuń przemarznięte części.']]],
+  ['pale', '⬜ Blada, wyciągnięta', [['Za mało światła', 'Długie, cienkie pędy w stronę okna.', 'Stopniowo przestaw bliżej okna. Obracaj doniczkę.']]],
+  ['bugs', '🕷️ Robaczki, pajęczynki, naloty', [['Przędziorek', 'Drobna pajęczynka, żółte kropki.', 'Odizoluj, opłucz pod prysznicem, zwiększ wilgotność, powtarzaj co kilka dni.'], ['Wełnowiec', 'Białe kłaczki jak wata (częste na kaktusach).', 'Zmywaj patyczkiem z alkoholem, sprawdź też korzenie.'], ['Ziemiórki', 'Małe czarne muszki z ziemi.', 'Przesusz ziemię, postaw żółte lepy.'], ['Mączniak', 'Biały mączysty nalot.', 'Usuń chore liście, przewietrz, nie mocz liści.']]],
+  ['wrinkle', '💦 Pomarszczona (kaktus, sukulent)', [['Pragnienie', 'Ziemia sucha od dawna, korzenie zdrowe.', 'Porządnie podlej raz i poczekaj.'], ['Zgniłe korzenie', 'Ziemia mokra, a roślina mimo to się marszczy.', 'Obetnij zgniłe części, osusz 3–5 dni, posadź w suchej ziemi.']]]
+];
+ZE.months = ['Zaplanuj wysiewy i sprawdź, czy rośliny nie stoją w przeciągu.', 'Czas wysiać pierwsze zioła na parapecie.', 'Czas przesadzania i pierwszego nawożenia.', 'Budź kaktusy większą ilością wody i powoli przyzwyczajaj je do słońca.', 'Po 15 maja wystaw rośliny na balkon i posadź zioła.', 'Zbieraj kwiat lipy, bzu i rumianek.', 'Susz zioła; podlewaj rano lub wieczorem.', 'Zbieraj miętę i melisę, rozmnażaj rośliny z sadzonek.', 'Zbieraj dziką różę i jabłka na ocet; wnieś rośliny do domu przed zimnem.', 'Ograniczaj podlewanie i nawożenie.', 'Przenieś kaktusy na chłodne, jasne zimowanie.', 'Uważaj na grzejniki i rośliny trujące dla zwierząt (gwiazda betlejemska, jemioła).'];

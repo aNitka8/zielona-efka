@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pl" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f6b45">
+<title>Zielona Efka</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <a href="#/" class="logo"><img src="icons/icon.svg" alt=""><span><b>Zielona <i>Efka</i></b><small><i>Home</i> PROJEKT · rośliny i przyroda</small></span></a>
+  <button id="mode" aria-label="Dzień lub noc">🌙</button>
+</header>
+<main id="app"></main>
+<nav class="tabs">
+  <a href="#/" data-t="home"><span>🏠</span>Start</a>
+  <a href="#/search" data-t="search"><span>🔎</span>Szukaj</a>
+  <a href="#/scan" data-t="scan"><span>📷</span>Zdjęcie</a>
+  <a href="#/doctor" data-t="doctor"><span>🩺</span>Doktor</a>
+  <a href="#/mine" data-t="mine"><span>🌺</span>Moje</a>
+</nav>
+<div id="toast" role="status"></div>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

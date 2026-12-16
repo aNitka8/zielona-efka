@@ -1,0 +1,257 @@
+(function () {
+  var KEY = 'zef-v1', S = { mine: [], mode: 'light', key: '' };
+  try { var saved = JSON.parse(localStorage.getItem(KEY)); for (var k in saved) S[k] = saved[k]; } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); return true; } catch (e) { toast('Brak miejsca w telefonie – nie zapisano'); return false; } }
+  var app = document.getElementById('app');
+  function h(tag, attrs) {
+    var el = document.createElement(tag), a = attrs || {};
+    Object.keys(a).forEach(function (n) { if (n.slice(0, 2) === 'on') el[n] = a[n]; else if (a[n] !== null && a[n] !== undefined && a[n] !== false) el.setAttribute(n === 'cls' ? 'class' : n, a[n]); });
+    [].slice.call(arguments, 2).forEach(function add(c) { if (c === null || c === undefined || c === false) return; if (Array.isArray(c)) c.forEach(add); else el.appendChild(c.nodeType ? c : document.createTextNode(String(c))); });
+    return el;
+  }
+  function put() { app.innerHTML = ''; [].slice.call(arguments).forEach(function add(n) { if (Array.isArray(n)) n.forEach(add); else if (n) app.appendChild(n); }); }
+  var tt;
+  function toast(m) { var t = document.getElementById('toast'); t.textContent = m; t.className = 'on'; clearTimeout(tt); tt = setTimeout(function () { t.className = ''; }, 3000); }
+  function plain(s) { return String(s).toLowerCase().replace(/ł/g, 'l').normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+  function item(href, pic, title, sub) {
+    return h('div', { cls: 'card' }, h('a', { cls: 'item', href: href }, /^(https|data):/.test(pic) ? h('img', { src: pic, alt: '' }) : h('span', { cls: 'ico' }, pic), h('span', {}, h('b', {}, title), h('small', {}, sub))));
+  }
+  function mic(input, after) {
+    var R = window.SpeechRecognition || window.webkitSpeechRecognition; if (!R) return null;
+    var b = h('button', { cls: 'btn', type: 'button', 'aria-label': 'Powiedz' }, '🎤');
+    b.onclick = function () {
+      var r = new R(); r.lang = 'pl-PL'; b.classList.add('on');
+      r.onresult = function (e) { input.value = e.results[0][0].transcript.replace(/[.!?]$/, ''); if (after) after(); };
+      r.onerror = function () { toast('Mikrofon nie zadziałał'); };
+      r.onend = function () { b.classList.remove('on'); };
+      try { r.start(); } catch (e) { b.classList.remove('on'); }
+    };
+    return b;
+  }
+  function get(url) { return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+  var INAT = 'https://api.inaturalist.org/v1/';
+
+  /* ===== Start ===== */
+  function home() {
+    var q = h('input', { cls: 'inp', type: 'search', placeholder: 'Roślina lub zwierzątko…' });
+    function go() { if (q.value.trim()) location.hash = '#/search/' + encodeURIComponent(q.value.trim()); }
+    q.onkeydown = function (e) { if (e.key === 'Enter') go(); };
+    var thirsty = S.mine.filter(function (p) { return due(p) <= 0; });
+    put(h('h1', {}, 'Cześć, Efka! 🌿'), h('div', { cls: 'row' }, q, mic(q, go), h('button', { cls: 'btn', 'aria-label': 'Szukaj', onclick: go }, '🔎')),
+      thirsty.length ? item('#/mine', '💧', 'Czas podlać: ' + thirsty.length, thirsty.map(function (p) { return p.name; }).join(', ')) : null,
+      h('div', { cls: 'tiles' }, [['#/scan', '📷', 'Co to jest?'], ['#/doctor', '🩺', 'Doktor roślin'], ['#/mine', '🌺', 'Moje rośliny'], ['#/plants/k', '🌵', 'Kaktusy'], ['#/plants/d', '🌱', 'Doniczkowe'], ['#/herbs', '🌿', 'Zioła'], ['#/vinegar', '🍶', 'Octy'], ['#/nature/animals', '🐾', 'Zwierzątka'], ['#/nature/wild', '🌳', 'Przyroda']].map(function (t) { return h('a', { href: t[0] }, h('span', {}, t[1]), t[2]); })),
+      h('div', { cls: 'card' }, h('b', {}, '📅 W tym miesiącu: '), ZE.months[new Date().getMonth()]));
+  }
+
+  /* ===== Szukanie w encyklopedii przyrody ===== */
+  function search(q) {
+    var inp = h('input', { cls: 'inp', type: 'search', placeholder: 'Nazwa po polsku lub po łacinie', value: q || '' }), box = h('div', {}), n = 0;
+    function go() {
+      var t = inp.value.trim(), my = ++n; if (!t) return;
+      box.textContent = 'Szukam…';
+      get(INAT + 'taxa/autocomplete?per_page=20&locale=pl&preferred_place_id=7800&q=' + encodeURIComponent(t)).then(function (d) {
+        if (my !== n) return; box.textContent = '';
+        if (!d.results.length) box.textContent = 'Nic nie znalazłam. Spróbuj krótszej nazwy albo łacińskiej.';
+        d.results.forEach(function (r) { box.appendChild(item('#/taxon/' + r.id, r.default_photo ? r.default_photo.square_url : '🍃', r.preferred_common_name || r.name, r.name)); });
+      }).catch(function () { if (my === n) box.textContent = 'Do szukania potrzebny jest internet. Spróbuj za chwilę.'; });
+    }
+    inp.onkeydown = function (e) { if (e.key === 'Enter') go(); };
+    put(h('h1', {}, 'Szukaj'), h('p', { cls: 'muted' }, 'Rośliny, zwierzęta, grzyby – cała przyroda.'), h('div', { cls: 'row' }, inp, mic(inp, go), h('button', { cls: 'btn', 'aria-label': 'Szukaj', onclick: go }, '🔎')), box);
+    if (q) go();
+  }
+  function taxon(id) {
+    var here = location.hash; put(h('p', {}, 'Wczytuję…'));
+    get(INAT + 'taxa/' + encodeURIComponent(id) + '?locale=pl&preferred_place_id=7800').then(function (d) {
+      if (location.hash !== here) return;
+      var t = d.results[0], name = t.preferred_common_name || t.name, about = h('div', { cls: 'card' }, 'Szukam opisu…'), ph = t.default_photo;
+      put(h('a', { href: '#/search', onclick: function (e) { e.preventDefault(); history.back(); } }, '← Wróć'), h('h1', {}, name), h('p', { cls: 'muted' }, h('i', {}, t.name)),
+        ph ? h('img', { cls: 'big', src: ph.medium_url, alt: name }) : null, ph ? h('p', { cls: 'muted' }, 'Zdjęcie: ' + ph.attribution) : null,
+        h('div', { cls: 'card' }, h('b', {}, 'Rodzina i grupy: '), (t.ancestors || []).filter(function (a) { return /^(kingdom|class|order|family)$/.test(a.rank); }).map(function (a) { return a.preferred_common_name || a.name; }).join(' › '),
+          t.conservation_status ? h('p', {}, h('b', {}, 'Status ochrony: '), String(t.conservation_status.status_name || t.conservation_status.status).replace(/_/g, ' ')) : null),
+        about,
+        h('div', { cls: 'card warn' }, 'Nie jedz niczego tylko na podstawie zdjęcia lub rozpoznania w apce – są bardzo podobne gatunki, także trujące.'),
+        h('a', { cls: 'btn ghost', href: 'https://www.google.com/search?q=' + encodeURIComponent(name + ' ' + t.name), target: '_blank', rel: 'noopener' }, 'Więcej w Google'));
+      wiki(t.name).catch(function () { return wiki(name); }).then(function (w) {
+        about.textContent = '';
+        w.extract.split(/\n(?===)/).forEach(function (part, i) {
+          var m = part.match(/^==+\s*(.*?)\s*==+\s*([\s\S]*)$/), title = m ? m[1] : '', body = (m ? m[2] : part).trim();
+          if (!body || /Przypisy|Zobacz też|Linki|Bibliografia|Uwagi/.test(title)) return;
+          about.appendChild(i ? h('details', {}, h('summary', {}, title), h('p', {}, body)) : h('p', {}, body));
+        });
+        about.appendChild(h('p', { cls: 'muted' }, 'Źródło: ', h('a', { href: 'https://pl.wikipedia.org/?curid=' + w.pageid, target: '_blank', rel: 'noopener' }, 'Wikipedia'), ' (CC BY-SA 4.0)'));
+      }).catch(function () {
+        about.textContent = 'Nie mam polskiego opisu tego gatunku. ';
+        if (t.wikipedia_url) about.appendChild(h('a', { href: t.wikipedia_url, target: '_blank', rel: 'noopener' }, 'Opis po angielsku'));
+      });
+    }).catch(function () { if (location.hash === here) put(h('p', {}, 'Nie udało się wczytać. Sprawdź internet.')); });
+  }
+  function wiki(title) {
+    return get('https://pl.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=extracts&explaintext=1&titles=' + encodeURIComponent(title)).then(function (d) {
+      var p = d.query.pages[Object.keys(d.query.pages)[0]]; if (!p.extract) throw new Error('brak'); return p;
+    });
+  }
+
+  /* ===== Zdjęcie ===== */
+  function loadPhoto(file, max) {
+    return new Promise(function (ok, no) {
+      var img = new Image(), u = URL.createObjectURL(file);
+      img.onload = function () { var k = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u); ok(c); };
+      img.onerror = no; img.src = u;
+    });
+  }
+  function picker(on, max) {
+    function one(label, cam) {
+      var i = h('input', { type: 'file', accept: 'image/*', capture: cam ? 'environment' : null, hidden: 'hidden' });
+      i.onchange = function () { if (i.files[0]) loadPhoto(i.files[0], max).then(on).catch(function () { toast('Nie umiem otworzyć tego zdjęcia'); }); };
+      return [i, h('button', { cls: 'btn block' + (cam ? '' : ' ghost'), onclick: function () { i.value = ''; i.click(); } }, label)];
+    }
+    return h('div', {}, one('📷 Zrób zdjęcie', true), one('🖼️ Wybierz z galerii', false));
+  }
+  function script(src) { return new Promise(function (ok, no) { if (document.querySelector('script[data-ok][src="' + src + '"]')) return ok(); var s = document.createElement('script'); s.src = src; s.onload = function () { s.setAttribute('data-ok', '1'); ok(); }; s.onerror = function () { s.remove(); no(); }; document.head.appendChild(s); }); }
+  var model = null;
+  function animals(canvas, out) {
+    out.textContent = 'Oglądam zdjęcie… (za pierwszym razem dłużej)';
+    script('https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js').then(function () { return script('https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1/dist/mobilenet.min.js'); })
+      .then(function () { model = model || window.mobilenet.load({ version: 2, alpha: 1.0 }); return model; })
+      .then(function (m) { return m.classify(canvas, 3); })
+      .then(function (res) {
+        out.textContent = '';
+        out.appendChild(h('p', {}, h('b', {}, 'To może być'), ' (nazwy po angielsku – dotknij, żeby zobaczyć po polsku):'));
+        res.forEach(function (r) {
+          var en = r.className.split(',')[0];
+          out.appendChild(h('button', { cls: 'btn ghost block', onclick: function () {
+            get(INAT + 'taxa?per_page=1&q=' + encodeURIComponent(en)).then(function (d) { location.hash = d.results[0] ? '#/taxon/' + d.results[0].id : '#/search/' + encodeURIComponent(en); }).catch(function () { toast('Brak internetu'); });
+          } }, en + ' – ' + Math.round(r.probability * 100) + '%'));
+        });
+      }).catch(function () { model = null; out.textContent = 'Nie udało się uruchomić rozpoznawania. Sprawdź internet.'; });
+  }
+  function plantnet(canvas, out) {
+    if (!S.key) { out.textContent = ''; out.appendChild(h('div', { cls: 'card warn' }, 'Rozpoznawanie roślin wymaga darmowego klucza Pl@ntNet. Wpisz go w ', h('a', { href: '#/settings' }, 'Ustawieniach'), '.')); return; }
+    out.textContent = 'Pytam Pl@ntNet…';
+    canvas.toBlob(function (blob) {
+      var f = new FormData(); f.append('organs', 'auto'); f.append('images', blob, 'foto.jpg');
+      fetch('https://my-api.plantnet.org/v2/identify/all?lang=pl&nb-results=5&api-key=' + encodeURIComponent(S.key), { method: 'POST', body: f })
+        .then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (d) {
+          out.textContent = '';
+          d.results.slice(0, 5).forEach(function (r) { var s = r.species, latin = s.scientificNameWithoutAuthor; out.appendChild(item('#/search/' + encodeURIComponent(latin), '🌿', (s.commonNames || [])[0] || latin, latin + ' – ' + Math.round(r.score * 100) + '%')); });
+        }).catch(function (s) { out.textContent = s === 404 ? 'Nie rozpoznaję rośliny. Sfotografuj z bliska liść albo kwiat.' : s === 401 || s === 403 ? 'Klucz Pl@ntNet nie działa – sprawdź go w Ustawieniach.' : s === 429 ? 'Dzisiejszy darmowy limit się skończył.' : 'Nie udało się połączyć z Pl@ntNet (internet albo ustawienia klucza).'; });
+    }, 'image/jpeg', 0.9);
+  }
+  function scan() {
+    var photo = null, view = h('div', {}), out = h('div', {});
+    function need(fn) { return function () { if (!photo) return toast('Najpierw dodaj zdjęcie'); fn(photo, out); }; }
+    put(h('h1', {}, 'Co to jest?'), picker(function (c) { photo = c; view.innerHTML = ''; view.appendChild(h('img', { cls: 'big', src: c.toDataURL('image/jpeg', 0.85), alt: 'Twoje zdjęcie' })); out.textContent = 'Teraz wybierz: roślina czy zwierzątko?'; }, 1000), view,
+      h('div', { cls: 'row' }, h('button', { cls: 'btn', onclick: need(plantnet) }, '🌿 To roślina'), h('button', { cls: 'btn', onclick: need(animals) }, '🐾 To zwierzątko')), out,
+      h('p', { cls: 'muted' }, 'Zdjęcie z internetu: zapisz je w telefonie i wybierz z galerii. Rozpoznanie bywa błędne. ', h('a', { href: '#/settings' }, 'Ustawienia')));
+  }
+  function settings() {
+    var inp = h('input', { cls: 'inp', value: S.key, placeholder: 'Klucz Pl@ntNet', autocomplete: 'off' });
+    put(h('h1', {}, 'Ustawienia'), h('div', { cls: 'card' }, h('h2', {}, 'Rozpoznawanie roślin'),
+      h('ol', {}, h('li', {}, 'Załóż darmowe konto na ', h('a', { href: 'https://my.plantnet.org/', target: '_blank', rel: 'noopener' }, 'my.plantnet.org'), '.'), h('li', {}, 'W ustawieniach klucza zaznacz „expose my API key” i dopisz domenę ' + location.origin), h('li', {}, 'Skopiuj klucz i wklej tutaj.')),
+      inp, h('button', { cls: 'btn block', onclick: function () { S.key = inp.value.trim(); if (save()) toast('Zapisano'); } }, 'Zapisz klucz'),
+      h('p', { cls: 'muted' }, 'Klucz zostaje tylko w tym telefonie. Zdjęcie jest wysyłane do Pl@ntNet, gdy wybierzesz „To roślina”. Zwierzątka apka rozpoznaje sama w telefonie.')));
+  }
+
+  /* ===== Doktor roślin ===== */
+  function colours(c) {
+    var d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data, g = 0, y = 0, b = 0, p = 0;
+    for (var i = 0; i < d.length; i += 16) {
+      var r = d[i] / 255, gg = d[i + 1] / 255, bb = d[i + 2] / 255, mx = Math.max(r, gg, bb), mn = Math.min(r, gg, bb), s = mx ? (mx - mn) / mx : 0;
+      if (s < 0.2 || mx < 0.15) continue;
+      var hue = mx === r ? ((gg - bb) / (mx - mn) * 60 + 360) % 360 : mx === gg ? (bb - r) / (mx - mn) * 60 + 120 : (r - gg) / (mx - mn) * 60 + 240;
+      if (hue >= 70 && hue < 170) { if (mx > 0.6 && s < 0.4) p++; else g++; } else if (hue >= 42 && hue < 70) y++; else if (hue >= 10 && hue < 42 && mx < 0.65) b++;
+    }
+    var all = g + y + b + p, found = []; if (all < 200) return found;
+    if (y / all > 0.12) found.push('yellow'); if (b / all > 0.12) found.push('brown'); if (p / all > 0.4) found.push('pale');
+    return found;
+  }
+  function doctor() {
+    var on = {}, out = h('div', {}), view = h('div', {}), note = h('p', { cls: 'muted' });
+    var chips = h('div', { cls: 'chips' }, ZE.problems.map(function (p) { return h('button', { 'data-k': p[0], onclick: function () { on[p[0]] = !on[p[0]]; draw(); } }, p[1]); }));
+    function draw() {
+      [].forEach.call(chips.children, function (b) { b.className = on[b.getAttribute('data-k')] ? 'on' : ''; });
+      out.innerHTML = '';
+      ZE.problems.filter(function (p) { return on[p[0]]; }).forEach(function (p) {
+        out.appendChild(h('div', { cls: 'card' }, h('h2', {}, p[1]), p[2].map(function (c, i) { return h('details', { open: i ? null : 'open' }, h('summary', {}, c[0]), h('p', {}, h('b', {}, 'Sprawdź: '), c[1]), h('p', {}, h('b', {}, 'Co zrobić: '), c[2])); })));
+      });
+    }
+    put(h('h1', {}, 'Doktor roślin 🩺'), h('p', { cls: 'muted' }, 'Dodaj zdjęcie chorej rośliny albo od razu zaznacz, co widzisz.'), picker(function (c) {
+      view.innerHTML = ''; view.appendChild(h('img', { cls: 'big', src: c.toDataURL('image/jpeg', 0.85), alt: 'Chora roślina' }));
+      var f = colours(c); on = {}; f.forEach(function (k) { on[k] = true; });
+      note.textContent = f.length ? 'Po kolorach na zdjęciu zaznaczyłam, co może być nie tak. To tylko wskazówka (liczy się też tło) – popraw, jeśli trzeba.' : 'Po kolorach nie widzę nic pewnego – zaznacz objawy sama.'; draw();
+    }, 500), view, note, chips, out);
+  }
+
+  /* ===== Katalogi i moje rośliny ===== */
+  function water(p) { var m = new Date().getMonth(), c = ZE.plants.filter(function (x) { return x[0] === p.type; })[0]; return c ? c[m >= 3 && m <= 8 ? 4 : 5] : 7; }
+  function today() { var d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000); }
+  function due(p) { return p.last + water(p) - today(); }
+  function plants(g) {
+    var q = h('input', { cls: 'inp', type: 'search', placeholder: 'Szukaj na liście…' }), box = h('div', {});
+    function draw() { box.innerHTML = ''; ZE.plants.forEach(function (p, i) { if (p[2] === g && plain(p[0] + ' ' + p[1]).indexOf(plain(q.value)) >= 0) box.appendChild(item('#/care/' + i, g === 'k' ? '🌵' : '🌺', p[0], p[1] + (p[6] ? ' · ⚠️ trująca dla zwierząt' : ''))); }); }
+    q.oninput = draw; draw();
+    put(h('h1', {}, g === 'k' ? 'Kaktusy i sukulenty' : 'Rośliny doniczkowe'), q, box, h('a', { cls: 'btn ghost block', href: '#/search' }, 'Nie ma na liście? Szukaj w encyklopedii'));
+  }
+  function care(i) {
+    var p = ZE.plants[i]; if (!p) return home();
+    put(h('a', { href: '#/plants/' + p[2] }, '← Lista'), h('h1', {}, p[0]), h('p', { cls: 'muted' }, h('i', {}, p[1])),
+      h('div', { cls: 'card' }, h('p', {}, '☀️ ', h('b', {}, 'Światło: '), p[3]), h('p', {}, '💧 ', h('b', {}, 'Podlewanie: '), 'latem co ok. ' + p[4] + ' dni, zimą co ok. ' + p[5] + ' dni. Zawsze najpierw sprawdź ziemię.'), h('p', {}, '💡 ', p[7])),
+      h('div', { cls: 'card' + (p[6] ? ' warn' : '') }, p[6] ? '⚠️ Trująca dla kotów i psów, niebezpieczna też dla małych dzieci. Postaw poza ich zasięgiem.' : '🐾 Uznawana za bezpieczną dla kotów i psów.'),
+      h('a', { cls: 'btn block', href: '#/add/' + i }, '➕ Dodaj do moich roślin'), h('a', { cls: 'btn ghost block', href: '#/doctor' }, '🩺 Coś jej dolega?'), h('a', { cls: 'btn ghost block', href: '#/search/' + encodeURIComponent(p[1]) }, '📚 Zdjęcia i opis w encyklopedii'));
+  }
+  function mine() {
+    put(h('h1', {}, 'Moje rośliny'), h('a', { cls: 'btn block', href: '#/add' }, '➕ Dodaj roślinę'),
+      S.mine.length ? S.mine.slice().sort(function (a, b) { return due(a) - due(b); }).map(function (p) {
+        var d = due(p);
+        return h('div', { cls: 'card' }, h('div', { cls: 'row' }, p.photo ? h('img', { src: p.photo, alt: '', style: 'width:64px;height:64px;object-fit:cover;border-radius:12px' }) : '🌺', h('div', { style: 'flex:1' }, h('b', {}, p.name), h('div', { cls: 'muted' }, (p.type || 'Inna') + ' · ' + (d <= 0 ? '💧 podlej dziś' : 'podlewanie za ' + d + ' dni'))),
+          h('button', { cls: 'btn', onclick: function () { p.last = today(); save(); mine(); } }, '💧 Podlane')),
+          p.note ? h('p', {}, p.note) : null,
+          h('button', { cls: 'btn ghost', onclick: function () { if (confirm('Usunąć „' + p.name + '”?')) { S.mine.splice(S.mine.indexOf(p), 1); save(); mine(); } } }, 'Usuń'));
+      }) : h('p', { cls: 'muted' }, 'Jeszcze pusto. Dodaj pierwszą roślinkę, a gdy otworzysz apkę, przypomnę o podlewaniu.'));
+  }
+  function add(i) {
+    var photo = '', view = h('div', {}), pre = ZE.plants[i];
+    var name = h('input', { cls: 'inp', placeholder: 'Imię lub nazwa, np. Kaktus z okna', value: pre ? pre[0] : '' });
+    var type = h('select', { cls: 'inp' }, h('option', { value: '' }, 'Inna roślina (co 7 dni)'), ZE.plants.map(function (p) { return h('option', {}, p[0]); }));
+    if (pre) type.value = pre[0];
+    var note = h('textarea', { cls: 'inp', rows: '3', placeholder: 'Notatka, np. kiedy przesadzona' });
+    put(h('h1', {}, 'Nowa roślina'), h('div', { cls: 'row' }, name, mic(name)), type, h('div', { cls: 'row' }, note, mic(note)), picker(function (c) { photo = c.toDataURL('image/jpeg', 0.7); view.innerHTML = ''; view.appendChild(h('img', { cls: 'big', src: photo, alt: '' })); }, 400), view,
+      h('button', { cls: 'btn block', onclick: function () {
+        if (!name.value.trim()) return toast('Wpisz nazwę');
+        S.mine.push({ name: name.value.trim(), type: type.value, note: note.value.trim(), photo: photo, last: today() });
+        if (save()) location.hash = '#/mine'; else S.mine.pop();
+      } }, 'Zapisz (podlana dziś)'));
+  }
+  function herbs() {
+    var q = h('input', { cls: 'inp', type: 'search', placeholder: 'Zioło albo na co…' }), box = h('div', {});
+    function draw() {
+      box.innerHTML = '';
+      ZE.herbs.forEach(function (z) { if (plain(z.join(' ')).indexOf(plain(q.value)) < 0) return; box.appendChild(h('details', { cls: 'card' }, h('summary', {}, '🌿 ' + z[0] + ' – ' + z[2]), h('p', { cls: 'muted' }, h('i', {}, z[1])), h('p', {}, h('b', {}, 'Uprawa: '), z[3]), h('p', {}, h('b', {}, 'Suszenie i napar: '), z[4]), h('p', {}, '⚠️ ' + z[5]), h('a', { href: '#/search/' + encodeURIComponent(z[1]) }, '📚 Zdjęcia i opis'))); });
+    }
+    q.oninput = draw; draw();
+    put(h('h1', {}, 'Zioła'), h('p', { cls: 'muted' }, 'Zioła nie zastępują lekarza. Przy lekach, ciąży i chorobach najpierw zapytaj.'), q, box);
+  }
+  function vinegar() {
+    put(h('h1', {}, 'Naturalne octy 🍶'), ZE.vinegars.map(function (v) { return h('details', { cls: 'card' }, h('summary', {}, v[1] + ' ' + v[0]), h('p', {}, h('b', {}, 'Potrzebne: '), v[2]), h('ol', {}, v[3].map(function (s) { return h('li', {}, s); }))); }),
+      h('div', { cls: 'card warn' }, h('h2', {}, 'Ważne'), ZE.vinegarWarn.map(function (w) { return h('p', {}, w); })));
+  }
+  function nature(kind) {
+    var list = kind === 'animals' ? [['🐈', 'Kot domowy', 'Felis catus'], ['🐕', 'Pies', 'Canis familiaris'], ['🦔', 'Jeże', 'Erinaceus'], ['🐿️', 'Wiewiórka', 'Sciurus vulgaris'], ['🐦', 'Sikora bogatka', 'Parus major'], ['🐸', 'Żaby', 'Anura'], ['🦋', 'Motyle', 'Lepidoptera'], ['🐝', 'Pszczoła miodna', 'Apis mellifera'], ['🐢', 'Żółwie', 'Testudines'], ['🐇', 'Królik', 'Oryctolagus cuniculus'], ['🦌', 'Sarna', 'Capreolus capreolus'], ['🦉', 'Sowy', 'Strigiformes']]
+      : [['🌳', 'Dęby', 'Quercus'], ['🌲', 'Sosny', 'Pinus'], ['🌼', 'Stokrotka', 'Bellis perennis'], ['🌻', 'Słonecznik', 'Helianthus annuus'], ['🌷', 'Tulipany', 'Tulipa'], ['🌸', 'Chaber bławatek', 'Centaurea cyanus'], ['🍄', 'Grzyby', 'Fungi'], ['🌾', 'Trawy', 'Poaceae']];
+    put(h('h1', {}, kind === 'animals' ? 'Zwierzątka 🐾' : 'Przyroda 🌳'), h('a', { cls: 'btn block', href: '#/search' }, '🔎 Szukaj dowolnego gatunku'),
+      list.map(function (x) { return item('#/search/' + encodeURIComponent(x[2]), x[0], x[1], x[2]); }));
+  }
+
+  function route() {
+    var p = location.hash.slice(2).split('/'), r = p[0] || 'home', a = p[1] ? decodeURIComponent(p[1]) : '';
+    var pages = { home: home, search: search, taxon: taxon, scan: scan, settings: settings, doctor: doctor, plants: plants, care: care, mine: mine, add: add, herbs: herbs, vinegar: vinegar, nature: nature };
+    (pages[r] || home)(a);
+    [].forEach.call(document.querySelectorAll('.tabs a'), function (t) { t.classList.toggle('on', t.getAttribute('data-t') === r); });
+    window.scrollTo(0, 0);
+  }
+  function applyMode() { document.documentElement.setAttribute('data-mode', S.mode); }
+  document.getElementById('mode').onclick = function () { S.mode = S.mode === 'dark' ? 'light' : 'dark'; save(); applyMode(); };
+  window.addEventListener('hashchange', route);
+  applyMode(); route();
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) navigator.serviceWorker.register('sw.js');
+})();
