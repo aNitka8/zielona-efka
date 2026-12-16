@@ -264,24 +264,45 @@
     return card;
   }
   var RATE = { j: ['Jadalny', '#2f8f5b'], o: ['Ostrożnie', '#b7791f'], n: ['Niejadalny', '#6b7280'], t: ['TRUJĄCY', '#c2410c'], s: ['ŚMIERTELNIE TRUJĄCY', '#9f1239'] };
+  var MIES = ['', 'styczeń', 'luty', 'marzec', 'kwiecień', 'maj', 'czerwiec', 'lipiec', 'sierpień', 'wrzesień', 'październik', 'listopad', 'grudzień'];
+  function inSeason(name) { var s = ZE.season[name], m = new Date().getMonth() + 1; return !!s && (s[0] <= s[1] ? m >= s[0] && m <= s[1] : m >= s[0] || m <= s[1]); }
+  function seasonText(name) { var s = ZE.season[name]; return !s ? '' : s[0] === 1 && s[1] === 12 ? 'cały rok' : MIES[s[0]] + ' – ' + MIES[s[1]]; }
+  function pairsCard() {
+    return fold('👀 Nie pomyl! ' + ZE.pairs.length + ' groźnych sobowtórów', function () {
+      return ZE.pairs.map(function (p) {
+        function side(name, label, color) {
+          var m = ZE.mushrooms.filter(function (x) { return x[1] === name; })[0], src = m && img(m[2]), tag = h('b', {}, label);
+          tag.style.color = color;
+          return h('div', {}, src ? h('img', { src: src, alt: name, loading: 'lazy' }) : h('div', { cls: 'noimg' }, '🍄'), tag, h('span', {}, name));
+        }
+        return h('div', { cls: 'pair' }, h('div', { cls: 'two' }, side(p[0], 'Jadalny', '#2f8f5b'), side(p[1], 'Groźny', '#c2410c')), h('p', {}, p[2]));
+      });
+    });
+  }
+  function aidCard() {
+    return fold('🚑 Podejrzenie zatrucia – co robić', function () {
+      return [h('ol', {}, ['Dzwoń 112 od razu – nie czekaj, aż przejdzie.', 'Przy muchomorze sromotnikowym objawy przychodzą po wielu godzinach, potem jest pozorna poprawa. To złudzenie.', 'Zachowaj resztki grzybów, obierki i wymiociny – pomogą lekarzom.', 'Nie pij alkoholu ani mleka i nie wywołuj wymiotów bez polecenia lekarza.', 'Powiedz o wszystkich, którzy jedli to samo danie.'].map(function (t) { return h('li', {}, t); }))];
+    });
+  }
   function mushrooms() {
     var chosen = '', q = h('input', { cls: 'inp', type: 'search', placeholder: 'Szukaj: kurka, muchomor…' }), box = h('div', {});
-    var chips = h('div', { cls: 'chips' }, [''].concat(Object.keys(RATE)).map(function (k) { return h('button', { cls: k ? '' : 'on', onclick: function (e) { chosen = k; [].forEach.call(chips.children, function (c) { c.className = ''; }); e.currentTarget.className = 'on'; draw(); } }, k ? RATE[k][0] : 'Wszystkie'); }));
+    var chips = h('div', { cls: 'chips' }, ['', 'teraz'].concat(Object.keys(RATE)).map(function (k) { return h('button', { cls: k ? '' : 'on', onclick: function (e) { chosen = k; [].forEach.call(chips.children, function (c) { c.className = ''; }); e.currentTarget.className = 'on'; draw(); } }, k === 'teraz' ? '🗓 Teraz rosną' : k ? RATE[k][0] : 'Wszystkie'); }));
     function draw() {
       box.innerHTML = '';
-      var list = ZE.mushrooms.filter(function (m) { return (!chosen || m[0] === chosen) && plain(m[1] + ' ' + m[2] + ' ' + m[3]).indexOf(plain(q.value)) >= 0; });
+      var list = ZE.mushrooms.filter(function (m) { return (!chosen || (chosen === 'teraz' ? inSeason(m[1]) : m[0] === chosen)) && plain(m[1] + ' ' + m[2] + ' ' + m[3]).indexOf(plain(q.value)) >= 0; });
       box.appendChild(h('p', { cls: 'muted' }, 'Grzybów: ' + list.length));
       list.slice().sort(function (x, y) { return x[1].localeCompare(y[1], 'pl'); }).forEach(function (m) {
         var r = RATE[m[0]], badge = h('em', { cls: 'badge' }, r[0]); badge.style.background = r[1];
         var card = fold(m[1], function () {
-          return [h('p', { cls: 'muted' }, h('i', {}, m[2])), figure(m[2], m[1]), h('p', {}, m[3]), h('p', {}, '⚠️ ' + m[4]), about(m[2])];
+          return [h('p', { cls: 'muted' }, h('i', {}, m[2])), figure(m[2], m[1]), h('p', {}, m[3]), h('p', {}, h('b', {}, 'Kiedy rośnie: '), seasonText(m[1])), h('p', {}, '⚠️ ' + m[4]), about(m[2])];
         }, 'mush');
         card.firstChild.appendChild(badge); card.style.borderLeftColor = r[1];
+        if (img(m[2])) card.firstChild.insertBefore(h('img', { cls: 'thumb', src: img(m[2]), alt: '', loading: 'lazy' }), card.firstChild.firstChild);
         box.appendChild(card);
       });
     }
     q.oninput = draw; draw();
-    put(h('h1', {}, 'Grzyby'), h('div', { cls: 'card warn' }, h('b', {}, 'Nigdy nie jedz grzyba na podstawie zdjęcia ani tej apki. '), 'Zbiór pokaż grzyboznawcy – w sanepidzie sprawdzają za darmo. Po zatruciu od razu dzwoń 112.'), q, chips, box);
+    put(h('h1', {}, 'Grzyby'), h('div', { cls: 'card warn' }, h('b', {}, 'Nigdy nie jedz grzyba na podstawie zdjęcia ani tej apki. '), 'Zbiór pokaż grzyboznawcy – w sanepidzie sprawdzają za darmo. Po zatruciu od razu dzwoń 112.'), pairsCard(), aidCard(), q, chips, box);
   }
   function herbs() {
     var q = h('input', { cls: 'inp', type: 'search', placeholder: 'Zioło albo na co…' }), box = h('div', {});
@@ -403,11 +424,60 @@
     var places = all.map(function (m) { return m[0]; }).filter(function (x, i, a) { return a.indexOf(x) === i; });
     var start = today() % all.length, daily = [0, 1, 2, 3, 4].map(function (k) { return (start + k * Math.floor(all.length / 5)) % all.length; });
     var list = all.map(function (m, i) { return i; }).filter(function (i) { return place ? all[i][0] === place : daily.indexOf(i) >= 0; });
-    put(h('h1', {}, set.title), h('div', { cls: 'boost' }, BOOST[(today() + (id === 'yoga' ? 5 : 0)) % BOOST.length]), h('p', {}, 'Dziś zrobione: ', h('b', {}, doneToday(set.key).length), ' · dni z rzędu: ', h('b', {}, streak(set.key))),
+    put(h('h1', {}, set.title), h('div', { cls: 'boost' }, BOOST[(today() + (id === 'yoga' ? 5 : 0)) % BOOST.length]),
+      id === 'moves' ? [sarco(), h('h2', {}, 'Gotowe treningi'), h('div', { cls: 'programs' }, ZE.programs.map(function (p, n) { return h('a', { href: '#/training/' + n }, h('b', {}, p[0]), h('small', {}, p[1])); })), h('h2', {}, 'Pojedyncze ćwiczenia (' + ZE.moves.length + ')')] : null, h('p', {}, 'Dziś zrobione: ', h('b', {}, doneToday(set.key).length), ' · dni z rzędu: ', h('b', {}, streak(set.key))),
       h('div', { cls: 'chips' }, [''].concat(places).map(function (x) { return h('button', { cls: x === place ? 'on' : '', onclick: function () { location.hash = '#/' + id + (x ? '/' + encodeURIComponent(x) : ''); } }, x || 'Zestaw na dziś'); })),
       h('button', { cls: 'btn ghost', onclick: function (e) { S.mute = !S.mute; save(); stopAll(); e.currentTarget.textContent = voiceLabel(); } }, voiceLabel()),
       list.map(function (i) { return moveCard(set, i); }),
       h('div', { cls: 'card warn' }, 'Ćwicz spokojnie, bez bólu. Przy bólu, zawrotach głowy lub duszności przerwij. Jeśli masz kłopoty ze zdrowiem albo jesteś w ciąży, najpierw zapytaj lekarza.'));
+  }
+  /* sarkopenia: po co ćwiczyć siłowo + prosty test krzesła */
+  function sarco() {
+    var out = h('p', {}), t0 = 0, b = h('button', { cls: 'btn block', onclick: function () {
+      if (!t0) { t0 = Date.now(); b.textContent = '⏹ Stop – wstałam 5 razy'; out.textContent = 'Liczę czas…'; return; }
+      var s = (Date.now() - t0) / 1000; t0 = 0; b.textContent = '▶ Zrób test jeszcze raz';
+      out.textContent = 'Twój czas: ' + s.toFixed(1) + ' s. ' + (s > 15 ? 'Powyżej 15 sekund to sygnał słabych mięśni – porozmawiaj z lekarzem i zacznij spokojnie ćwiczyć.' : 'Do 15 sekund to dobry znak. Ćwicz, żeby tak zostało!');
+    } }, '▶ Start testu krzesła');
+    function part(t, p) { return [h('h3', {}, t), h('p', {}, p)]; }
+    return h('details', { cls: 'card sarco' }, h('summary', {}, '💪 Sarkopenia – dlaczego warto budować mięśnie'),
+      part('Co to jest?', 'To stopniowa utrata mięśni i siły z wiekiem. Zaczyna się po cichu: mniej więcej od 30. roku życia tracimy ok. 3–5% mięśni na każde 10 lat, a po menopauzie łatwiej to odczuć. Słabe mięśnie to trudniejsze schody i zakupy, gorsza równowaga, upadki i złamania.'),
+      part('Dobra wiadomość', 'Mięśnie reagują na trening w każdym wieku. To nie jest wyrok – możesz je odbudować. Silne mięśnie pomagają też kościom, cukrowi we krwi i samodzielności na długie lata.'),
+      part('Jak ćwiczyć?', 'Co najmniej 2 razy w tygodniu, wszystkie duże mięśnie: nogi, pośladki, plecy, klatka, ramiona, brzuch. 8–12 powtórzeń, 2–3 serie. Ostatnie 2 powtórzenia mają być trudne, ale zrobione poprawnie. Gdy robi się łatwo – dołóż ciężar. Mięśnie rosną w czasie odpoczynku, więc daj im dzień przerwy.'),
+      part('Od czego zacząć?', 'Butelki z wodą 0,5–1,5 l, potem hantle 1–3 kg, plecak z książkami, guma do ćwiczeń.'),
+      part('Jedzenie dla mięśni', 'Białko w każdym posiłku: jajka, nabiał, ryby, mięso, strączki, tofu. Przy regularnym treningu siłowym często zaleca się ok. 1–1,2 g białka na kilogram masy ciała dziennie. Przy chorych nerkach ilość ustal z lekarzem.'),
+      h('h3', {}, 'Test krzesła'), h('p', {}, 'Usiądź na stabilnym krześle, skrzyżuj ręce na piersi. Naciśnij start, wstań i usiądź 5 razy najszybciej, jak umiesz bezpiecznie, potem stop.'), b, out,
+      h('p', { cls: 'muted' }, 'To nie diagnoza. Źródła: ', h('a', { href: 'https://womenshealth.gov/sarcopenia/about-sarcopenia', target: '_blank', rel: 'noopener' }, 'womenshealth.gov'), ', ', h('a', { href: 'https://www.health.harvard.edu/staying-healthy/muscle-loss-and-protein-needs-in-older-adults', target: '_blank', rel: 'noopener' }, 'Harvard Health'), '; próg 15 s według europejskich zaleceń EWGSOP2.'));
+  }
+  /* trening prowadzony: ćwiczenie po ćwiczeniu, z przerwami i głosem */
+  function training(i) {
+    var pr = ZE.programs[+i]; if (!pr) return moves('');
+    var steps = pr[2].map(function (n) { return ZE.moves.filter(function (m) { return m[2] === n; })[0]; }).filter(Boolean);
+    var box = h('div', {}), k = 0, left = 0, rest = true, paused = false;
+    var go = h('button', { cls: 'btn block', onclick: function () { clearInterval(timer); show(true); tick(); timer = setInterval(tick, 1000); } }, '▶ Zaczynamy');
+    var time = h('div', { cls: 'bigtime' }), pause = h('button', { cls: 'btn ghost', onclick: function () { paused = !paused; pause.textContent = paused ? '▶ Dalej' : '⏸ Pauza'; if (paused && window.speechSynthesis) speechSynthesis.cancel(); } }, '⏸ Pauza');
+    function show(start) {
+      var m = steps[k], pic = h('div', { cls: 'pic' }); pic.innerHTML = ZE.draw(m[2]);
+      if (start) { rest = true; left = 10; paused = false; say('Przygotuj się. ' + m[2]); }
+      box.innerHTML = '';
+      [h('p', { cls: 'muted' }, 'Ćwiczenie ' + (k + 1) + ' z ' + steps.length), h('h2', {}, m[2]), pic, h('p', {}, m[3]), time, pause,
+        h('button', { cls: 'btn ghost', onclick: function () { next(); } }, 'Pomiń ⏭')].forEach(function (x) { box.appendChild(x); });
+    }
+    function next() {
+      if (++k >= steps.length) {
+        clearInterval(timer); box.innerHTML = ''; box.appendChild(h('div', { cls: 'boost' }, 'Cały trening zrobiony! Brawo, Efka! 🏆')); say('Brawo! Cały trening zrobiony.');
+        steps.forEach(function (m) { markDone('moved', ZE.moves.indexOf(m)); }); return;
+      }
+      show(true);
+    }
+    function tick() {
+      if (paused) return;
+      time.textContent = (rest ? 'Za chwilę: ' : 'Ćwicz: ') + left + ' s';
+      if (left <= 0) { if (rest) { rest = false; left = steps[k][4]; say('Start!'); } else next(); return; }
+      if (left <= 3) say(NUMS[left]); else if (!rest && left % 20 === 0 && left !== steps[k][4]) say('Jeszcze ' + left + ' sekund');
+      left--;
+    }
+    box.appendChild(h('ol', {}, steps.map(function (m) { return h('li', {}, m[2]); }))); box.appendChild(go);
+    put(h('a', { href: '#/moves' }, '← Ćwiczenia'), h('h1', {}, pr[0]), h('p', { cls: 'muted' }, pr[1] + ' · między ćwiczeniami 10 sekund przerwy'), box);
   }
   function moves(place) { practice('moves', place); }
   function yoga(place) { practice('yoga', place); }
@@ -415,7 +485,7 @@
   function route() {
     stopAll();
     var p = location.hash.slice(2).split('/'), r = p[0] || 'home', a = p[1] ? decodeURIComponent(p[1]) : '';
-    var pages = { home: home, search: search, taxon: taxon, scan: scan, settings: settings, doctor: doctor, plants: plants, care: care, mine: mine, add: add, herbs: herbs, mushrooms: mushrooms, vinegar: vinegar, nature: nature, org: org, moves: moves, yoga: yoga };
+    var pages = { home: home, search: search, taxon: taxon, scan: scan, settings: settings, doctor: doctor, plants: plants, care: care, mine: mine, add: add, herbs: herbs, mushrooms: mushrooms, vinegar: vinegar, nature: nature, org: org, moves: moves, yoga: yoga, training: training };
     (pages[r] || home)(a);
     [].forEach.call(document.querySelectorAll('.tabs a'), function (t) { t.classList.toggle('on', t.getAttribute('data-t') === r); });
     window.scrollTo(0, 0);

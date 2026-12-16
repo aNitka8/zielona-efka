@@ -94,15 +94,17 @@
   var seq = 0;
   ZE.draw = function (name) {
     var x = D[name] || D[(ZE.alias || {})[name]]; if (!x) return '';
-    var a = x[1].split(' '), b = x[2].split(' '), props = x[0].split(' '), id = 'zg' + (++seq), bottles = props.indexOf('bottles') >= 0;
+    var a = x[1].split(' '), b = x[2].split(' '), props = x[0].split(' '), id = 'zg' + (++seq), bottles = props.indexOf('bottles') >= 0, weights = props.indexOf('weights') >= 0;
+    /* hantel: sztanga z dwoma talerzami */
+    function bell(i) { return dot(a, b, i, 2.2, 0, 0, '#334155') + dot(a, b, i, 2.2, -3, 0, '#334155') + dot(a, b, i, 2.2, 3, 0, '#334155') + dot(a, b, i, 4.5, -6, 0, '#0f172a') + dot(a, b, i, 4.5, 6, 0, '#0f172a'); }
     function bottle(i) { return dot(a, b, i, 4.5, 0, -3, '#38bdf8') + dot(a, b, i, 2, 0, -9, '#0369a1'); }
     return '<svg viewBox="0 0 200 130" role="img" aria-label="Rysunek: ' + name + '">' +
       '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9fbe9"/><stop offset=".55" stop-color="#dff1ff"/><stop offset="1" stop-color="#ffe9f3"/></linearGradient></defs>' +
       '<rect width="200" height="130" rx="16" fill="url(#' + id + ')"/><circle cx="36" cy="34" r="24" fill="#fff" opacity=".55"/><circle cx="172" cy="92" r="34" fill="#fff" opacity=".4"/><ellipse cx="100" cy="120" rx="76" ry="4.500" fill="#1f6b45" opacity=".12"/>' +
-      props.map(function (k) { return k === 'pillow' || k === 'bottles' ? '' : P[k] || ''; }).join('') +
+      props.map(function (k) { return k === 'pillow' || k === 'bottles' || k === 'weights' ? '' : P[k] || ''; }).join('') +
       limb(a, b, [1, 5, 6], '#e0a47e', 6.5) + limb(a, b, [2, 9, 10], '#4c4a78', 9) + dot(a, b, 10, 4.5, 2, 0, '#e5e7eb') +
       limb(a, b, [1, 2], '#ff6f61', 14) + limb(a, b, [2, 7, 8], '#312e5c', 10.5) + dot(a, b, 2, 7, 0, 0, '#312e5c') + dot(a, b, 8, 5, 2, 0, '#fff') +
-      head(a, b) + limb(a, b, [1, 3, 4], '#f6c6a0', 6.5) + dot(a, b, 1, 6, 0, 1, '#ff6f61') + (bottles ? bottle(4) + bottle(6) : '') + (props.indexOf('pillow') >= 0 ? P.pillow : '') + '</svg>';
+      head(a, b) + limb(a, b, [1, 3, 4], '#f6c6a0', 6.5) + dot(a, b, 1, 6, 0, 1, '#ff6f61') + (bottles ? bottle(4) + bottle(6) : '') + (weights ? bell(4) + bell(6) : '') + (props.indexOf('pillow') >= 0 ? P.pillow : '') + '</svg>';
   };
   /* mała ikonka: biała sylwetka na kolorowym tle */
   var GRAD = [['#34d399', '#0f766e'], ['#fb923c', '#e11d48'], ['#818cf8', '#6d28d9'], ['#38bdf8', '#1d4ed8'], ['#f472b6', '#a21caf']];

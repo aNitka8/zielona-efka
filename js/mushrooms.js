@@ -90,3 +90,35 @@ ZE.mushrooms = [
   ['s', 'Strzępiak ceglasty', 'Inosperma erubescens', 'Białawy, potem ceglastoczerwony, włóknisty kapelusz.', 'Śmiertelnie trujący (muskaryna).'],
   ['s', 'Czubajeczka brązowoczerwonawa', 'Lepiota brunneoincarnata', 'Mały parasolik z winnobrązowymi łuskami, w parkach.', 'Śmiertelna – niszczy wątrobę.']
 ];
+
+/* Orientacyjna pora roku (miesiące od–do). Liczy się też pogoda. */
+ZE.season = {};
+(function () {
+  var s = function (a, b, names) { names.split('|').forEach(function (n) { ZE.season[n] = [a, b]; }); };
+  s(6, 10, 'Borowik szlachetny (prawdziwek)|Borowik ceglastopory|Borowik ponury|Koźlarz babka|Koźlarz czerwony|Koźlarz pomarańczowożółty|Podgrzybek zajączek|Gołąbek zielonawy|Gołąbek wyborny (modrożółty)|Gołąbek oliwkowy|Gołąbek wymiotny|Pieczarka karbolowa|Borowik szatański');
+  s(5, 9, 'Borowik usiatkowany|Żółciak siarkowy|Żagiew łuskowata|Muchomor plamisty|Muchomor czerwieniejący|Strzępiak ceglasty');
+  s(6, 11, 'Borowik sosnowy|Podgrzybek brunatny|Podgrzybek złotopory|Pieprznik jadalny (kurka)|Czubajka kania|Czubajka czerwieniejąca|Muchomor sromotnikowy (zielonawy)|Muchomor jadowity|Muchomor cytrynowy|Pieczarka polna|Pieczarka leśna|Purchawka chropowata|Tęgoskór pospolity|Krowiak podwinięty (olszówka)|Czubajeczka cuchnąca|Czubajeczka brązowoczerwonawa|Sromotnik smrodliwy (bezwstydny)|Goryczak żółciowy|Uszak bzowy');
+  s(7, 10, 'Piaskowiec kasztanowaty|Kolczak obłączasty|Lejkowiec dęty|Siedzuń sosnowy (kozia broda)|Ozorek dębowy|Purchawica olbrzymia|Mleczaj smaczny|Wieruszka zatokowata|Kielichowiec oliwny|Zasłonak rudy');
+  s(8, 11, 'Maślak zwyczajny|Maślak żółty (modrzewiowy)|Maślak sitarz|Maślak pstry|Pieprznik trąbkowy|Mleczaj rydz|Mleczaj świerkowy (rydz)|Mleczaj wełnianka|Muchomor czerwony|Gąska niekształtna (siwa)|Gąska tygrysia|Gąska zielonka|Lejkówka jadowita|Lisówka pomarańczowa|Zasłonak rubinowy (spiczasty)|Łysiczka lancetowata|Gwiazdosz potrójny|Wodnicha modrzewiowa|Maślanka wiązkowa|Hełmówka obrzeżona|Czernidłak kołpakowaty|Soplówka jeżowata');
+  s(9, 11, 'Opieńka miodowa|Opieńka ciemna|Gąsówka naga (fioletowa)');
+  s(5, 10, 'Twardzioszek przydrożny|Czernidłak pospolity|Boczniak łyżkowaty');
+  s(10, 3, 'Boczniak ostrygowaty|Płomiennica zimowa (zimówka)');
+  s(3, 5, 'Smardz jadalny|Naparstniczka czeska|Piestrzenica kasztanowata|Muchomor wiosenny');
+  s(1, 4, 'Czarka austriacka');
+  s(1, 12, 'Wrośniak różnobarwny|Hubiak pospolity|Białoporek brzozowy|Lakownica spłaszczona');
+})();
+/* Nie pomyl: [jadalny, groźny sobowtór, po czym poznać] */
+ZE.pairs = [
+  ['Czubajka kania', 'Muchomor sromotnikowy (zielonawy)', 'Kania ma łuski, ruchomy pierścień, zygzaki na trzonie i bulwę BEZ pochwy. Sromotnik ma gładki zielonkawy kapelusz i pochwę (woreczek) u dołu.'],
+  ['Pieczarka polna', 'Muchomor jadowity', 'Pieczarka ma blaszki różowe, potem brązowe. Muchomor ma zawsze białe blaszki i pochwę u dołu.'],
+  ['Gołąbek zielonawy', 'Muchomor sromotnikowy (zielonawy)', 'Gołąbek nie ma pierścienia ani pochwy, a trzon łamie się jak kreda.'],
+  ['Pieprznik jadalny (kurka)', 'Lisówka pomarańczowa', 'Kurka ma grube fałdy zrośnięte z kapeluszem i biały w środku miąższ. Lisówka – cienkie, gęste, pomarańczowe blaszki.'],
+  ['Borowik szlachetny (prawdziwek)', 'Goryczak żółciowy', 'Goryczak ma różowiejące pory i ciemną siateczkę. Jest bardzo gorzki.'],
+  ['Opieńka miodowa', 'Maślanka wiązkowa', 'Maślanka jest siarkowożółta, ma zielonkawe blaszki i nie ma pierścienia.'],
+  ['Płomiennica zimowa (zimówka)', 'Hełmówka obrzeżona', 'Zimówka nie ma pierścienia i ma aksamitny, ciemny trzon. Hełmówka ma pierścionek.'],
+  ['Smardz jadalny', 'Piestrzenica kasztanowata', 'Smardz ma jamki jak plaster miodu i jest pusty. Piestrzenica jest pofałdowana jak mózg.'],
+  ['Pieprznik trąbkowy', 'Zasłonak rubinowy (spiczasty)', 'Kurka trąbkowa ma pusty trzon i fałdy. Zasłonak ma prawdziwe blaszki i pełny trzon.'],
+  ['Twardzioszek przydrożny', 'Lejkówka jadowita', 'Twardzioszek ma rzadkie blaszki i sprężysty trzon. Lejkówka – gęste, zbiegające na trzon.'],
+  ['Mleczaj rydz', 'Mleczaj wełnianka', 'Rydz puszcza pomarańczowe mleczko, wełnianka białe i ma włochaty brzeg.'],
+  ['Purchawka chropowata', 'Tęgoskór pospolity', 'Purchawka w środku biała i miękka, tęgoskór twardy i ciemny.']
+];

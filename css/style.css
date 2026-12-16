@@ -73,3 +73,15 @@ details summary { cursor: pointer; font-weight: 700; }
 .mhead .ico { width: 46px; height: 46px; display: block; }
 .pic svg { border-radius: 16px; }
 .boost { background: linear-gradient(120deg, #0f766e, #6d28d9); color: #fff; font-weight: 700; border-radius: 16px; padding: .8rem 1rem; text-align: center; }
+.programs { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+main .programs a { display: block; background: linear-gradient(135deg, #0f766e, #2f8f5b); color: #fff; border-radius: 14px; padding: .7rem; text-decoration: none; line-height: 1.3; }
+.programs small { display: block; opacity: .85; font-size: .75rem; margin-top: .2rem; }
+.sarco { border: 2px solid #2f8f5b; }
+.sarco summary { font-weight: 700; }
+.sarco h3 { margin: .7rem 0 .2rem; font-size: 1rem; }
+.bigtime { font-size: 1.8rem; font-weight: 700; text-align: center; margin: .5rem 0; }
+.thumb { width: 40px; height: 40px; object-fit: cover; border-radius: 10px; vertical-align: middle; margin-right: .5rem; }
+.pair { border-top: 1px solid var(--line); padding-top: .6rem; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.two div { display: flex; flex-direction: column; font-size: .8rem; }
+.two img, .two .noimg { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; display: grid; place-items: center; font-size: 2rem; }

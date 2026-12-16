@@ -1474,5 +1474,130 @@ ZE.photos = {
   "calluna-vulgaris.jpg",
   "(c) Sean Womack, some rights reserved (CC BY-NC), uploaded by Sean Womack",
   "Calluna vulgaris"
+ ],
+ "Boletus reticulatus": [
+  "boletus-reticulatus.jpg",
+  "(c) Felipe Hidalgo, some rights reserved (CC BY-NC), uploaded by Felipe Hidalgo",
+  "Boletus reticulatus"
+ ],
+ "Boletus pinophilus": [
+  "boletus-pinophilus.jpg",
+  "(c) Tatyana Zarubo, some rights reserved (CC BY-NC), uploaded by Tatyana Zarubo",
+  "Boletus pinophilus"
+ ],
+ "Imleria badia": [
+  "imleria-badia.jpg",
+  "(c) Federico Calledda, some rights reserved (CC BY-NC), uploaded by Federico Calledda",
+  "Imleria badia"
+ ],
+ "Xerocomus subtomentosus": [
+  "xerocomus-subtomentosus.jpg",
+  "(c) Davide Puddu, some rights reserved (CC BY), uploaded by Davide Puddu",
+  "Xerocomus subtomentosus"
+ ],
+ "Xerocomellus chrysenteron": [
+  "xerocomellus-chrysenteron.jpg",
+  "(c) Marco Floriani, some rights reserved (CC BY-NC), uploaded by Marco Floriani",
+  "Xerocomellus chrysenteron"
+ ],
+ "Suillus grevillei": [
+  "suillus-grevillei.jpg",
+  "(c) Светлана Мещерягина, some rights reserved (CC BY-NC), uploaded by Светлана Мещерягина",
+  "Suillus grevillei"
+ ],
+ "Suillus bovinus": [
+  "suillus-bovinus.jpg",
+  "(c) Jerry Cooper, some rights reserved (CC BY), uploaded by Jerry Cooper",
+  "Suillus bovinus"
+ ],
+ "Suillus variegatus": [
+  "suillus-variegatus.jpg",
+  "(c) Federico Calledda, some rights reserved (CC BY-NC), uploaded by Federico Calledda",
+  "Suillus variegatus"
+ ],
+ "Leccinum scabrum": [
+  "leccinum-scabrum.jpg",
+  "(c) Federico Calledda, some rights reserved (CC BY-NC), uploaded by Federico Calledda",
+  "Leccinum scabrum"
+ ],
+ "Leccinum aurantiacum": [
+  "leccinum-aurantiacum.jpg",
+  "(c) Federico Calledda, some rights reserved (CC BY-NC), uploaded by Federico Calledda",
+  "Leccinum aurantiacum"
+ ],
+ "Leccinum versipelle": [
+  "leccinum-versipelle.jpg",
+  "(c) Federico Calledda, some rights reserved (CC BY-NC), uploaded by Federico Calledda",
+  "Leccinum versipelle"
+ ],
+ "Neoboletus erythropus": [
+  "neoboletus-erythropus.jpg",
+  "(c) Federico Calledda, some rights reserved (CC BY-NC), uploaded by Federico Calledda",
+  "Neoboletus erythropus"
+ ],
+ "Suillellus luridus": [
+  "suillellus-luridus.jpg",
+  "(c) Federico Calledda, some rights reserved (CC BY-NC), uploaded by Federico Calledda",
+  "Suillellus luridus"
+ ],
+ "Gyroporus castaneus": [
+  "gyroporus-castaneus.jpg",
+  "(c) Federico Calledda, some rights reserved (CC BY-NC), uploaded by Federico Calledda",
+  "Gyroporus castaneus"
+ ],
+ "Craterellus tubaeformis": [
+  "craterellus-tubaeformis.jpg",
+  "(c) growbadlands, some rights reserved (CC BY-NC), uploaded by growbadlands",
+  "Craterellus tubaeformis"
+ ],
+ "Craterellus cornucopioides": [
+  "craterellus-cornucopioides.jpg",
+  "(c) Paul George, some rights reserved (CC BY-NC-SA), uploaded by Paul George",
+  "Craterellus cornucopioides"
+ ],
+ "Hydnum repandum": [
+  "hydnum-repandum.jpg",
+  "(c) Piotr Lukasik, some rights reserved (CC BY), uploaded by Piotr Lukasik",
+  "Hydnum repandum"
+ ],
+ "Chlorophyllum rhacodes": [
+  "chlorophyllum-rhacodes.jpg",
+  "(c) Peter O'Connor aka anemoneprojectors, some rights reserved (CC BY-SA)",
+  "Chlorophyllum rhacodes"
+ ],
+ "Russula virescens": [
+  "russula-virescens.jpg",
+  "(c) hitomi_y, some rights reserved (CC BY-NC), uploaded by hitomi_y",
+  "Russula virescens"
+ ],
+ "Russula cyanoxantha": [
+  "russula-cyanoxantha.jpg",
+  "(c) Federico Calledda, some rights reserved (CC BY-NC), uploaded by Federico Calledda",
+  "Russula cyanoxantha"
+ ],
+ "Russula olivacea": [
+  "russula-olivacea.jpg",
+  "(c) Nicolas Schwab, some rights reserved (CC BY-NC), uploaded by Nicolas Schwab",
+  "Russula olivacea"
+ ],
+ "Lactarius deliciosus": [
+  "lactarius-deliciosus.jpg",
+  "(c) timendez, some rights reserved (CC BY-NC), uploaded by timendez",
+  "Lactarius deliciosus"
+ ],
+ "Lactarius deterrimus": [
+  "lactarius-deterrimus.jpg",
+  "(c) John Plischke, some rights reserved (CC BY-NC), uploaded by John Plischke",
+  "Lactarius deterrimus"
+ ],
+ "Armillaria mellea": [
+  "armillaria-mellea.jpg",
+  "(c) Nathan Wilson, some rights reserved (CC BY-SA)",
+  "Armillaria mellea"
+ ],
+ "Armillaria ostoyae": [
+  "armillaria-ostoyae.jpg",
+  "(c) Marco Floriani, some rights reserved (CC BY-NC), uploaded by Marco Floriani",
+  "Armillaria ostoyae"
  ]
 };
