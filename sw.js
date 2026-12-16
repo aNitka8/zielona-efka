@@ -1,5 +1,5 @@
-const CACHE = 'zef-0.6.0';
-const FILES = ['./', 'index.html', 'css/style.css', 'js/data.js', 'js/data2.js', 'js/photos.js', 'js/vinegars.js', 'js/moves.js', 'js/draw.js', 'js/app.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'fonts/caveat-latin.woff2', 'fonts/caveat-latin-ext.woff2'];
+const CACHE = 'zef-0.7.0';
+const FILES = ['./', 'index.html', 'css/style.css', 'js/data.js', 'js/data2.js', 'js/photos.js', 'js/vinegars.js', 'js/moves.js', 'js/draw.js', 'js/more.js', 'js/info.js', 'js/app.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'fonts/caveat-latin.woff2', 'fonts/caveat-latin-ext.woff2'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('zef-') && x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {

@@ -1004,5 +1004,475 @@ ZE.photos = {
   "allium-cepa.jpg",
   "(c) Monteregina (Nicole), some rights reserved (CC BY-NC-SA)",
   "Allium cepa"
+ ],
+ "Astrophytum myriostigma": [
+  "astrophytum-myriostigma.jpg",
+  "(c) sergioniebla, some rights reserved (CC BY-NC-SA), uploaded by sergioniebla",
+  "Astrophytum myriostigma"
+ ],
+ "Ferocactus": [
+  "ferocactus.jpg",
+  "(c) CK2AZ, some rights reserved (CC BY), uploaded by CK2AZ",
+  "Ferocactus"
+ ],
+ "Espostoa lanata": [
+  "espostoa-lanata.jpg",
+  "(c) Nick Moore, some rights reserved (CC BY-NC), uploaded by Nick Moore",
+  "Espostoa lanata"
+ ],
+ "Cereus repandus": [
+  "cereus-repandus.jpg",
+  "(c) Eric Knight, some rights reserved (CC BY), uploaded by Eric Knight",
+  "Cereus repandus"
+ ],
+ "Epiphyllum oxypetalum": [
+  "epiphyllum-oxypetalum.jpg",
+  "(c) Pravin Kawale, some rights reserved (CC BY-NC), uploaded by Pravin Kawale",
+  "Epiphyllum oxypetalum"
+ ],
+ "Parodia": [
+  "parodia.jpg",
+  "(c) Ary Mailhos, some rights reserved (CC BY-NC), uploaded by Ary Mailhos",
+  "Parodia"
+ ],
+ "Agave americana": [
+  "agave-americana.jpg",
+  "(c) Pau Arranz Morell, some rights reserved (CC BY-NC), uploaded by Pau Arranz Morell",
+  "Agave americana"
+ ],
+ "Graptopetalum paraguayense": [
+  "graptopetalum-paraguayense.jpg",
+  "(c) Luis Jesús Saldaña, some rights reserved (CC BY-NC), uploaded by Luis Jesús Saldaña",
+  "Graptopetalum paraguayense"
+ ],
+ "Kalanchoe tomentosa": [
+  "kalanchoe-tomentosa.jpg",
+  "(c) kenbehrens, some rights reserved (CC BY-NC)",
+  "Kalanchoe tomentosa"
+ ],
+ "Kalanchoe daigremontiana": [
+  "kalanchoe-daigremontiana.jpg",
+  "(c) Pedro G Coscarelli, some rights reserved (CC BY-NC), uploaded by Pedro G Coscarelli",
+  "Kalanchoe daigremontiana"
+ ],
+ "Stapelia gigantea": [
+  "stapelia-gigantea.jpg",
+  "(c) riccardocavalcante, some rights reserved (CC BY-NC), uploaded by riccardocavalcante",
+  "Stapelia gigantea"
+ ],
+ "Haworthiopsis attenuata": [
+  "haworthiopsis-attenuata.jpg",
+  "(c) joanyoung, some rights reserved (CC BY-NC)",
+  "Haworthiopsis attenuata"
+ ],
+ "Musa acuminata": [
+  "musa-acuminata.jpg",
+  "(c) Greg Lasley, some rights reserved (CC BY-NC), uploaded by Greg Lasley",
+  "Musa acuminata"
+ ],
+ "Coffea arabica": [
+  "coffea-arabica.jpg",
+  "(c) Andrea Talone Rìo, some rights reserved (CC BY-NC), uploaded by Andrea Talone Rìo",
+  "Coffea arabica"
+ ],
+ "Persea americana": [
+  "persea-americana.jpg",
+  "(c) taylorrmp, some rights reserved (CC BY-NC)",
+  "Persea americana"
+ ],
+ "Ficus lyrata": [
+  "ficus-lyrata.jpg",
+  "(c) Cerlin Ng, some rights reserved (CC BY-NC-SA)",
+  "Ficus lyrata"
+ ],
+ "Ficus elastica": [
+  "ficus-elastica.jpg",
+  "(c) Yoav Daniel Bar-Ness, some rights reserved (CC BY), uploaded by Yoav Daniel Bar-Ness",
+  "Ficus elastica"
+ ],
+ "Cissus rhombifolia": [
+  "cissus-rhombifolia.jpg",
+  "(c) Eric Knight, some rights reserved (CC BY)",
+  "Cissus alata"
+ ],
+ "Stephanotis floribunda": [
+  "stephanotis-floribunda.jpg",
+  "(c) Rafael Valls, some rights reserved (CC BY-NC)",
+  "Stephanotis floribunda"
+ ],
+ "Gardenia jasminoides": [
+  "gardenia-jasminoides.jpg",
+  "(c) emanon, some rights reserved (CC BY-NC), uploaded by emanon",
+  "Gardenia jasminoides"
+ ],
+ "Jasminum sambac": [
+  "jasminum-sambac.jpg",
+  "(c) Yuwaraj Gurjar, some rights reserved (CC BY-NC), uploaded by Yuwaraj Gurjar",
+  "Jasminum sambac"
+ ],
+ "Nerium oleander": [
+  "nerium-oleander.jpg",
+  "(c) Cheng-wei, Liu (Jack), some rights reserved (CC BY-NC), uploaded by Cheng-wei, Liu (Jack)",
+  "Nerium oleander"
+ ],
+ "Hydrangea macrophylla": [
+  "hydrangea-macrophylla.jpg",
+  "(c) miyuu, some rights reserved (CC BY-NC)",
+  "Hydrangea macrophylla"
+ ],
+ "Rosa chinensis": [
+  "rosa-chinensis.jpg",
+  "(c) eec, some rights reserved (CC BY-NC), uploaded by eec",
+  "Rosa chinensis"
+ ],
+ "Gerbera jamesonii": [
+  "gerbera-jamesonii.jpg",
+  "(c) Joan Faiola, some rights reserved (CC BY-NC), uploaded by Joan Faiola",
+  "Gerbera jamesonii"
+ ],
+ "Clivia miniata": [
+  "clivia-miniata.jpg",
+  "(c) Allister Starke, some rights reserved (CC BY-NC), uploaded by Allister Starke",
+  "Clivia miniata"
+ ],
+ "Oxalis triangularis": [
+  "oxalis-triangularis.jpg",
+  "(c) wintovka, some rights reserved (CC BY-NC), uploaded by wintovka",
+  "Oxalis triangularis"
+ ],
+ "Dionaea muscipula": [
+  "dionaea-muscipula.jpg",
+  "(c) Galen Green, some rights reserved (CC BY-NC), uploaded by Galen Green",
+  "Dionaea muscipula"
+ ],
+ "Nepenthes": [
+  "nepenthes.jpg",
+  "(c) Vijay Anand Ismavel, some rights reserved (CC BY-NC)",
+  "Nepenthes"
+ ],
+ "Cyperus alternifolius": [
+  "cyperus-alternifolius.jpg",
+  "(c) fotis-samaritakis, some rights reserved (CC BY-NC), uploaded by fotis-samaritakis",
+  "Cyperus alternifolius"
+ ],
+ "Stevia rebaudiana": [
+  "stevia-rebaudiana.jpg",
+  "(c) lskrida, some rights reserved (CC BY-NC)",
+  "Stevia rebaudiana"
+ ],
+ "Hyssopus officinalis": [
+  "hyssopus-officinalis.jpg",
+  "(c) Jordi Bassols Garcia, some rights reserved (CC BY-NC), uploaded by Jordi Bassols Garcia",
+  "Hyssopus officinalis"
+ ],
+ "Satureja hortensis": [
+  "satureja-hortensis.jpg",
+  "(c) Thomas Bütikofer, some rights reserved (CC BY-NC), uploaded by Thomas Bütikofer",
+  "Satureja hortensis"
+ ],
+ "Allium ursinum": [
+  "allium-ursinum.jpg",
+  "(c) Ulrika, some rights reserved (CC BY)",
+  "Allium ursinum"
+ ],
+ "Valeriana officinalis": [
+  "valeriana-officinalis.jpg",
+  "(c) dziugasindr, some rights reserved (CC BY-NC)",
+  "Valeriana officinalis"
+ ],
+ "Echinacea purpurea": [
+  "echinacea-purpurea.jpg",
+  "(c) Isaac Krauss, some rights reserved (CC BY-NC), uploaded by Isaac Krauss",
+  "Echinacea purpurea"
+ ],
+ "Borago officinalis": [
+  "borago-officinalis.jpg",
+  "(c) Paul Werner Süss, some rights reserved (CC BY-NC), uploaded by Paul Werner Süss",
+  "Borago officinalis"
+ ],
+ "Anthriscus cerefolium": [
+  "anthriscus-cerefolium.jpg",
+  "(c) Krylenko VV, some rights reserved (CC BY-NC), uploaded by Krylenko VV",
+  "Anthriscus cerefolium"
+ ],
+ "Tropaeolum majus": [
+  "tropaeolum-majus.jpg",
+  "(c) nicoleftr, some rights reserved (CC BY-NC)",
+  "Tropaeolum majus"
+ ],
+ "Mustela furo": [
+  "mustela-furo.jpg",
+  "(c) \nAlfredo Gutiérrez, some rights reserved (CC BY-SA)",
+  "Mustela furo"
+ ],
+ "Serinus canaria": [
+  "serinus-canaria.jpg",
+  "(c) Juan Emilio, some rights reserved (CC BY-SA)",
+  "Serinus canaria"
+ ],
+ "Carassius auratus": [
+  "carassius-auratus.jpg",
+  "(c) tigress16, some rights reserved (CC BY-NC)",
+  "Carassius auratus"
+ ],
+ "Testudo horsfieldii": [
+  "testudo-horsfieldii.jpg",
+  "(c) Parham Beyhaghi, some rights reserved (CC BY-NC), uploaded by Parham Beyhaghi",
+  "Testudo horsfieldii"
+ ],
+ "Equus asinus": [
+  "equus-asinus.jpg",
+  "(c) Justyn Stahl, some rights reserved (CC BY-NC), uploaded by Justyn Stahl",
+  "Equus asinus"
+ ],
+ "Anser anser": [
+  "anser-anser.jpg",
+  "(c) Frans Vandewalle, some rights reserved (CC BY-NC)",
+  "Anser anser"
+ ],
+ "Anas platyrhynchos": [
+  "anas-platyrhynchos.jpg",
+  "(c) anonymous, some rights reserved (CC BY-SA)",
+  "Anas platyrhynchos"
+ ],
+ "Meleagris gallopavo": [
+  "meleagris-gallopavo.jpg",
+  "(c) Matt K, some rights reserved (CC BY-NC), uploaded by Matt K",
+  "Meleagris gallopavo"
+ ],
+ "Sorex araneus": [
+  "sorex-araneus.jpg",
+  "(c) Graham Clarkson, some rights reserved (CC BY-NC), uploaded by Graham Clarkson",
+  "Sorex araneus"
+ ],
+ "Myotis daubentonii": [
+  "myotis-daubentonii.jpg",
+  "(c) Martin Grimm, some rights reserved (CC BY-NC), uploaded by Martin Grimm",
+  "Myotis daubentonii"
+ ],
+ "Anguis fragilis": [
+  "anguis-fragilis.jpg",
+  "(c) royc614, some rights reserved (CC BY-NC), uploaded by royc614",
+  "Anguis fragilis"
+ ],
+ "Cyanistes caeruleus": [
+  "cyanistes-caeruleus.jpg",
+  "(c) rorygardner79, some rights reserved (CC BY-NC)",
+  "Cyanistes caeruleus"
+ ],
+ "Pica pica": [
+  "pica-pica.jpg",
+  "(c) lsimuns, some rights reserved (CC BY-NC)",
+  "Pica"
+ ],
+ "Coloeus monedula": [
+  "coloeus-monedula.jpg",
+  "(c) Ad Konings, some rights reserved (CC BY-NC), uploaded by Ad Konings",
+  "Coloeus monedula"
+ ],
+ "Pyrrhula pyrrhula": [
+  "pyrrhula-pyrrhula.jpg",
+  "(c) yury-redkin, some rights reserved (CC BY-NC), uploaded by yury-redkin",
+  "Pyrrhula pyrrhula"
+ ],
+ "Ardea cinerea": [
+  "ardea-cinerea.jpg",
+  "(c) Frank Sengpiel, some rights reserved (CC BY), uploaded by Frank Sengpiel",
+  "Ardea cinerea"
+ ],
+ "Grus grus": [
+  "grus-grus.jpg",
+  "(c) Tarique Sani, some rights reserved (CC BY-NC-SA)",
+  "Grus grus"
+ ],
+ "Cuculus canorus": [
+  "cuculus-canorus.jpg",
+  "(c) Oleg, some rights reserved (CC BY-NC), uploaded by Oleg",
+  "Cuculus canorus"
+ ],
+ "Sturnus vulgaris": [
+  "sturnus-vulgaris.jpg",
+  "(c) Shiva Shenoy, some rights reserved (CC BY), uploaded by Shiva Shenoy",
+  "Sturnus vulgaris"
+ ],
+ "Alcedo atthis": [
+  "alcedo-atthis.jpg",
+  "(c) Mark Kilner, some rights reserved (CC BY-NC-SA)",
+  "Alcedo atthis"
+ ],
+ "Alces alces": [
+  "alces-alces.jpg",
+  "(c) mikaelsoderberg, some rights reserved (CC BY)",
+  "Alces alces"
+ ],
+ "Canis lupus": [
+  "canis-lupus.jpg",
+  "(c) Brian Starzomski, some rights reserved (CC BY-NC), uploaded by Brian Starzomski",
+  "Canis lupus"
+ ],
+ "Lepus europaeus": [
+  "lepus-europaeus.jpg",
+  "(c) Paul Cools, some rights reserved (CC BY-NC), uploaded by Paul Cools",
+  "Lepus europaeus"
+ ],
+ "Martes martes": [
+  "martes-martes.jpg",
+  "(c) Jan-Åge Pedersen, some rights reserved (CC BY-NC), uploaded by Jan-Åge Pedersen",
+  "Martes martes"
+ ],
+ "Anax imperator": [
+  "anax-imperator.jpg",
+  "(c) Ludivine Lamare, some rights reserved (CC BY), uploaded by Ludivine Lamare",
+  "Anax imperator"
+ ],
+ "Gonepteryx rhamni": [
+  "gonepteryx-rhamni.jpg",
+  "(c) Andrey Ponomarev, some rights reserved (CC BY-NC), uploaded by Andrey Ponomarev",
+  "Gonepteryx rhamni"
+ ],
+ "Mantis religiosa": [
+  "mantis-religiosa.jpg",
+  "(c) Ryszard, some rights reserved (CC BY-NC)",
+  "Mantis religiosa"
+ ],
+ "Lucanus cervus": [
+  "lucanus-cervus.jpg",
+  "(c) Diego González Dopico, some rights reserved (CC BY), uploaded by Diego González Dopico",
+  "Lucanus cervus"
+ ],
+ "Lissotriton vulgaris": [
+  "lissotriton-vulgaris.jpg",
+  "(c) Vit Lukas, some rights reserved (CC BY-NC), uploaded by Vit Lukas",
+  "Lissotriton vulgaris"
+ ],
+ "Esox lucius": [
+  "esox-lucius.jpg",
+  "(c) Frédéric ANDRE, some rights reserved (CC BY-NC), uploaded by Frédéric ANDRE",
+  "Esox lucius"
+ ],
+ "Lutra lutra": [
+  "lutra-lutra.jpg",
+  "(c) Tomi Tirkkonen, some rights reserved (CC BY-NC-SA)",
+  "Lutra lutra"
+ ],
+ "Halichoerus grypus": [
+  "halichoerus-grypus.jpg",
+  "(c) Wolfgang Bettighofer, some rights reserved (CC BY-NC), uploaded by Wolfgang Bettighofer",
+  "Halichoerus grypus"
+ ],
+ "Panthera tigris": [
+  "panthera-tigris.jpg",
+  "(c) omveerchoudhary, some rights reserved (CC BY-NC)",
+  "Panthera tigris"
+ ],
+ "Osphranter rufus": [
+  "osphranter-rufus.jpg",
+  "(c) Nik Borrow, some rights reserved (CC BY-NC)",
+  "Osphranter rufus"
+ ],
+ "Equus quagga": [
+  "equus-quagga.jpg",
+  "(c) ispylifers, some rights reserved (CC BY-NC)",
+  "Equus quagga"
+ ],
+ "Phoenicopterus roseus": [
+  "phoenicopterus-roseus.jpg",
+  "(c) cog2022, some rights reserved (CC BY-NC)",
+  "Phoenicopterus roseus"
+ ],
+ "Chamaeleo calyptratus": [
+  "chamaeleo-calyptratus.jpg",
+  "(c) Bobby Bok, some rights reserved (CC BY-NC), uploaded by Bobby Bok",
+  "Chamaeleo calyptratus"
+ ],
+ "Suricata suricatta": [
+  "suricata-suricatta.jpg",
+  "(c) 魔笛, some rights reserved (CC BY-NC), uploaded by 魔笛",
+  "Suricata suricatta"
+ ],
+ "Acer platanoides": [
+  "acer-platanoides.jpg",
+  "(c) tauntonguy02780, some rights reserved (CC BY-NC), uploaded by tauntonguy02780",
+  "Acer platanoides"
+ ],
+ "Fraxinus excelsior": [
+  "fraxinus-excelsior.jpg",
+  "(c) nicky-by-nature, some rights reserved (CC BY-NC)",
+  "Fraxinus excelsior"
+ ],
+ "Larix decidua": [
+  "larix-decidua.jpg",
+  "(c) reddad, some rights reserved (CC BY-NC), uploaded by reddad",
+  "Larix decidua"
+ ],
+ "Abies alba": [
+  "abies-alba.jpg",
+  "(c) böhringer friedrich, some rights reserved (CC BY-SA)",
+  "Abies alba"
+ ],
+ "Ginkgo biloba": [
+  "ginkgo-biloba.jpg",
+  "(c) 鐦鍆錒/锎钔锕（Man Hoimoon）, some rights reserved (CC BY-NC), uploaded by 鐦鍆錒/锎钔锕（Man Hoimoon）",
+  "Ginkgo biloba"
+ ],
+ "Alnus glutinosa": [
+  "alnus-glutinosa.jpg",
+  "(c) Chuangzao, some rights reserved (CC BY-NC), uploaded by Chuangzao",
+  "Alnus glutinosa"
+ ],
+ "Crocus vernus": [
+  "crocus-vernus.jpg",
+  "(c) Luca Boscain, some rights reserved (CC BY-NC), uploaded by Luca Boscain",
+  "Crocus vernus"
+ ],
+ "Leucanthemum vulgare": [
+  "leucanthemum-vulgare.jpg",
+  "(c) Kat, some rights reserved (CC BY-NC), uploaded by Kat",
+  "Leucanthemum vulgare"
+ ],
+ "Campanula patula": [
+  "campanula-patula.jpg",
+  "(c) Juha Haataja, some rights reserved (CC BY-NC-SA)",
+  "Campanula patula"
+ ],
+ "Syringa vulgaris": [
+  "syringa-vulgaris.jpg",
+  "(c) Игорь Поспелов, some rights reserved (CC BY-NC), uploaded by Игорь Поспелов",
+  "Syringa vulgaris"
+ ],
+ "Paeonia officinalis": [
+  "paeonia-officinalis.jpg",
+  "(c) Sarah Gregg, some rights reserved (CC BY-NC-SA)",
+  "Paeonia officinalis"
+ ],
+ "Iris pseudacorus": [
+  "iris-pseudacorus.jpg",
+  "(c) roy pilcher, some rights reserved (CC BY-NC), uploaded by roy pilcher",
+  "Iris pseudacorus"
+ ],
+ "Suillus luteus": [
+  "suillus-luteus.jpg",
+  "(c) Davide Puddu, some rights reserved (CC BY), uploaded by Davide Puddu",
+  "Suillus luteus"
+ ],
+ "Macrolepiota procera": [
+  "macrolepiota-procera.jpg",
+  "(c) Thomas Brooks, some rights reserved (CC BY-NC-SA), uploaded by Thomas Brooks",
+  "Macrolepiota procera"
+ ],
+ "Crataegus monogyna": [
+  "crataegus-monogyna.jpg",
+  "no rights reserved, uploaded by Mirela",
+  "Crataegus monogyna"
+ ],
+ "Corylus avellana": [
+  "corylus-avellana.jpg",
+  "(c) David Ballesteros, some rights reserved (CC BY-NC), uploaded by David Ballesteros",
+  "Corylus avellana"
+ ],
+ "Calluna vulgaris": [
+  "calluna-vulgaris.jpg",
+  "(c) Sean Womack, some rights reserved (CC BY-NC), uploaded by Sean Womack",
+  "Calluna vulgaris"
  ]
 };

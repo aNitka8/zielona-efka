@@ -86,7 +86,7 @@
     return c(6, -7, -9, '#6b3f2a') + c(11, 0, -1.5, '#6b3f2a') + c(9, 1, 1, '#f3c29a');
   }
   ZE.draw = function (name) {
-    var x = D[name]; if (!x) return '';
+    var x = D[name] || D[(ZE.alias || {})[name]]; if (!x) return '';
     var a = x[1].split(' '), b = x[2].split(' ');
     return '<svg viewBox="0 0 200 130" role="img" aria-label="Rysunek: ' + name + '">' + x[0].split(' ').map(function (k) { return k === 'pillow' ? '' : P[k] || ''; }).join('') +
       limb(a, b, [1, 5, 6], '#d99a72', 7) + limb(a, b, [2, 9, 10], '#4a6f8f', 9) +

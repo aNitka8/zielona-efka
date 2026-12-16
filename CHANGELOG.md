@@ -1,5 +1,8 @@
 # Historia zmian
 
+## v0.7.0
+- Więcej roślin, zwierząt, przyrody, ziół i ćwiczeń; dłuższe opisy i informacje o uprawie.
+
 ## v0.6.0
 - Dużo nowych octów w działach; joga nazywa się „Joga dla Boga”.
 
