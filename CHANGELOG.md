@@ -1,5 +1,8 @@
 # Historia zmian
 
+## 0.29.0 – 2026-12-16
+- Przycisk instalacji apki na telefonie.
+
 ## 0.28.0 – 2026-12-16
 - Nazwa: Świat Eko Efki.
 

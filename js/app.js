@@ -63,6 +63,16 @@
       h('p', {}, h('b', {}, '📱 W telefonie. '), 'W menu przeglądarki wybierz „Dodaj do ekranu głównego”, a apka będzie jak zwykła aplikacja. Twoje rośliny i zestawy zapisują się tylko na tym urządzeniu. Rozpoznawanie ze zdjęcia wymaga internetu i wysyła zdjęcie do serwisu Pl@ntNet.'),
       h('p', {}, h('b', {}, '📚 Skąd wiedza. '), 'Opisy i zdjęcia pochodzą m.in. z Wikipedii i iNaturalist, rozpoznawanie z Pl@ntNet. Porady to ogólna wiedza, nie sprawdzał ich specjalista, więc traktuj je jak życzliwą podpowiedź.'));
   }
+  /* instalacja na telefonie: przycisk znika, gdy apka jest już otwarta z ikonki */
+  var deferred = null;
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; });
+  function installCard() {
+    if (window.matchMedia && matchMedia('(display-mode: standalone)').matches) return null;
+    var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    return h('details', { cls: 'card know' }, h('summary', {}, '📲 Zainstaluj apkę na telefonie'),
+      h('p', {}, ios ? 'Otwórz tę stronę w Safari, kliknij „Udostępnij” (kwadrat ze strzałką), potem „Do ekranu początkowego”.' : 'Kliknij przycisk poniżej. Gdyby nic się nie stało, w menu przeglądarki (⋮) wybierz „Dodaj do ekranu głównego” albo „Zainstaluj aplikację”.'),
+      ios ? null : h('button', { cls: 'btn block', onclick: function () { if (deferred) { deferred.prompt(); deferred = null; } else toast('Użyj menu przeglądarki ⋮ → Dodaj do ekranu głównego'); } }, 'Dodaj na ekran główny'));
+  }
   /* ===== Start ===== */
   function todayCard() {
     var t = ZE.today(new Date());
@@ -84,6 +94,7 @@
       h('div', { cls: 'duo' }, [['#/moves', 'Butelki nad głowę', 1, 'Ćwiczenia dla lenia'], ['#/yoga', 'Drzewo', 2, 'Joga dla Boga']].map(function (t) { var pic = h('span', {}); pic.innerHTML = ZE.icon(t[1], t[2]); return h('a', { href: t[0] }, pic, t[3]); })),
       factCard(),
       h('div', { cls: 'card' }, h('b', {}, '📅 W tym miesiącu: '), ZE.months[new Date().getMonth()]),
+      installCard(),
       goodToKnow(),
       h('p', { cls: 'sign' }, 'stworzone przez: aNitka ;)'));
   }
