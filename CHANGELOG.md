@@ -1,5 +1,8 @@
 # Historia zmian
 
+## 0.34.0 – 2026-12-17
+- Doktor roślin: 14 kolejnych objawów, przyciski w grupach.
+
 ## 0.33.0 – 2026-12-17
 - Doktor roślin: 10 nowych objawów, m.in. opadające liście.
 

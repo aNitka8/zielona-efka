@@ -253,13 +253,21 @@
   }
   function doctor() {
     var on = {}, out = h('div', {}), view = h('div', {}), note = h('p', { cls: 'muted' }), online = h('div', {});
-    var chips = h('div', { cls: 'chips wrap' }, ZE.problems.map(function (p) { return h('button', { 'data-k': p[0], onclick: function () {
+    /* przyciski w grupach, żeby łatwiej było znaleźć objaw */
+    var GROUPS = [['🍃 Liście', 'yellow brown veins pale fall curl crisp sticky powder spots holes sunburn mosaic silver red smallleaf'], ['🐛 Szkodniki i zwierzaki', 'bugs cotton whitefly scale flies bite'],
+      ['🌱 Łodyga, korzenie i ziemia', 'soft rot wrinkle crack cork mold smell rootsout water lean'], ['🌸 Kwiaty i wzrost', 'drop budsdry nobloom stunted']];
+    function chip(p) { return h('button', { 'data-k': p[0], onclick: function () {
       on[p[0]] = !on[p[0]]; draw();
       /* porada jest pod przyciskami – przewiń do niej, żeby było widać, że przycisk zadziałał */
       var card = out.querySelector('[data-p="' + p[0] + '"]'); if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    } }, p[1]); }));
+    } }, p[1]);  }
+    var listed = GROUPS.map(function (g) { return g[1]; }).join(' ').split(' ');
+    var chips = h('div', {}, GROUPS.concat([['Inne', ZE.problems.map(function (p) { return p[0]; }).filter(function (k) { return listed.indexOf(k) < 0; }).join(' ')]]).map(function (g) {
+      var keys = g[1] ? g[1].split(' ') : [];
+      return keys.length ? [h('h3', {}, g[0]), h('div', { cls: 'chips wrap' }, keys.map(function (k) { var p = ZE.problems.filter(function (x) { return x[0] === k; })[0]; return p ? chip(p) : null; }))] : null;
+    }));
     function draw() {
-      [].forEach.call(chips.children, function (b) { b.className = on[b.getAttribute('data-k')] ? 'on' : ''; });
+      [].forEach.call(chips.querySelectorAll('button'), function (b) { b.className = on[b.getAttribute('data-k')] ? 'on' : ''; });
       out.innerHTML = '';
       ZE.problems.filter(function (p) { return on[p[0]]; }).forEach(function (p) {
         out.appendChild(h('div', { cls: 'card symptom', 'data-p': p[0] }, h('h2', {}, p[1]), p[2].map(function (c, i) { return h('details', { open: i ? null : 'open' }, h('summary', {}, c[0]), h('p', {}, h('b', {}, 'Sprawdź: '), c[1]), h('p', {}, h('b', {}, 'Jak wyleczyć: '), c[2])); })));
