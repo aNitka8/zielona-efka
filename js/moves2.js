@@ -46,7 +46,7 @@
     'Skłon siedząc': ['mat', '72,52 72,68 74,108 86,84 100,90 86,86 100,94 112,110 152,112 112,112 152,114', '110,80 100,86 74,108 116,96 140,108 114,100 138,110 112,110 152,112 112,112 152,114']
   };
   Object.keys(D).forEach(function (k) { ZE.drawings[k] = D[k]; });
-  ZE.props.step = '<rect x="112" y="102" width="60" height="16" rx="4" fill="#64748b"/>';
+  ZE.props.step = '<rect x="112" y="102" width="60" height="16" rx="4" fill="#f2c14e"/>';
 
   ZE.moves.push(
     ['Nogi i pośladki', '', 'Przysiad do krzesła', 'Stań przed krzesłem. Siadaj powoli, pupa do tyłu, i od razu wstawaj. Ręce przed siebie.', 40],

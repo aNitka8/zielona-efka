@@ -1,5 +1,8 @@
 # Historia zmian
 
+## 0.20.0 – 2026-12-16
+- Nowa kolorowa, animowana postać w ćwiczeniach i jodze; dokładniejsze pozy.
+
 ## 0.19.0 – 2026-12-16
 - Dużo więcej ćwiczeń w każdym dziale i więcej jogi, zwłaszcza rozciągającej.
 

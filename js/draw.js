@@ -3,13 +3,13 @@
    Każdy rysunek: [dodatki w tle, poza 1, poza 2]. Obrazek 200×130, podłoga na wysokości 118. */
 (function () {
   var P = {
-    bed: '<rect x="8" y="104" width="184" height="12" rx="6" fill="#a5b4fc"/><rect x="14" y="94" width="30" height="11" rx="5" fill="#fff" stroke="#a5b4fc"/>',
-    mat: '<rect x="12" y="116" width="176" height="6" rx="3" fill="#a78bfa"/>',
-    sofa: '<rect x="48" y="50" width="20" height="62" rx="9" fill="#0d9488"/><rect x="50" y="88" width="88" height="24" rx="8" fill="#2dd4bf"/>',
-    chair: '<path d="M70 46V118M70 90H122M122 90V118" stroke="#64748b" stroke-width="6" fill="none" stroke-linecap="round"/>',
-    chairFront: '<path d="M70 50V118M130 50V118M70 90H130M70 58H130" stroke="#64748b" stroke-width="5" fill="none" stroke-linecap="round"/>',
-    wall: '<rect x="166" y="8" width="14" height="110" rx="3" fill="#cbd5e1"/>',
-    counter: '<rect x="138" y="66" width="54" height="8" rx="3" fill="#64748b"/><path d="M148 74V118M184 74V118" stroke="#64748b" stroke-width="5"/>',
+    bed: '<rect x="8" y="104" width="184" height="12" rx="6" fill="#8ecae6"/><rect x="14" y="94" width="30" height="11" rx="5" fill="#fff" stroke="#8ecae6"/>',
+    mat: '<rect x="12" y="116" width="176" height="6" rx="3" fill="#f4a6c6"/>',
+    sofa: '<rect x="48" y="50" width="20" height="62" rx="9" fill="#e07a5f"/><rect x="50" y="88" width="88" height="24" rx="8" fill="#f2a488"/>',
+    chair: '<path d="M70 46V118M70 90H122M122 90V118" stroke="#f2c14e" stroke-width="6" fill="none" stroke-linecap="round"/>',
+    chairFront: '<path d="M70 50V118M130 50V118M70 90H130M70 58H130" stroke="#f2c14e" stroke-width="5" fill="none" stroke-linecap="round"/>',
+    wall: '<rect x="166" y="8" width="14" height="110" rx="3" fill="#bfe8de"/>',
+    counter: '<rect x="138" y="66" width="54" height="8" rx="3" fill="#f2c14e"/><path d="M148 74V118M184 74V118" stroke="#f2c14e" stroke-width="5"/>',
     plant: '<path d="M160 100h24l-4 18h-16z" fill="#e58a52"/><path d="M172 100V74M172 88q-12 0-12-12M172 84q12 0 12-12" stroke="#4aa85a" stroke-width="7" fill="none" stroke-linecap="round"/>',
     can: '<path d="M0 0" />',
     sun: '<circle cx="170" cy="26" r="13" fill="#ffd34d"/><path d="M170 6v-4M170 46v4M150 26h-4M190 26h4M156 12l-3-3M184 40l3 3M184 12l3-3M156 40l-3 3" stroke="#ffd34d" stroke-width="3" stroke-linecap="round"/>',
@@ -73,49 +73,75 @@
   P.pillow2 = '<ellipse cx="62" cy="116" rx="13" ry="6" fill="#f7d36b"/><ellipse cx="138" cy="116" rx="13" ry="6" fill="#f7d36b"/>';
 
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function anim(attr, a, b) { return still || a === b ? '' : '<animate attributeName="' + attr + '" values="' + a + ';' + b + ';' + a + '" dur="3.2s" repeatCount="indefinite"/>'; }
-  function limb(a, b, idx, color, w) {
-    var d = function (p) { return 'M' + idx.map(function (i) { return p[i]; }).join('L'); };
-    return '<path d="' + d(a) + '" stroke="' + color + '" stroke-width="' + w + '" fill="none" stroke-linecap="round" stroke-linejoin="round">' + anim('d', d(a), d(b)) + '</path>';
+  /* płynny ruch: chwila na starcie, przejście, chwila w pozycji, powrót */
+  var TIME = ' keyTimes="0;.15;.45;.7;1" dur="4.2s" repeatCount="indefinite"/>';
+  function anim(attr, a, b) { return still || a === b ? '' : '<animate attributeName="' + attr + '" values="' + [a, a, b, b, a].join(';') + '"' + TIME; }
+  function r1(n) { return Math.round(n * 10) / 10; }
+  function xy(s) { var p = s.split(','); return [+p[0], +p[1]]; }
+  function ball(p, q, r, color) { return '<circle cx="' + r1(p[0]) + '" cy="' + r1(p[1]) + '" r="' + r + '" fill="' + color + '">' + anim('cx', r1(p[0]), r1(q[0])) + anim('cy', r1(p[1]), r1(q[1])) + '</circle>'; }
+  /* zwężany kształt od punktu 1 do 2 (ręka, noga, tułów) */
+  function seg(p1, p2, q1, q2, w1, w2, color) {
+    function d(u, v) {
+      var x = v[0] - u[0], y = v[1] - u[1], l = Math.sqrt(x * x + y * y) || 1, nx = -y / l, ny = x / l;
+      return 'M' + r1(u[0] + nx * w1) + ',' + r1(u[1] + ny * w1) + 'L' + r1(v[0] + nx * w2) + ',' + r1(v[1] + ny * w2) + 'L' + r1(v[0] - nx * w2) + ',' + r1(v[1] - ny * w2) + 'L' + r1(u[0] - nx * w1) + ',' + r1(u[1] - ny * w1) + 'Z';
+    }
+    var A = d(p1, p2), B = d(q1, q2);
+    return '<path d="' + A + '" fill="' + color + '">' + anim('d', A, B) + '</path>' + ball(p1, q1, w1, color) + ball(p2, q2, w2, color);
   }
-  /* kółko, które wędruje razem z punktem pozy */
-  function dot(a, b, idx, r, dx, dy, color) {
-    var p = a[idx].split(','), q = b[idx].split(','), x = +p[0] + dx, y = +p[1] + dy;
-    return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + color + '">' + anim('cx', x, +q[0] + dx) + anim('cy', y, +q[1] + dy) + '</circle>';
+  function mid(u, v, t) { return [u[0] + (v[0] - u[0]) * t, u[1] + (v[1] - u[1]) * t]; }
+  /* przesuwana grupa (głowa, buty, ciężarki) */
+  function moving(p, q, inner) {
+    var A = r1(p[0]) + ' ' + r1(p[1]), B = r1(q[0]) + ' ' + r1(q[1]);
+    var mv = still || A === B ? '' : '<animateTransform attributeName="transform" type="translate" values="' + [A, A, B, B, A].join(';') + '"' + TIME;
+    return '<g transform="translate(' + A + ')">' + mv + inner + '</g>';
   }
-  /* głowa z kucykiem i opaską, przesuwana jako całość */
-  function head(a, b) {
-    var from = a[0], to = b[0];
-    var move = still || from === to ? '' : '<animateTransform attributeName="transform" type="translate" values="' + from + ';' + to + ';' + from + '" dur="3.2s" repeatCount="indefinite"/>';
-    return '<g transform="translate(' + from + ')">' + move +
-      '<path d="M-7-6C-19-8-22 4-17 14C-16 6-12 2-7 1Z" fill="#5a3222"/><circle cx="-1" cy="-2" r="11" fill="#5a3222"/><circle cx="1.5" cy="1" r="8.8" fill="#f6c6a0"/>' +
-      '<path d="M-9-5Q1-13 10-4" stroke="#ff6f61" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="4.5" cy="0" r="1.1" fill="#3b2a22"/><path d="M3.500 4.500q2 1.500 4-.200" stroke="#c0604d" stroke-width="1.200" fill="none" stroke-linecap="round"/></g>';
+  var PRONE = /Kot i krowa|Plecy jak kot|Ptak i pies|Deska|Superman|Kobra|Pompki na kolanach|Pozycja dziecka|Dziecko z|Szczenię|Nić przez|Pies z głową|Przesadzanie/;
+  function head(P, Q, name) {
+    var ang = Math.atan2(P[1][0] - P[2][0], P[2][1] - P[1][1]) * 180 / Math.PI, t = '';
+    if (PRONE.test(name) && Math.abs(ang) > 40) t = 'scale(-1,1)';
+    else if (Math.abs(ang) > 45) t = 'rotate(' + (ang < 0 ? -90 : 90) + ')';
+    var hair = '#8a4522';
+    return moving(P[0], Q[0], '<g transform="' + t + '">' +
+      '<path d="M-6-6C-21-12-25 6-18 17C-17 8-13 4-7 3Z" fill="' + hair + '"/><circle cx="-2" cy="-2.5" r="11.5" fill="' + hair + '"/>' +
+      '<ellipse cx="1.5" cy="1" rx="9.2" ry="9.8" fill="#ffd0ab"/><path d="M-8-4C-4-12 7-12 11-3C5-5 0-8-2-7C-3-5-5-3-7 1Z" fill="' + hair + '"/>' +
+      '<path d="M-9.5-6Q0-14.5 10-6" stroke="#ffd166" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="-7.5" cy="1.5" r="2" fill="#ffd0ab"/><circle cx="-7.5" cy="4" r="1.1" fill="#ffd166"/>' +
+      '<ellipse cx="5" cy="0" rx="2" ry="2.4" fill="#fff"/><circle cx="5.5" cy=".3" r="1.4" fill="#2b1d16"/><path d="M2.5-3.5q2.5-1.6 5.5 0" stroke="' + hair + '" stroke-width=".9" fill="none" stroke-linecap="round"/>' +
+      '<circle cx="3" cy="4" r="2" fill="#ff8f8f" opacity=".6"/><path d="M5 5.5q2.2 2 4.5-.5" stroke="#c4413f" stroke-width="1.3" fill="none" stroke-linecap="round"/></g>');
   }
   var seq = 0;
   /* frame: 1 = sam początek, 2 = sam ruch, brak = animacja; view = wycinek obrazka */
   ZE.draw = function (name, frame, view) {
     var x = D[name] || D[(ZE.alias || {})[name]]; if (!x) return '';
-    var a = x[frame === 2 ? 2 : 1].split(' '), b = x[frame === 1 ? 1 : 2].split(' '), props = x[0].split(' '), id = 'zg' + (++seq), bottles = props.indexOf('bottles') >= 0, weights = props.indexOf('weights') >= 0;
-    /* hantel: sztanga z dwoma talerzami */
-    function bell(i) { return dot(a, b, i, 2.2, 0, 0, '#334155') + dot(a, b, i, 2.2, -3, 0, '#334155') + dot(a, b, i, 2.2, 3, 0, '#334155') + dot(a, b, i, 4.5, -6, 0, '#0f172a') + dot(a, b, i, 4.5, 6, 0, '#0f172a'); }
-    function bottle(i) { return dot(a, b, i, 4.5, 0, -3, '#38bdf8') + dot(a, b, i, 2, 0, -9, '#0369a1'); }
+    var P = x[frame === 2 ? 2 : 1].split(' ').map(xy), Q = x[frame === 1 ? 1 : 2].split(' ').map(xy), props = x[0].split(' '), id = 'zg' + (++seq);
+    function s(i, j, w1, w2, c) { return seg(P[i], P[j], Q[i], Q[j], w1, w2, c); }
+    function arm(el, ha, skin, top) {
+      return s(1, el, 4.3, 3.2, skin) + s(el, ha, 3.2, 2.3, skin) + ball(P[ha], Q[ha], 3.2, skin) + seg(P[1], mid(P[1], P[el], .42), Q[1], mid(Q[1], Q[el], .42), 5, 4.3, top);
+    }
+    function leg(kn, ft, legs, shoe) {
+      return s(2, kn, 7, 4.8, legs) + s(kn, ft, 4.8, 3, legs) + moving(P[ft], Q[ft], '<ellipse cx="2.5" cy="0" rx="6.5" ry="4" fill="' + shoe + '"/><path d="M-3.5 2.8H8.5" stroke="#ffd166" stroke-width="2" stroke-linecap="round"/>');
+    }
+    function weight(i) {
+      if (props.indexOf('bottles') >= 0) return moving(P[i], Q[i], '<rect x="-3.5" y="-10" width="7" height="14" rx="2.5" fill="#7dd3fc"/><rect x="-1.8" y="-13" width="3.6" height="3.5" fill="#2563eb"/>');
+      return props.indexOf('weights') >= 0 ? moving(P[i], Q[i], '<rect x="-7" y="-1.5" width="14" height="3" fill="#e2e8f0"/><rect x="-9" y="-6" width="4.5" height="12" rx="2" fill="#ffd166"/><rect x="4.5" y="-6" width="4.5" height="12" rx="2" fill="#ffd166"/>') : '';
+    }
     return '<svg viewBox="' + (view || '0 0 200 130') + '" role="img" aria-label="Rysunek: ' + name + '">' +
-      '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9fbe9"/><stop offset=".55" stop-color="#dff1ff"/><stop offset="1" stop-color="#ffe9f3"/></linearGradient></defs>' +
-      '<rect width="200" height="130" rx="16" fill="url(#' + id + ')"/><circle cx="36" cy="34" r="24" fill="#fff" opacity=".55"/><circle cx="172" cy="92" r="34" fill="#fff" opacity=".4"/><ellipse cx="100" cy="120" rx="76" ry="4.500" fill="#1f6b45" opacity=".12"/>' +
-      props.map(function (k) { return k === 'pillow' || k === 'bottles' || k === 'weights' ? '' : P[k] || ''; }).join('') +
-      limb(a, b, [1, 5, 6], '#e0a47e', 6.5) + limb(a, b, [2, 9, 10], '#4c4a78', 9) + dot(a, b, 10, 4.5, 2, 0, '#e5e7eb') +
-      limb(a, b, [1, 2], '#ff6f61', 14) + limb(a, b, [2, 7, 8], '#312e5c', 10.5) + dot(a, b, 2, 7, 0, 0, '#312e5c') + dot(a, b, 8, 5, 2, 0, '#fff') +
-      head(a, b) + limb(a, b, [1, 3, 4], '#f6c6a0', 6.5) + dot(a, b, 1, 6, 0, 1, '#ff6f61') + (bottles ? bottle(4) + bottle(6) : '') + (weights ? bell(4) + bell(6) : '') + (props.indexOf('pillow') >= 0 ? P.pillow : '') + '</svg>';
+      '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#155e6b"/><stop offset="1" stop-color="#2a9d74"/></linearGradient></defs>' +
+      '<rect x="-60" y="-60" width="320" height="250" fill="url(#' + id + ')"/><circle cx="50" cy="40" r="30" fill="#fff" opacity=".07"/><circle cx="160" cy="80" r="42" fill="#fff" opacity=".06"/><rect x="-60" y="119" width="320" height="70" fill="#0d3f3a" opacity=".45"/>' +
+      props.map(function (k) { return k === 'pillow' || k === 'bottles' || k === 'weights' || k === 'band' ? '' : ZE.props[k] || ''; }).join('') +
+      arm(5, 6, '#e3a57c', '#d9485f') + leg(9, 10, '#4b3a8f', '#cbd5e1') +
+      s(1, 2, 8, 6.5, '#ff6b7d') + ball(P[2], Q[2], 7.5, '#6d55c9') +
+      s(1, 0, 3.2, 3, '#f0b990') + leg(7, 8, '#7b61d9', '#fff') + head(P, Q, name) + arm(3, 4, '#ffd0ab', '#ff6b7d') +
+      (props.indexOf('band') >= 0 ? seg(P[4], P[6], Q[4], Q[6], 1.6, 1.6, '#ffd166') : '') + weight(4) + weight(6) + (props.indexOf('pillow') >= 0 ? ZE.props.pillow : '') + '</svg>';
   };
-  /* dwa nieruchome, przybliżone obrazki; gdy ruch jest prawie niewidoczny – jeden animowany */
+  /* jeden duży ruszający się obrazek; przy wyłączonych animacjach w systemie – start i ruch */
   ZE.frames = function (name) {
     var x = D[name] || D[(ZE.alias || {})[name]]; if (!x) return { list: [] };
-    var a = x[1].split(' '), b = x[2].split(' '), xs = [], ys = [], diff = 0;
-    a.concat(b).forEach(function (s) { var p = s.split(','); xs.push(+p[0]); ys.push(+p[1]); });
-    a.forEach(function (s, i) { var p = s.split(','), q = b[i].split(','); diff = Math.max(diff, Math.abs(p[0] - q[0]), Math.abs(p[1] - q[1])); });
-    var x0 = Math.max(0, Math.min.apply(null, xs) - 22), x1 = Math.min(200, Math.max.apply(null, xs) + 22), y0 = Math.max(0, Math.min.apply(null, ys) - 17), y1 = Math.min(130, Math.max.apply(null, ys) + 12);
-    var wide = x1 - x0 > (y1 - y0) * 1.25, view = [x0, y0, x1 - x0, y1 - y0].join(' ');
-    return { wide: wide, list: diff < 7 ? [ZE.draw(name, 0, view)] : [ZE.draw(name, 1, view), ZE.draw(name, 2, view)] };
+    var xs = [], ys = [];
+    x[1].split(' ').concat(x[2].split(' ')).forEach(function (s) { var p = xy(s); xs.push(p[0]); ys.push(p[1]); });
+    var x0 = Math.min.apply(null, xs) - 22, x1 = Math.max.apply(null, xs) + 22, y0 = Math.max(-16, Math.min.apply(null, ys) - 20), y1 = Math.min(130, Math.max.apply(null, ys) + 12);
+    var h = Math.max(y1 - y0, (x1 - x0) * .7), w = Math.max(x1 - x0, h * 1.3);
+    var view = [r1((x0 + x1 - w) / 2), r1(y1 - h), r1(w), r1(h)].join(' ');
+    return { wide: true, list: still ? [ZE.draw(name, 1, view), ZE.draw(name, 2, view)] : [ZE.draw(name, 0, view)] };
   };
   /* mała ikonka: biała sylwetka na kolorowym tle */
   var GRAD = [['#34d399', '#0f766e'], ['#fb923c', '#e11d48'], ['#818cf8', '#6d28d9'], ['#38bdf8', '#1d4ed8'], ['#f472b6', '#a21caf']];
