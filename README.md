@@ -1,4 +1,4 @@
-# Zielona Efka
+# Eko Świat Efki
 
 Aplikacja o roślinach i przyrodzie dla Efki: encyklopedia (iNaturalist + Wikipedia), rozpoznawanie zdjęć (zwierzęta w telefonie, rośliny przez Pl@ntNet z własnym kluczem), doktor roślin, moje rośliny z przypomnieniem o podlewaniu, kaktusy, zioła i octy.
 

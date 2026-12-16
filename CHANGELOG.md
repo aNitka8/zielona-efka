@@ -1,5 +1,8 @@
 # Historia zmian
 
+## 0.25.0 – 2026-12-16
+- Nowa nazwa: Eko Świat Efki (adres strony bez zmian).
+
 ## 0.24.0 – 2026-12-16
 - Na stronie startowej „💡 Dobrze wiedzieć”.
 
