@@ -482,7 +482,7 @@
     save(); return k < 0;
   }
   /* rozwijany wybór: do których zestawów należy to ćwiczenie */
-  function picker(name) {
+  function setPicker(name) {
     var box = h('div', { cls: 'chips wrap' });
     function draw() {
       box.innerHTML = '';
@@ -545,7 +545,7 @@
     };
     var pic = h('div', { cls: 'pic' }); pic.innerHTML = ZE.draw(m[2]);
     var ico = h('span', {}); ico.innerHTML = ZE.icon(m[2], i);
-    return h('div', { cls: 'card move' }, h('div', { cls: 'mhead' }, ico, h('div', {}, h('b', {}, m[2] + (done ? ' ✅' : '')), h('div', { cls: 'muted' }, m[0]))), pic, h('p', {}, m[3]), b, picker(m[2]));
+    return h('div', { cls: 'card move' }, h('div', { cls: 'mhead' }, ico, h('div', {}, h('b', {}, m[2] + (done ? ' ✅' : '')), h('div', { cls: 'muted' }, m[0]))), pic, h('p', {}, m[3]), b, setPicker(m[2]));
   }
   function voiceLabel() { return S.mute ? '🔇 Głos wyłączony' : '🔊 Głos włączony'; }
   function voiceChoice() {
