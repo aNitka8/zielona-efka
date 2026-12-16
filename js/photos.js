@@ -914,5 +914,95 @@ ZE.photos = {
   "hedera-helix.jpg",
   "(c) Еlena, some rights reserved (CC BY-NC)",
   "Hedera helix"
+ ],
+ "Prunus cerasus": [
+  "prunus-cerasus.jpg",
+  "(c) felixf, some rights reserved (CC BY-NC), uploaded by felixf",
+  "Prunus cerasus"
+ ],
+ "Aronia melanocarpa": [
+  "aronia-melanocarpa.jpg",
+  "(c) Jim Brighton, some rights reserved (CC BY-NC), uploaded by Jim Brighton",
+  "Aronia melanocarpa"
+ ],
+ "Ribes rubrum": [
+  "ribes-rubrum.jpg",
+  "(c) Grzegorz Grzejszczak, some rights reserved (CC BY-SA), uploaded by Grzegorz Grzejszczak",
+  "Ribes rubrum"
+ ],
+ "Rubus fruticosus": [
+  "rubus-fruticosus.jpg",
+  "(c) abourne, some rights reserved (CC BY-NC)",
+  "Rubus fruticosus"
+ ],
+ "Cydonia oblonga": [
+  "cydonia-oblonga.jpg",
+  "(c) Nicolas Lagière, some rights reserved (CC BY-NC), uploaded by Nicolas Lagière",
+  "Cydonia oblonga"
+ ],
+ "Rheum rhabarbarum": [
+  "rheum-rhabarbarum.jpg",
+  "(c) Anja Cervencl, some rights reserved (CC BY-NC), uploaded by Anja Cervencl",
+  "Rheum rhabarbarum"
+ ],
+ "Ananas comosus": [
+  "ananas-comosus.jpg",
+  "(c) Diogo Luiz, some rights reserved (CC BY), uploaded by Diogo Luiz",
+  "Ananas comosus"
+ ],
+ "Hippophae rhamnoides": [
+  "hippophae-rhamnoides.jpg",
+  "(c) ryatova_natalya, some rights reserved (CC BY-NC), uploaded by ryatova_natalya",
+  "Hippophae rhamnoides"
+ ],
+ "Artemisia dracunculus": [
+  "artemisia-dracunculus.jpg",
+  "(c) Danila Popov, some rights reserved (CC BY-NC), uploaded by Danila Popov",
+  "Artemisia dracunculus"
+ ],
+ "Citrus sinensis": [
+  "citrus-sinensis.jpg",
+  "(c) Roberto R. Calderón, some rights reserved (CC BY-NC), uploaded by Roberto R. Calderón",
+  "Citrus × aurantium"
+ ],
+ "Ribes nigrum": [
+  "ribes-nigrum.jpg",
+  "(c) Nina Filippova, some rights reserved (CC BY), uploaded by Nina Filippova",
+  "Ribes nigrum"
+ ],
+ "Rosa rugosa": [
+  "rosa-rugosa.jpg",
+  "(c) Emily, some rights reserved (CC BY-NC), uploaded by Emily",
+  "Rosa rugosa"
+ ],
+ "Trifolium pratense": [
+  "trifolium-pratense.jpg",
+  "(c) Hornbeam Arts, some rights reserved (CC BY-NC)",
+  "Trifolium pratense"
+ ],
+ "Robinia pseudoacacia": [
+  "robinia-pseudoacacia.jpg",
+  "(c) Eric Koberle, some rights reserved (CC BY-NC), uploaded by Eric Koberle",
+  "Robinia pseudoacacia"
+ ],
+ "Zingiber officinale": [
+  "zingiber-officinale.jpg",
+  "(c) Greg III Espera, some rights reserved (CC BY), uploaded by Greg III Espera",
+  "Zingiber officinale"
+ ],
+ "Capsicum annuum": [
+  "capsicum-annuum.jpg",
+  "(c) bigdannyb, some rights reserved (CC BY-NC), uploaded by bigdannyb",
+  "Capsicum annuum"
+ ],
+ "Armoracia rusticana": [
+  "armoracia-rusticana.jpg",
+  "(c) Eduard Garin, some rights reserved (CC BY-NC), uploaded by Eduard Garin",
+  "Armoracia rusticana"
+ ],
+ "Allium cepa": [
+  "allium-cepa.jpg",
+  "(c) Monteregina (Nicole), some rights reserved (CC BY-NC-SA)",
+  "Allium cepa"
  ]
 };

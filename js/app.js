@@ -50,7 +50,7 @@
     put(h('h1', {}, 'Czym zajmuje się dziś Efcia? 🌿'), h('div', { cls: 'row' }, q, mic(q, go), h('button', { cls: 'btn', 'aria-label': 'Szukaj', onclick: go }, '🔎')),
       thirsty.length ? item('#/mine', '💧', 'Czas podlać: ' + thirsty.length, thirsty.map(function (p) { return p.name; }).join(', ')) : null,
       h('div', { cls: 'tiles' }, [['#/scan', '📷', 'Co to jest?'], ['#/doctor', '🩺', 'Doktor roślin'], ['#/mine', '🌺', 'Moje rośliny'], ['#/plants/k', '🌵', 'Kaktusy'], ['#/plants/d', '🌱', 'Doniczkowe'], ['#/herbs', '🌿', 'Zioła'], ['#/vinegar', '🍶', 'Octy'], ['#/nature/animals', '🐾', 'Zwierzątka'], ['#/nature/wild', '🌳', 'Przyroda']].map(function (t) { return h('a', { href: t[0] }, h('span', {}, t[1]), t[2]); })),
-      h('div', { cls: 'duo' }, [['#/moves', '🦥', 'Ćwiczenia dla lenia'], ['#/yoga', '🧘', 'Joga od Boga']].map(function (t) { return h('a', { href: t[0] }, h('span', {}, t[1]), t[2]); })),
+      h('div', { cls: 'duo' }, [['#/moves', '🦥', 'Ćwiczenia dla lenia'], ['#/yoga', '🧘', 'Joga dla Boga']].map(function (t) { return h('a', { href: t[0] }, h('span', {}, t[1]), t[2]); })),
       factCard(),
       h('div', { cls: 'card' }, h('b', {}, '📅 W tym miesiącu: '), ZE.months[new Date().getMonth()]));
   }
@@ -244,9 +244,24 @@
     put(h('h1', {}, 'Zioła'), h('p', { cls: 'muted' }, 'Zioła nie zastępują lekarza. Przy lekach, ciąży i chorobach najpierw zapytaj.'), q, box);
   }
   function vinegar() {
-    var fruit = ['Malus domestica', 'Pyrus communis', 'Rubus idaeus', 'Rosa canina', 'Thymus vulgaris', 'Citrus limon', 'Prunus domestica', 'Fragaria ananassa', 'Vitis vinifera', 'Sambucus nigra', 'Urtica dioica', 'Allium sativum', 'Lavandula angustifolia'];
-    put(h('h1', {}, 'Naturalne octy 🍶'), ZE.vinegars.map(function (v, i) { return h('details', { cls: 'card' }, h('summary', {}, v[1] + ' ' + v[0]), figure(fruit[i], v[0]), h('p', {}, h('b', {}, 'Potrzebne: '), v[2]), h('ol', {}, v[3].map(function (s) { return h('li', {}, s); }))); }),
-      h('div', { cls: 'card warn' }, h('h2', {}, 'Ważne'), ZE.vinegarWarn.map(function (w) { return h('p', {}, w); })));
+    var chosen = '', q = h('input', { cls: 'inp', type: 'search', placeholder: 'Szukaj: malina, mięta…' }), box = h('div', {}), count = h('p', { cls: 'muted' });
+    var groups = ZE.vinegars.map(function (v) { return v[4]; }).filter(function (g, i, a) { return a.indexOf(g) === i; });
+    var chips = h('div', { cls: 'chips' }, [''].concat(groups).map(function (g) { return h('button', { cls: g ? '' : 'on', onclick: function (e) { chosen = g; [].forEach.call(chips.children, function (c) { c.className = ''; }); e.currentTarget.className = 'on'; draw(); } }, g || 'Wszystkie'); }));
+    function draw() {
+      box.innerHTML = ''; var n = 0;
+      ZE.vinegars.forEach(function (v) {
+        if (chosen && v[4] !== chosen || plain(v[0] + ' ' + v[2]).indexOf(plain(q.value)) < 0) return; n++;
+        var inside = h('div', {}), card = h('details', { cls: 'card' }, h('summary', {}, v[1] + ' ' + v[0]), inside);
+        card.ontoggle = function () {
+          if (!card.open || inside.firstChild) return;
+          [figure(v[5], v[0]), h('p', {}, h('b', {}, 'Potrzebne: '), v[2]), h('ol', {}, v[3].map(function (s) { return h('li', {}, s); }))].forEach(function (x) { if (x) inside.appendChild(x); });
+        };
+        box.appendChild(card);
+      });
+      count.textContent = 'Przepisów: ' + n;
+    }
+    q.oninput = draw; draw();
+    put(h('h1', {}, 'Naturalne octy 🍶'), q, chips, count, box, h('div', { cls: 'card warn' }, h('h2', {}, 'Ważne'), ZE.vinegarWarn.map(function (w) { return h('p', {}, w); })));
   }
   function nature(kind) {
     var animals = kind === 'animals', all = animals ? ZE.animals : ZE.wild, chosen = '';
@@ -269,7 +284,7 @@
 
   /* ===== Ćwiczenia dla lenia ===== */
   var timer = null;
-  var SETS = { moves: { title: 'Ćwiczenia dla lenia 🦥', list: 'moves', key: 'moved' }, yoga: { title: 'Joga od Boga 🧘', list: 'yoga', key: 'yoga' } };
+  var SETS = { moves: { title: 'Ćwiczenia dla lenia 🦥', list: 'moves', key: 'moved' }, yoga: { title: 'Joga dla Boga 🧘', list: 'yoga', key: 'yoga' } };
   function doneToday(k) { return (S[k] || {})[today()] || []; }
   function markDone(k, i) { S[k] = S[k] || {}; var d = S[k][today()] = doneToday(k); if (d.indexOf(i) < 0) d.push(i); save(); }
   function streak(k) { var n = 0, d = today(); if (!(S[k] || {})[d]) d--; while ((S[k] || {})[d]) { n++; d--; } return n; }

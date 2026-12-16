@@ -1,5 +1,8 @@
 # Historia zmian
 
+## v0.6.0
+- Dużo nowych octów w działach; joga nazywa się „Joga dla Boga”.
+
 ## v0.5.0
 - Ruszające się rysunki do ćwiczeń i jogi; głosowe odliczanie po naciśnięciu Start.
 
