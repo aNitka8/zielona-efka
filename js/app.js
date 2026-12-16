@@ -55,12 +55,21 @@
   }
 
   /* ===== Start ===== */
+  function todayCard() {
+    var t = ZE.today(new Date());
+    return h('details', { cls: 'today' },
+      h('summary', {}, h('small', {}, t.date.toLocaleDateString('pl-PL', { weekday: 'long', day: 'numeric', month: 'long' })), t.names.length ? h('span', {}, '🎉 ' + t.names[0]) : null, h('em', {}, 'więcej ▾')),
+      t.names.length > 1 ? h('p', {}, '🎉 ' + t.names.slice(1, 3).join(' · ')) : null,
+      t.saints ? h('p', {}, '🎂 Imieniny: ' + t.saints) : null,
+      h('p', { cls: 'proverb' }, '„' + t.proverb + '”'),
+      h('p', {}, h('b', {}, 'Porada dnia: '), t.tip));
+  }
   function home() {
     var q = h('input', { cls: 'inp', type: 'search', placeholder: 'Roślina lub zwierzątko…' });
     function go() { if (q.value.trim()) location.hash = '#/search/' + encodeURIComponent(q.value.trim()); }
     q.onkeydown = function (e) { if (e.key === 'Enter') go(); };
     var thirsty = S.mine.filter(function (p) { return due(p) <= 0; });
-    put(h('h1', {}, 'Czym zajmuje się dziś Efcia? 🌿'), h('div', { cls: 'row' }, q, mic(q, go), h('button', { cls: 'btn', 'aria-label': 'Szukaj', onclick: go }, '🔎')),
+    put(h('h1', {}, 'Czym zajmuje się dziś Efcia? 🌿'), todayCard(), h('div', { cls: 'row' }, q, mic(q, go), h('button', { cls: 'btn', 'aria-label': 'Szukaj', onclick: go }, '🔎')),
       thirsty.length ? item('#/mine', '💧', 'Czas podlać: ' + thirsty.length, thirsty.map(function (p) { return p.name; }).join(', ')) : null,
       h('div', { cls: 'tiles' }, [['#/scan', '📷', 'Co to jest?'], ['#/doctor', '🩺', 'Doktor roślin'], ['#/mine', '🌺', 'Moje rośliny'], ['#/plants/k', '🌵', 'Kaktusy'], ['#/plants/d', '🌱', 'Doniczkowe'], ['#/herbs', '🌿', 'Zioła'], ['#/vinegar', '🍶', 'Octy'], ['#/nature/animals', '🐾', 'Zwierzątka'], ['#/nature/wild', '🌳', 'Przyroda']].map(function (t) { return h('a', { href: t[0] }, h('span', {}, t[1]), t[2]); })),
       h('div', { cls: 'duo' }, [['#/moves', '🦥', 'Ćwiczenia dla lenia'], ['#/yoga', '🧘', 'Joga dla Boga']].map(function (t) { return h('a', { href: t[0] }, h('span', {}, t[1]), t[2]); })),

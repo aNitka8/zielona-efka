@@ -1,5 +1,8 @@
 # Historia zmian
 
+## v0.8.0 (2026-12-16)
+- Na stronie startowej „dzień dzisiejszy”: święta, imieniny, przysłowie i porada dnia (codziennie inne).
+
 ## v0.7.0
 - Więcej roślin, zwierząt, przyrody, ziół i ćwiczeń; dłuższe opisy i informacje o uprawie.
 

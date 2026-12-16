@@ -55,3 +55,14 @@ details summary { cursor: pointer; font-weight: 700; }
 .tabs span { display: block; font-size: 1.3rem; }
 #toast { position: fixed; bottom: 86px; left: 50%; transform: translateX(-50%); background: #222; color: #fff; padding: .6rem 1rem; border-radius: 12px; opacity: 0; pointer-events: none; transition: .3s; max-width: 90%; }
 #toast.on { opacity: .96; }
+
+.today { margin: 0 0 .7rem; font-size: .84rem; text-align: center; }
+.today summary { list-style: none; cursor: pointer; line-height: 1.5; padding: .15rem 0; }
+.today summary::-webkit-details-marker { display: none; }
+.today summary small { display: inline-block; font-size: inherit; font-weight: 700; }
+.today summary small::first-letter { text-transform: uppercase; }
+.today summary small::after { content: ' · '; white-space: pre; }
+.today summary em { font-style: normal; font-weight: 700; white-space: nowrap; margin-left: .4rem; color: #2f8f5b; }
+.today[open] summary em { display: none; }
+.today p { margin: .25rem 0; }
+.today .proverb { font-style: italic; }
