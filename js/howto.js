@@ -64,6 +64,7 @@
   };
   function pos(m) { for (var k in WHO) if (WHO[k].indexOf(m[2]) >= 0) return k; return PLACE[m[0]] || 'T'; }
   ZE.steps = function (m) {
+    if (m[5]) return m[5].concat('Jeśli coś zaboli, po prostu przestań.');
     if (YOGA[m[2]]) return YOGA[m[2]].concat('Jeśli coś zaboli, po prostu przestań.');
     var d = ZE.drawings[m[2]] || ZE.drawings[(ZE.alias || {})[m[2]]], weights = d && /weights|bottles/.test(d[0]);
     var out = [];

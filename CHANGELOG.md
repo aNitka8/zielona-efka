@@ -1,5 +1,8 @@
 # Historia zmian
 
+## 0.19.0 – 2026-12-16
+- Dużo więcej ćwiczeń w każdym dziale i więcej jogi, zwłaszcza rozciągającej.
+
 ## 0.18.0 – 2026-12-16
 - Głos czyta po kolei, jak się ustawić i co robić; czytany krok jest podświetlony. W jodze każda pozycja ma rozpisane kroki.
 - Wyraźniejsze rysunki: obrazek 1 (start) i 2 (ruch).
