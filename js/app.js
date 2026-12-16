@@ -50,7 +50,7 @@
     put(h('h1', {}, 'Czym zajmuje się dziś Efcia? 🌿'), h('div', { cls: 'row' }, q, mic(q, go), h('button', { cls: 'btn', 'aria-label': 'Szukaj', onclick: go }, '🔎')),
       thirsty.length ? item('#/mine', '💧', 'Czas podlać: ' + thirsty.length, thirsty.map(function (p) { return p.name; }).join(', ')) : null,
       h('div', { cls: 'tiles' }, [['#/scan', '📷', 'Co to jest?'], ['#/doctor', '🩺', 'Doktor roślin'], ['#/mine', '🌺', 'Moje rośliny'], ['#/plants/k', '🌵', 'Kaktusy'], ['#/plants/d', '🌱', 'Doniczkowe'], ['#/herbs', '🌿', 'Zioła'], ['#/vinegar', '🍶', 'Octy'], ['#/nature/animals', '🐾', 'Zwierzątka'], ['#/nature/wild', '🌳', 'Przyroda']].map(function (t) { return h('a', { href: t[0] }, h('span', {}, t[1]), t[2]); })),
-      h('div', { cls: 'duo' }, [['#/moves', '🦥', 'Ćwiczenia dla lenia'], ['#/yoga', '🧘', 'Joga od boga']].map(function (t) { return h('a', { href: t[0] }, h('span', {}, t[1]), t[2]); })),
+      h('div', { cls: 'duo' }, [['#/moves', '🦥', 'Ćwiczenia dla lenia'], ['#/yoga', '🧘', 'Joga od Boga']].map(function (t) { return h('a', { href: t[0] }, h('span', {}, t[1]), t[2]); })),
       factCard(),
       h('div', { cls: 'card' }, h('b', {}, '📅 W tym miesiącu: '), ZE.months[new Date().getMonth()]));
   }
@@ -269,7 +269,7 @@
 
   /* ===== Ćwiczenia dla lenia ===== */
   var timer = null;
-  var SETS = { moves: { title: 'Ćwiczenia dla lenia 🦥', list: 'moves', key: 'moved' }, yoga: { title: 'Joga od boga 🧘', list: 'yoga', key: 'yoga' } };
+  var SETS = { moves: { title: 'Ćwiczenia dla lenia 🦥', list: 'moves', key: 'moved' }, yoga: { title: 'Joga od Boga 🧘', list: 'yoga', key: 'yoga' } };
   function doneToday(k) { return (S[k] || {})[today()] || []; }
   function markDone(k, i) { S[k] = S[k] || {}; var d = S[k][today()] = doneToday(k); if (d.indexOf(i) < 0) d.push(i); save(); }
   function streak(k) { var n = 0, d = today(); if (!(S[k] || {})[d]) d--; while ((S[k] || {})[d]) { n++; d--; } return n; }

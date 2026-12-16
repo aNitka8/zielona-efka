@@ -1,5 +1,8 @@
 # Historia zmian
 
+## v0.4.3
+- „Joga od Boga” – Boga wielką literą.
+
 ## v0.4.2
 - Joga nazywa się teraz „Joga od boga”.
 
