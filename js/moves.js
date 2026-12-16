@@ -23,3 +23,21 @@ ZE.moves = [
   ['Przy kuchni', '☕', 'Na palce, gdy woda się gotuje', 'Trzymając się blatu, wspinaj się na palce i opuszczaj.', 45],
   ['Przy kuchni', '🕺', 'Taniec do jednej piosenki', 'Włącz ulubioną i ruszaj się, jak chcesz.', 180]
 ];
+/* Joga dla leniwych: łagodne pozycje. Układ jak wyżej. */
+ZE.yoga = [
+  ['Rano', '🌅', 'Kot i krowa', 'Na czworakach: z wdechem lekko opuść brzuch i spójrz w przód, z wydechem zaokrąglij plecy.', 60],
+  ['Rano', '🧒', 'Pozycja dziecka', 'Usiądź na piętach, pochyl się i oprzyj czoło o matę lub poduszkę. Oddychaj.', 60],
+  ['Rano', '🌵', 'Kaktus', 'Usiądź prosto, ramiona na boki, łokcie zgięte w górę. Delikatnie ściągnij łopatki.', 40],
+  ['Rano', '⛰️', 'Góra', 'Stań stabilnie, stopy na szerokość bioder, ramiona luźno. Wydłuż kręgosłup.', 40],
+  ['Rano', '🌳', 'Drzewo przy ścianie', 'Trzymaj się ściany, oprzyj stopę o łydkę drugiej nogi (nie o kolano). Zmień stronę.', 40],
+  ['W ciągu dnia', '🪑', 'Skręt na krześle', 'Siedząc, z wydechem obróć tułów w bok. Potem druga strona.', 40],
+  ['W ciągu dnia', '🙇', 'Skłon na krześle', 'Pochyl się powoli nad udami, ręce i głowa luźno. Wstawaj wolno.', 40],
+  ['W ciągu dnia', '🦅', 'Ręce orła', 'Skrzyżuj ramiona przed sobą i lekko unieś łokcie. Rozluźnia plecy.', 30],
+  ['W ciągu dnia', '🐶', 'Leniwy pies przy blacie', 'Oprzyj dłonie o blat, cofnij się i wydłuż plecy. Kolana miękkie.', 45],
+  ['Wieczorem', '🦋', 'Motyl', 'Siedząc, złącz stopy, kolana opadają na boki. Podłóż pod nie poduszki.', 60],
+  ['Wieczorem', '🌀', 'Skręt leżąc', 'Na plecach, kolana razem na jedną stronę, ręce szeroko. Potem druga strona.', 60],
+  ['Wieczorem', '🧱', 'Nogi na ścianie', 'Połóż się blisko ściany i oprzyj o nią nogi. Nie przy jaskrze, wysokim ciśnieniu i w późnej ciąży.', 120],
+  ['Wieczorem', '👶', 'Szczęśliwe dziecko', 'Na plecach przyciągnij zgięte kolana na boki i chwyć za uda. Pokołysz się.', 45],
+  ['Wieczorem', '🌬️', 'Oddech 4 i 6', 'Wdech nosem licząc do 4, wydech licząc do 6. Bez wysiłku.', 90],
+  ['Wieczorem', '😌', 'Leżenie do woli (savasana)', 'Połóż się wygodnie, przykryj kocem i nic nie rób. To też joga.', 180]
+];

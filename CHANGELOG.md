@@ -1,5 +1,8 @@
 # Historia zmian
 
+## v0.4.0
+- Joga dla leniwych; dwa kwadratowe kafelki na start.
+
 ## v0.3.0
 - Nowe powitanie i dział „Ćwiczenia dla lenia”.
 
