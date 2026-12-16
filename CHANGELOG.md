@@ -1,5 +1,8 @@
 # Historia zmian
 
+## v0.13.0 (2026-12-16)
+- Ikona: rysunkowy kaktus z serduszkiem (openclipart.org nr 327621, domena publiczna CC0).
+
 ## v0.12.0 (2026-12-16)
 - Nowa, nowocześniejsza ikona z kaktusem; nagłówek z logo Home PROJEKT.
 
