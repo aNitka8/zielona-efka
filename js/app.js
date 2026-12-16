@@ -245,7 +245,7 @@
       view.appendChild(h('button', { cls: 'btn block', onclick: function () { webSearch(c); } }, '🌐 Wyszukaj to zdjęcie w internecie'));
       var f = colours(c); on = {}; f.forEach(function (k) { on[k] = true; });
       note.textContent = f.length ? 'Po kolorach na zdjęciu zaznaczyłam też możliwe objawy (liczy się również tło) – popraw, jeśli trzeba.' : 'Zaznacz poniżej, co widzisz na roślinie.'; draw();
-      diseases(c, online);
+      var who = h('div', {}), ill = h('div', {}); online.innerHTML = ''; online.appendChild(who); online.appendChild(ill); if (S.key) plantnet(c, who); diseases(c, ill);
     }, 1000), view, online, note, h('h2', {}, 'Co widzisz na roślinie?'), chips, out);
   }
 
