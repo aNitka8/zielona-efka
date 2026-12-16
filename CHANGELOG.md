@@ -1,5 +1,8 @@
 # Historia zmian
 
+## v0.14.0 (2026-12-16)
+- Nowy dział Ptaki: zdjęcia, opisy, śpiew, dokarmianie.
+
 ## v0.13.0 (2026-12-16)
 - Ikona: rysunkowy kaktus z serduszkiem (openclipart.org nr 327621, domena publiczna CC0).
 

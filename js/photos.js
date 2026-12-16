@@ -1894,5 +1894,425 @@ ZE.photos = {
   "glechoma-hederacea.jpg",
   "(c) viktorie_kolouchova, some rights reserved (CC BY-NC)",
   "Glechoma hederacea"
+ ],
+ "Artemisia vulgaris": [
+  "artemisia-vulgaris.jpg",
+  "(c) dgorrill, some rights reserved (CC BY-NC-SA), uploaded by dgorrill",
+  "Artemisia vulgaris"
+ ],
+ "Artemisia absinthium": [
+  "artemisia-absinthium.jpg",
+  "(c) Flora_DUMO, some rights reserved (CC BY), uploaded by Flora_DUMO",
+  "Artemisia absinthium"
+ ],
+ "Artemisia abrotanum": [
+  "artemisia-abrotanum.jpg",
+  "(c) Николай Каранов, some rights reserved (CC BY-NC), uploaded by Николай Каранов",
+  "Artemisia abrotanum"
+ ],
+ "Viola tricolor": [
+  "viola-tricolor.jpg",
+  "(c) AnneTanne, some rights reserved (CC BY-NC)",
+  "Viola tricolor"
+ ],
+ "Betonica officinalis": [
+  "betonica-officinalis.jpg",
+  "(c) Kieron Huston, some rights reserved (CC BY-NC), uploaded by Kieron Huston",
+  "Betonica officinalis"
+ ],
+ "Nigella sativa": [
+  "nigella-sativa.jpg",
+  "(c) Conrad Altmann, some rights reserved (CC BY), uploaded by Conrad Altmann",
+  "Nigella sativa"
+ ],
+ "Alliaria petiolata": [
+  "alliaria-petiolata.jpg",
+  "(c) Heathcote, some rights reserved (CC BY-NC), uploaded by Heathcote",
+  "Alliaria petiolata"
+ ],
+ "Cichorium intybus": [
+  "cichorium-intybus.jpg",
+  "(c) Ethan Beaver, some rights reserved (CC BY-NC), uploaded by Ethan Beaver",
+  "Cichorium intybus"
+ ],
+ "Angelica sylvestris": [
+  "angelica-sylvestris.jpg",
+  "(c) sabine-g, some rights reserved (CC BY-NC)",
+  "Angelica sylvestris"
+ ],
+ "Verbascum densiflorum": [
+  "verbascum-densiflorum.jpg",
+  "(c) Muriel Bendel, some rights reserved (CC BY-NC), uploaded by Muriel Bendel",
+  "Verbascum densiflorum"
+ ],
+ "Hypericum maculatum": [
+  "hypericum-maculatum.jpg",
+  "(c) John, some rights reserved (CC BY-NC), uploaded by John",
+  "Hypericum maculatum"
+ ],
+ "Artemisia dracunculoides": [
+  "artemisia-dracunculoides.jpg",
+  "(c) Danila Popov, some rights reserved (CC BY-NC), uploaded by Danila Popov",
+  "Artemisia dracunculus"
+ ],
+ "Foeniculum vulgare": [
+  "foeniculum-vulgare.jpg",
+  "(c) surfersoph22, some rights reserved (CC BY-NC)",
+  "Foeniculum vulgare"
+ ],
+ "Chelidonium majus": [
+  "chelidonium-majus.jpg",
+  "(c) Ken Potter, some rights reserved (CC BY-NC), uploaded by Ken Potter",
+  "Chelidonium majus"
+ ],
+ "Sinapis alba": [
+  "sinapis-alba.jpg",
+  "(c) Gianni Del Bufalo bygdb, some rights reserved (CC BY), uploaded by Gianni Del Bufalo bygdb",
+  "Sinapis alba"
+ ],
+ "Syzygium aromaticum": [
+  "syzygium-aromaticum.jpg",
+  "(c) Frédéric LEVIEZ, some rights reserved (CC BY-NC), uploaded by Frédéric LEVIEZ",
+  "Syzygium aromaticum"
+ ],
+ "Stellaria media": [
+  "stellaria-media.jpg",
+  "(c) Felix Riegel, some rights reserved (CC BY-NC), uploaded by Felix Riegel",
+  "Stellaria media"
+ ],
+ "Lamium album": [
+  "lamium-album.jpg",
+  "(c) Antti Henttonen, some rights reserved (CC BY-NC), uploaded by Antti Henttonen",
+  "Lamium album"
+ ],
+ "Rubus plicatus": [
+  "rubus-plicatus.jpg",
+  "(c) Oleksandr Shynder, some rights reserved (CC BY), uploaded by Oleksandr Shynder",
+  "Rubus plicatus"
+ ],
+ "Viburnum opulus": [
+  "viburnum-opulus.jpg",
+  "(c) katelayton, some rights reserved (CC BY-NC)",
+  "Viburnum opulus"
+ ],
+ "Carum carvi": [
+  "carum-carvi.jpg",
+  "(c) Регина, some rights reserved (CC BY-NC), uploaded by Регина",
+  "Carum carvi"
+ ],
+ "Nepeta cataria": [
+  "nepeta-cataria.jpg",
+  "(c) Mark Kluge, some rights reserved (CC BY-NC), uploaded by Mark Kluge",
+  "Nepeta cataria"
+ ],
+ "Trigonella foenum-graecum": [
+  "trigonella-foenum-graecum.jpg",
+  "(c) Franck Le Driant, some rights reserved (CC BY-NC), uploaded by Franck Le Driant",
+  "Trigonella foenum-graecum"
+ ],
+ "Lythrum salicaria": [
+  "lythrum-salicaria.jpg",
+  "(c) Nika Mart, some rights reserved (CC BY-NC), uploaded by Nika Mart",
+  "Lythrum salicaria"
+ ],
+ "Frangula alnus": [
+  "frangula-alnus.jpg",
+  "(c) Sten Porse, some rights reserved (CC BY-SA)",
+  "Frangula alnus"
+ ],
+ "Geum urbanum": [
+  "geum-urbanum.jpg",
+  "(c) Francisco Javier Carela Quilez, some rights reserved (CC BY-NC), uploaded by Francisco Javier Carela Quilez",
+  "Geum urbanum"
+ ],
+ "Curcuma longa": [
+  "curcuma-longa.jpg",
+  "(c) Manojk, some rights reserved (CC BY-SA)",
+  "Curcuma longa"
+ ],
+ "Linum usitatissimum": [
+  "linum-usitatissimum.jpg",
+  "(c) Donna Pomeroy, some rights reserved (CC BY-NC), uploaded by Donna Pomeroy",
+  "Linum usitatissimum"
+ ],
+ "Origanum dictamnus": [
+  "origanum-dictamnus.jpg",
+  "(c) Felix Riegel, some rights reserved (CC BY-NC), uploaded by Felix Riegel",
+  "Origanum dictamnus"
+ ],
+ "Arctium lappa": [
+  "arctium-lappa.jpg",
+  "(c) tlit46, some rights reserved (CC BY-NC), uploaded by tlit46",
+  "Arctium lappa"
+ ],
+ "Thymus pulegioides": [
+  "thymus-pulegioides.jpg",
+  "(c) Kathy Webb + Bill Depew, some rights reserved (CC BY-NC), uploaded by Kathy Webb + Bill Depew",
+  "Thymus pulegioides"
+ ],
+ "Galium odoratum": [
+  "galium-odoratum.jpg",
+  "no rights reserved, uploaded by Peter de Lange",
+  "Galium odoratum"
+ ],
+ "Mentha × piperita": [
+  "mentha-piperita.jpg",
+  "(c) rhillahorse, some rights reserved (CC BY-NC)",
+  "Mentha × piperita"
+ ],
+ "Mentha arvensis": [
+  "mentha-arvensis.jpg",
+  "(c) eugenezakharov, some rights reserved (CC BY-NC), uploaded by eugenezakharov",
+  "Mentha arvensis"
+ ],
+ "Pulmonaria officinalis": [
+  "pulmonaria-officinalis.jpg",
+  "(c) naturalist charlie, some rights reserved (CC BY), uploaded by naturalist charlie",
+  "Pulmonaria officinalis"
+ ],
+ "Saponaria officinalis": [
+  "saponaria-officinalis.jpg",
+  "(c) ingakom, some rights reserved (CC BY-NC)",
+  "Saponaria officinalis"
+ ],
+ "Calendula arvensis": [
+  "calendula-arvensis.jpg",
+  "no rights reserved, uploaded by Anna C",
+  "Calendula arvensis"
+ ],
+ "Solidago virgaurea": [
+  "solidago-virgaurea.jpg",
+  "(c) Михаил Малышев, some rights reserved (CC BY), uploaded by Михаил Малышев",
+  "Solidago virgaurea"
+ ],
+ "Juglans regia": [
+  "juglans-regia.jpg",
+  "(c) Ed Alverson, some rights reserved (CC BY), uploaded by Ed Alverson",
+  "Juglans regia"
+ ],
+ "Silybum marianum": [
+  "silybum-marianum.jpg",
+  "no rights reserved, uploaded by Peter de Lange",
+  "Silybum marianum"
+ ],
+ "Cirsium oleraceum": [
+  "cirsium-oleraceum.jpg",
+  "(c) Marion Zöller, some rights reserved (CC BY-NC), uploaded by Marion Zöller",
+  "Cirsium oleraceum"
+ ],
+ "Pastinaca sativa": [
+  "pastinaca-sativa.jpg",
+  "(c) Pavel Gorbunov, some rights reserved (CC BY-NC), uploaded by Pavel Gorbunov",
+  "Pastinaca sativa"
+ ],
+ "Elymus repens": [
+  "elymus-repens.jpg",
+  "(c) Matt Osborne, some rights reserved (CC BY-NC), uploaded by Matt Osborne",
+  "Elymus repens"
+ ],
+ "Potentilla erecta": [
+  "potentilla-erecta.jpg",
+  "(c) Alexander Baransky, some rights reserved (CC BY-NC), uploaded by Alexander Baransky",
+  "Potentilla erecta"
+ ],
+ "Primula veris": [
+  "primula-veris.jpg",
+  "(c) Lou Valence, some rights reserved (CC BY-NC), uploaded by Lou Valence",
+  "Primula veris"
+ ],
+ "Cetraria islandica": [
+  "cetraria-islandica.jpg",
+  "(c) Juha Kinnunen, some rights reserved (CC BY-NC), uploaded by Juha Kinnunen",
+  "Cetraria islandica"
+ ],
+ "Aegopodium podagraria": [
+  "aegopodium-podagraria.jpg",
+  "(c) aestrada411, some rights reserved (CC BY-NC)",
+  "Aegopodium podagraria"
+ ],
+ "Urtica urens": [
+  "urtica-urens.jpg",
+  "no rights reserved",
+  "Urtica urens"
+ ],
+ "Althaea officinalis": [
+  "althaea-officinalis.jpg",
+  "(c) Maxim Sharapov, some rights reserved (CC BY-NC), uploaded by Maxim Sharapov",
+  "Althaea officinalis"
+ ],
+ "Malva sylvestris": [
+  "malva-sylvestris.jpg",
+  "(c) Alvesgaspar, some rights reserved (CC BY-SA)",
+  "Malva sylvestris"
+ ],
+ "Galium verum": [
+  "galium-verum.jpg",
+  "(c) Pekka Malinen, some rights reserved (CC BY-NC-SA), uploaded by Pekka Malinen",
+  "Galium verum"
+ ],
+ "Galium aparine": [
+  "galium-aparine.jpg",
+  "(c) pedrosanz-anapri, some rights reserved (CC BY-NC), uploaded by pedrosanz-anapri",
+  "Galium aparine"
+ ],
+ "Alchemilla vulgaris": [
+  "alchemilla-vulgaris.jpg",
+  "(c) AnneTanne, some rights reserved (CC BY-NC)",
+  "Alchemilla vulgaris"
+ ],
+ "Tussilago farfara": [
+  "tussilago-farfara.jpg",
+  "(c) snsergeevna, some rights reserved (CC BY-NC)",
+  "Tussilago farfara"
+ ],
+ "Symphytum officinale": [
+  "symphytum-officinale.jpg",
+  "(c) Matthieu Gauvain, some rights reserved (CC BY-NC), uploaded by Matthieu Gauvain",
+  "Symphytum officinale"
+ ],
+ "Polygonum aviculare": [
+  "polygonum-aviculare.jpg",
+  "(c) Douglas Goldman, some rights reserved (CC BY-SA), uploaded by Douglas Goldman",
+  "Polygonum aviculare"
+ ],
+ "Reynoutria japonica": [
+  "reynoutria-japonica.jpg",
+  "AnRo0002, no known copyright restrictions (public domain)",
+  "Reynoutria japonica"
+ ],
+ "Matricaria discoidea": [
+  "matricaria-discoidea.jpg",
+  "no rights reserved, uploaded by Anne Parsons",
+  "Matricaria discoidea"
+ ],
+ "Chamaemelum nobile": [
+  "chamaemelum-nobile.jpg",
+  "(c) Duarte Frade, some rights reserved (CC BY), uploaded by Duarte Frade",
+  "Chamaemelum nobile"
+ ],
+ "Ruta graveolens": [
+  "ruta-graveolens.jpg",
+  "(c) owenmoorhead, some rights reserved (CC BY-NC), uploaded by owenmoorhead",
+  "Ruta graveolens"
+ ],
+ "Agrimonia eupatoria": [
+  "agrimonia-eupatoria.jpg",
+  "(c) Mikko Lehikoinen, some rights reserved (CC BY-NC), uploaded by Mikko Lehikoinen",
+  "Agrimonia eupatoria"
+ ],
+ "Lepidium sativum": [
+  "lepidium-sativum.jpg",
+  "(c) יאיר אור, some rights reserved (CC BY-NC-SA), uploaded by יאיר אור",
+  "Lepidium sativum"
+ ],
+ "Leonurus cardiaca": [
+  "leonurus-cardiaca.jpg",
+  "(c) AnneTanne, some rights reserved (CC BY-NC)",
+  "Leonurus cardiaca"
+ ],
+ "Salvia pratensis": [
+  "salvia-pratensis.jpg",
+  "(c) Nicolas Zwahlen, some rights reserved (CC BY-NC-SA), uploaded by Nicolas Zwahlen",
+  "Salvia pratensis"
+ ],
+ "Salvia sclarea": [
+  "salvia-sclarea.jpg",
+  "(c) A Emmerson, some rights reserved (CC BY-NC), uploaded by A Emmerson",
+  "Salvia sclarea"
+ ],
+ "Rumex acetosa": [
+  "rumex-acetosa.jpg",
+  "(c) Patrick Hacker, some rights reserved (CC BY), uploaded by Patrick Hacker",
+  "Rumex acetosa"
+ ],
+ "Capsella bursa-pastoris": [
+  "capsella-bursa-pastoris.jpg",
+  "(c) JosÃ© MarÃ­a Escolano, some rights reserved (CC BY-NC-SA)",
+  "Capsella bursa-pastoris"
+ ],
+ "Acorus calamus": [
+  "acorus-calamus.jpg",
+  "(c) Eduard Garin, some rights reserved (CC BY-NC), uploaded by Eduard Garin",
+  "Acorus calamus"
+ ],
+ "Thymus citriodorus": [
+  "thymus-citriodorus.jpg",
+  "(c) Julien Lepage, some rights reserved (CC BY), uploaded by Julien Lepage",
+  "Thymus × citriodorus"
+ ],
+ "Cymbopogon citratus": [
+  "cymbopogon-citratus.jpg",
+  "(c) Yantza Farm, Zamora-Chinchipe, Ecuador, some rights reserved (CC BY-NC), uploaded by Yantza Farm, Zamora-Chinchipe, Ecuador",
+  "Cymbopogon citratus"
+ ],
+ "Aloysia citrodora": [
+  "aloysia-citrodora.jpg",
+  "(c) M a n u e l, some rights reserved (CC BY-SA)",
+  "Aloysia citrodora"
+ ],
+ "Filipendula ulmaria": [
+  "filipendula-ulmaria.jpg",
+  "(c) Sten Porse, some rights reserved (CC BY-SA)",
+  "Filipendula ulmaria"
+ ],
+ "Epilobium parviflorum": [
+  "epilobium-parviflorum.jpg",
+  "(c) Guglielmo Vacirca, some rights reserved (CC BY-NC), uploaded by Guglielmo Vacirca",
+  "Epilobium parviflorum"
+ ],
+ "Chamaenerion angustifolium": [
+  "chamaenerion-angustifolium.jpg",
+  "(c) textman, some rights reserved (CC BY-NC)",
+  "Chamaenerion angustifolium"
+ ],
+ "Tanacetum vulgare": [
+  "tanacetum-vulgare.jpg",
+  "(c) Robert D Stevenson, some rights reserved (CC BY-NC), uploaded by Robert D Stevenson",
+  "Tanacetum vulgare"
+ ],
+ "Tanacetum parthenium": [
+  "tanacetum-parthenium.jpg",
+  "(c) Denise Wawman, some rights reserved (CC BY-NC), uploaded by Denise Wawman",
+  "Tanacetum parthenium"
+ ],
+ "Vaccinium oxycoccos": [
+  "vaccinium-oxycoccos.jpg",
+  "(c) Matthieu Gauvain, some rights reserved (CC BY-NC), uploaded by Matthieu Gauvain",
+  "Vaccinium oxycoccos"
+ ],
+ "Vaccinium vitis-idaea": [
+  "vaccinium-vitis-idaea.jpg",
+  "(c) Andy Fyon, some rights reserved (CC BY-NC), uploaded by Andy Fyon",
+  "Vaccinium vitis-idaea"
+ ],
+ "Arctostaphylos uva-ursi": [
+  "arctostaphylos-uva-ursi.jpg",
+  "(c) Remington Tengs Jackson, some rights reserved (CC BY-NC), uploaded by Remington Tengs Jackson",
+  "Arctostaphylos uva-ursi"
+ ],
+ "Prunus spinosa": [
+  "prunus-spinosa.jpg",
+  "(c) Jaume Broto Puig, some rights reserved (CC BY-NC), uploaded by Jaume Broto Puig",
+  "Prunus spinosa"
+ ],
+ "Juniperus communis": [
+  "juniperus-communis.jpg",
+  "(c) Syd Cannings, some rights reserved (CC BY), uploaded by Syd Cannings",
+  "Juniperus communis"
+ ],
+ "Humulus lupulus": [
+  "humulus-lupulus.jpg",
+  "(c) spygliukuburys, some rights reserved (CC BY-NC), uploaded by spygliukuburys",
+  "Humulus lupulus"
+ ],
+ "Glycyrrhiza glabra": [
+  "glycyrrhiza-glabra.jpg",
+  "(c) J. IGNASI, some rights reserved (CC BY-NC), uploaded by J. IGNASI",
+  "Glycyrrhiza glabra"
+ ],
+ "Arnica montana": [
+  "arnica-montana.jpg",
+  "(c) Marion Zöller, some rights reserved (CC BY-NC), uploaded by Marion Zöller",
+  "Arnica montana"
  ]
 };

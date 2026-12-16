@@ -71,7 +71,7 @@
     var thirsty = S.mine.filter(function (p) { return due(p) <= 0; });
     put(h('h1', {}, 'Czym zajmuje się dziś Efcia? 🌿'), todayCard(), h('div', { cls: 'row' }, q, mic(q, go), h('button', { cls: 'btn', 'aria-label': 'Szukaj', onclick: go }, '🔎')),
       thirsty.length ? item('#/mine', '💧', 'Czas podlać: ' + thirsty.length, thirsty.map(function (p) { return p.name; }).join(', ')) : null,
-      h('div', { cls: 'tiles' }, [['#/scan', '📷', 'Co to jest?'], ['#/doctor', '🩺', 'Doktor roślin'], ['#/mine', '🌺', 'Moje rośliny'], ['#/plants/k', '🌵', 'Kaktusy'], ['#/plants/d', '🌱', 'Doniczkowe'], ['#/herbs', '🌿', 'Zioła'], ['#/vinegar', '🍶', 'Octy'], ['#/nature/animals', '🐾', 'Zwierzątka'], ['#/nature/wild', '🌳', 'Przyroda'], ['#/mushrooms', '🍄', 'Grzyby']].map(function (t) { return h('a', { href: t[0] }, h('span', {}, t[1]), t[2]); })),
+      h('div', { cls: 'tiles' }, [['#/scan', '📷', 'Co to jest?'], ['#/doctor', '🩺', 'Doktor roślin'], ['#/mine', '🌺', 'Moje rośliny'], ['#/plants/k', '🌵', 'Kaktusy'], ['#/plants/d', '🌱', 'Doniczkowe'], ['#/herbs', '🌿', 'Zioła'], ['#/vinegar', '🍶', 'Octy'], ['#/nature/animals', '🐾', 'Zwierzątka'], ['#/nature/wild', '🌳', 'Przyroda'], ['#/mushrooms', '🍄', 'Grzyby'], ['#/birds', '🐦', 'Ptaki']].map(function (t) { return h('a', { href: t[0] }, h('span', {}, t[1]), t[2]); })),
       h('div', { cls: 'duo' }, [['#/moves', 'Butelki nad głowę', 1, 'Ćwiczenia dla lenia'], ['#/yoga', 'Drzewo', 2, 'Joga dla Boga']].map(function (t) { var pic = h('span', {}); pic.innerHTML = ZE.icon(t[1], t[2]); return h('a', { href: t[0] }, pic, t[3]); })),
       factCard(),
       h('div', { cls: 'card' }, h('b', {}, '📅 W tym miesiącu: '), ZE.months[new Date().getMonth()]));
@@ -303,6 +303,48 @@
     }
     q.oninput = draw; draw();
     put(h('h1', {}, 'Grzyby'), h('div', { cls: 'card warn' }, h('b', {}, 'Nigdy nie jedz grzyba na podstawie zdjęcia ani tej apki. '), 'Zbiór pokaż grzyboznawcy – w sanepidzie sprawdzają za darmo. Po zatruciu od razu dzwoń 112.'), pairsCard(), aidCard(), q, chips, box);
+  }
+  /* Ptaki: zdjęcia i opisy dopinamy do wspólnych spisów */
+  (ZE.birds || []).forEach(function (b) {
+    if (b[5] && !ZE.photos[b[1]]) ZE.photos[b[1]] = [b[5], b[6], b[1]];
+    if (b[7] && !(ZE.info || {})[b[1]]) { ZE.info = ZE.info || {}; ZE.info[b[1]] = [b[7], b[8], b[0]]; }
+  });
+  var player = null;
+  /* śpiew: nagranie z iNaturalist pobierane dopiero po naciśnięciu */
+  function song(latin) {
+    var box = h('div', {}), btn = h('button', { cls: 'btn block', onclick: function () {
+      btn.disabled = true; btn.textContent = 'Szukam nagrania…';
+      get(INAT + 'observations?taxon_name=' + encodeURIComponent(latin) + '&sounds=true&sound_license=cc0,cc-by,cc-by-nc&quality_grade=research&order_by=votes&per_page=5').then(function (d) {
+        var snd = null; d.results.some(function (o) { snd = (o.sounds || []).filter(function (x) { return x.file_url; })[0]; return !!snd; });
+        btn.disabled = false; btn.textContent = '🔊 Posłuchaj głosu';
+        if (!snd) { toast('Nie ma nagrania tego ptaka.'); return; }
+        if (player) player.pause();
+        box.innerHTML = ''; player = h('audio', { controls: '', src: snd.file_url }); player.style.width = '100%';
+        box.appendChild(player); box.appendChild(h('p', { cls: 'muted' }, 'Nagranie: ' + snd.attribution)); player.play().catch(function () {});
+      }).catch(function () { btn.disabled = false; btn.textContent = '🔊 Posłuchaj głosu'; toast('Do nagrań potrzebny jest internet.'); });
+    } }, '🔊 Posłuchaj głosu');
+    return h('div', {}, btn, box);
+  }
+  function birds() {
+    var all = ZE.birds || [], chosen = '', q = h('input', { cls: 'inp', type: 'search', placeholder: 'Szukaj: sikora, bocian…' }), box = h('div', {});
+    var orders = all.map(function (b) { return b[2]; }).filter(function (x, i, a) { return a.indexOf(x) === i; });
+    var chips = h('div', { cls: 'chips' }, [''].concat(orders).map(function (o) { return h('button', { cls: o ? '' : 'on', onclick: function (e) { chosen = o; [].forEach.call(chips.children, function (c) { c.className = ''; }); e.currentTarget.className = 'on'; draw(); } }, o || 'Wszystkie'); }));
+    function draw() {
+      box.innerHTML = '';
+      var list = all.filter(function (b) { return (!chosen || b[2] === chosen) && plain(b[0] + ' ' + b[1] + ' ' + b[3]).indexOf(plain(q.value)) >= 0; });
+      box.appendChild(h('p', { cls: 'muted' }, 'Ptaków: ' + list.length + ' · od najczęściej widywanych'));
+      list.forEach(function (b) {
+        var card = fold(b[0], function () {
+          return [h('p', { cls: 'muted' }, h('i', {}, b[1]), ' · ' + b[2] + (b[3] ? ', ' + b[3] : '')), figure(b[1], b[0]), song(b[1]), about(b[1]) || h('p', {}, h('a', { href: '#/search/' + encodeURIComponent(b[1]) }, '📚 Zdjęcia i opis'))];
+        });
+        if (img(b[1])) card.firstChild.insertBefore(h('img', { cls: 'thumb', src: img(b[1]), alt: '', loading: 'lazy' }), card.firstChild.firstChild);
+        box.appendChild(card);
+      });
+    }
+    q.oninput = draw; draw();
+    put(h('h1', {}, 'Ptaki'),
+      fold('🌻 Dokarmianie zimą', function () { return [h('ul', {}, ['Ziarna słonecznika, proso, płatki owsiane, niesolona słonina (dla sikor, nie dłużej niż ok. 2 tygodnie), jabłka dla kosów.', 'Nigdy: chleb, sól, przyprawy, spleśniałe jedzenie.', 'Jak zaczniesz, dokarmiaj regularnie do wiosny i czyść karmnik.', 'Obok miseczka z wodą, jeśli nie zamarza.'].map(function (t) { return h('li', {}, t); }))]; }),
+      q, chips, box);
   }
   function herbs() {
     var q = h('input', { cls: 'inp', type: 'search', placeholder: 'Zioło albo na co…' }), box = h('div', {});
@@ -547,7 +589,7 @@
   function route() {
     stopAll();
     var p = location.hash.slice(2).split('/'), r = p[0] || 'home', a = p[1] ? decodeURIComponent(p[1]) : '';
-    var pages = { home: home, search: search, taxon: taxon, scan: scan, settings: settings, doctor: doctor, plants: plants, care: care, mine: mine, add: add, herbs: herbs, mushrooms: mushrooms, vinegar: vinegar, nature: nature, org: org, moves: moves, yoga: yoga, training: training, mysets: mySets };
+    var pages = { home: home, search: search, taxon: taxon, scan: scan, settings: settings, doctor: doctor, plants: plants, care: care, mine: mine, add: add, herbs: herbs, mushrooms: mushrooms, birds: birds, vinegar: vinegar, nature: nature, org: org, moves: moves, yoga: yoga, training: training, mysets: mySets };
     (pages[r] || home)(a);
     [].forEach.call(document.querySelectorAll('.tabs a'), function (t) { t.classList.toggle('on', t.getAttribute('data-t') === r); });
     window.scrollTo(0, 0);
