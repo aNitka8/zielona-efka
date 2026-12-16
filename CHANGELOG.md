@@ -1,5 +1,8 @@
 # Historia zmian
 
+## 0.23.0 – 2026-12-16
+- Na dole strony startowej podpis „stworzone przez: aNitka ;)”.
+
 ## 0.22.0 – 2026-12-16
 - Postać dokładnie jak w próbce B, łagodniejsza animacja.
 

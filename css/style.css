@@ -106,3 +106,4 @@ main .programs a { display: block; background: linear-gradient(135deg, #0f766e, 
 .steps { margin: .4rem 0; padding-left: 1.3rem; }
 .steps li { padding: .15rem .3rem; border-radius: 8px; }
 .steps li.now { background: #ffe9a8; color: #1d2b22; font-weight: 700; }
+.sign { font-family: "Caveat", "Segoe Script", cursive; font-size: 1.5rem; font-weight: 700; text-align: center; color: var(--muted); margin: 2px 0 14px; }
