@@ -366,22 +366,66 @@
   function streak(k) { var n = 0, d = today(); if (!(S[k] || {})[d]) d--; while ((S[k] || {})[d]) { n++; d--; } return n; }
   /* głos: odlicza po polsku */
   var lead = null;
-  function say(text) {
-    if (S.mute || !window.speechSynthesis) return;
+  var FEMALE = /zofia|paulina|zosia|agnieszka|ewa|maja|ola|female|kobie/i, MALE = /adam|marek|pawe|jakub|krzysztof|(^|[^e])male/i;
+  function voices() { return window.speechSynthesis ? speechSynthesis.getVoices().filter(function (x) { return /^pl/i.test(x.lang); }) : []; }
+  function score(v) { return (v.name === S.voice ? 100 : 0) + (FEMALE.test(v.name) ? 10 : MALE.test(v.name) ? -10 : 0) + (/natural|neural|online|google/i.test(v.name) ? 3 : 0); }
+  function voice() { return voices().sort(function (a, b) { return score(b) - score(a); })[0]; }
+  /* mówi łagodnie i kobieco; done() po skończeniu (albo od razu, gdy głos wyłączony) */
+  function say(text, done) {
+    var ended = false, guard;
+    function end() { if (ended) return; ended = true; clearTimeout(guard); if (done) done(); }
+    if (S.mute || !window.speechSynthesis) { if (done) setTimeout(end, 800); return; }
     speechSynthesis.cancel();
-    var u = new SpeechSynthesisUtterance(text); u.lang = 'pl-PL'; u.rate = 1;
-    var v = speechSynthesis.getVoices().filter(function (x) { return /^pl/i.test(x.lang); })[0]; if (v) u.voice = v;
+    var u = new SpeechSynthesisUtterance(text), v = voice(); u.lang = 'pl-PL'; u.rate = .92; u.pitch = v && MALE.test(v.name) && !FEMALE.test(v.name) ? 1.5 : 1.12;
+    if (v) u.voice = v;
+    if (done) { var id = ++speaking; u.onend = u.onerror = function () { if (id === speaking) end(); }; guard = setTimeout(function () { if (id === speaking) end(); }, 3000 + text.length * 110); }
     speechSynthesis.speak(u);
   }
+  var speaking = 0;
+  var SOFT = ['Świetnie Ci idzie.', 'Pięknie, oddychaj spokojnie.', 'Jesteś wspaniała, tak trzymaj.', 'Bardzo dobrze, jeszcze troszeczkę.', 'Robisz to dla siebie. Brawo.'];
+  function soft() { return SOFT[Math.floor(Math.random() * SOFT.length)]; }
   var NUMS = ['', 'jeden', 'dwa', 'trzy', 'cztery', 'pięć', 'sześć', 'siedem', 'osiem', 'dziewięć', 'dziesięć'];
   function stopAll() {
-    clearInterval(timer); clearInterval(lead);
+    clearInterval(timer); clearInterval(lead); speaking++;
     if (window.speechSynthesis) speechSynthesis.cancel();
     [].forEach.call(document.querySelectorAll('button.on[data-t]'), function (x) { x.classList.remove('on'); x.textContent = x.getAttribute('data-t'); });
   }
   var CHEERS = ['Brawo, Efka! 💪', 'Pięknie Ci poszło! ✨', 'Twoje ciało mówi: dziękuję! 💚', 'Jeszcze jedna do kolekcji! 🌟', 'Kaktusy biją brawo! 🌵'];
   var BOOST = ['Nie musisz być idealna – wystarczy, że zaczniesz.', 'Pięć minut dla siebie to nie egoizm, to podlewanie.', 'Dziś trochę, jutro trochę – i nagle schody są łatwiejsze.', 'Twoje plecy czekały na to cały dzień.', 'Silna kobieta to nie ta, co dźwiga wszystko, tylko ta, co dba o siebie.',
     'Włącz ulubioną piosenkę i zrób pierwsze ćwiczenie. Reszta pójdzie sama.', 'Rośliny podlewasz regularnie – teraz kolej na Ciebie.', 'Najtrudniej wstać z kanapy. Reszta to już z górki.', 'Każde powtórzenie to prezent dla Ciebie za dziesięć lat.', 'Nie porównuj się z nikim. Wczoraj zero, dziś jedno – to wygrana.'];
+  var DAYSETS = ['❤️ Ulubione', 'Poniedziałek', 'Wtorek', 'Środa', 'Czwartek', 'Piątek', 'Sobota', 'Niedziela'];
+  function sets() { S.sets = S.sets || {}; return S.sets; }
+  function setNames() { return DAYSETS.concat(Object.keys(sets()).filter(function (n) { return DAYSETS.indexOf(n) < 0; })); }
+  function exercise(name) { return ZE.moves.concat(ZE.yoga).filter(function (m) { return m[2] === name; })[0]; }
+  function toggleIn(set, name) {
+    var l = sets()[set] = sets()[set] || [], k = l.indexOf(name);
+    if (k < 0) l.push(name); else l.splice(k, 1);
+    save(); return k < 0;
+  }
+  /* rozwijany wybór: do których zestawów należy to ćwiczenie */
+  function picker(name) {
+    var box = h('div', { cls: 'chips wrap' });
+    function draw() {
+      box.innerHTML = '';
+      setNames().forEach(function (n) {
+        var has = (sets()[n] || []).indexOf(name) >= 0;
+        box.appendChild(h('button', { cls: has ? 'on' : '', onclick: function () { toast(toggleIn(n, name) ? 'Dodane: ' + n : 'Usunięte: ' + n); draw(); } }, (has ? '✓ ' : '') + n));
+      });
+      box.appendChild(h('button', { onclick: function () { var n = (window.prompt('Nazwa nowego zestawu:') || '').trim().slice(0, 40); if (!n) return; if ((sets()[n] || []).indexOf(name) < 0) toggleIn(n, name); draw(); } }, '➕ Nowy zestaw'));
+    }
+    draw();
+    return h('details', { cls: 'pick' }, h('summary', {}, '➕ Dodaj do moich zestawów'), box);
+  }
+  function mySets() {
+    var filled = setNames().filter(function (n) { return (sets()[n] || []).length; });
+    put(h('a', { href: '#/moves' }, '← Ćwiczenia'), h('h1', {}, 'Moje zestawy'),
+      h('p', { cls: 'muted' }, filled.length ? 'Otwórz zestaw i naciśnij „Zaczynamy” w treningu.' : 'Jeszcze pusto. Przy dowolnym ćwiczeniu naciśnij „➕ Dodaj do moich zestawów”.'),
+      filled.map(function (n) {
+        return h('div', { cls: 'card' }, h('b', {}, n + ' (' + sets()[n].length + ')'),
+          h('a', { cls: 'btn block', href: '#/training/' + encodeURIComponent('m:' + n) }, '▶ Trening z tego zestawu'),
+          sets()[n].map(function (x) { return h('div', { cls: 'setrow' }, h('span', {}, x), h('button', { cls: 'btn ghost', 'aria-label': 'Usuń ' + x, onclick: function () { toggleIn(n, x); mySets(); } }, '✕')); }));
+      }));
+  }
   function moveCard(set, i) {
     var m = ZE[set.list][i], done = doneToday(set.key).indexOf(i) >= 0;
     var label = '▶ Start (' + m[4] + ' s)';
@@ -395,11 +439,11 @@
           if (left !== last) {
             last = left;
             if (left <= 10) say(NUMS[left]);
-            else if (left % 10 === 0) say('Jeszcze ' + left + ' sekund');
+            else if (left % 10 === 0) say(left % 20 === 0 ? soft() : 'Jeszcze ' + left + ' sekund.');
           }
           return;
         }
-        clearInterval(timer); b.classList.remove('on'); b.textContent = '✅ Brawo! Jeszcze raz?'; markDone(set.key, i); say('Brawo! Koniec.');  if (navigator.vibrate) navigator.vibrate(300); toast(CHEERS[Math.floor(Math.random() * CHEERS.length)]);
+        clearInterval(timer); b.classList.remove('on'); b.textContent = '✅ Brawo! Jeszcze raz?'; markDone(set.key, i); say('Brawo, kochana! Zrobione. ' + soft());  if (navigator.vibrate) navigator.vibrate(300); toast(CHEERS[Math.floor(Math.random() * CHEERS.length)]);
       }
       timer = setInterval(tick, 250); tick();
     }
@@ -407,18 +451,33 @@
       var running = b.classList.contains('on'); stopAll();
       if (running) return;
       b.classList.add('on'); b.setAttribute('data-t', label);
-      var n = 3;
-      function count() {
-        if (n > 0) { b.textContent = '⏸ Przygotuj się… ' + n; say((n === 3 ? m[2] + '. ' : '') + NUMS[n]); n--; return; }
-        clearInterval(lead); say('Start!'); run();
+      b.textContent = '⏸ Posłuchaj, co robić…';
+      var mine = ++speaking;
+      function begin() {
+        if (!b.classList.contains('on')) return;
+        var n = 3;
+        function count() {
+          if (n > 0) { b.textContent = '⏸ Przygotuj się… ' + n; say(NUMS[n]); n--; return; }
+          clearInterval(lead); say('Zaczynamy!'); run();
+        }
+        count(); lead = setInterval(count, 1500);
       }
-      count(); lead = setInterval(count, 1500);
+      say(m[2] + '. ' + m[3], begin);
     };
     var pic = h('div', { cls: 'pic' }); pic.innerHTML = ZE.draw(m[2]);
     var ico = h('span', {}); ico.innerHTML = ZE.icon(m[2], i);
-    return h('div', { cls: 'card move' }, h('div', { cls: 'mhead' }, ico, h('div', {}, h('b', {}, m[2] + (done ? ' ✅' : '')), h('div', { cls: 'muted' }, m[0]))), pic, h('p', {}, m[3]), b);
+    return h('div', { cls: 'card move' }, h('div', { cls: 'mhead' }, ico, h('div', {}, h('b', {}, m[2] + (done ? ' ✅' : '')), h('div', { cls: 'muted' }, m[0]))), pic, h('p', {}, m[3]), b, picker(m[2]));
   }
   function voiceLabel() { return S.mute ? '🔇 Głos wyłączony' : '🔊 Głos włączony'; }
+  function voiceChoice() {
+    var sel = h('select', { cls: 'inp', 'aria-label': 'Głos', onchange: function () { S.voice = sel.value; save(); say('Cześć! Będę Ci towarzyszyć przy ćwiczeniach.'); } });
+    function fill() {
+      var v = voices(), best = voice(); sel.innerHTML = '';
+      v.forEach(function (x) { var o = h('option', { value: x.name }, x.name.replace(/Microsoft |\(.*?\)| - Polish.*$/g, '')); if (best && x.name === best.name) o.selected = true; sel.appendChild(o); });
+    }
+    fill(); if (window.speechSynthesis) speechSynthesis.onvoiceschanged = fill;
+    return h('details', { cls: 'pick' }, h('summary', {}, '🎙 Wybierz głos'), sel, h('button', { cls: 'btn ghost', onclick: function () { say('Cześć! Świetnie, że jesteś. Zaczniemy spokojnie.'); } }, '▶ Posłuchaj'));
+  }
   function practice(id, place) {
     var set = SETS[id], all = ZE[set.list];
     var places = all.map(function (m) { return m[0]; }).filter(function (x, i, a) { return a.indexOf(x) === i; });
@@ -427,7 +486,9 @@
     put(h('h1', {}, set.title), h('div', { cls: 'boost' }, BOOST[(today() + (id === 'yoga' ? 5 : 0)) % BOOST.length]),
       id === 'moves' ? [sarco(), h('h2', {}, 'Gotowe treningi'), h('div', { cls: 'programs' }, ZE.programs.map(function (p, n) { return h('a', { href: '#/training/' + n }, h('b', {}, p[0]), h('small', {}, p[1])); })), h('h2', {}, 'Pojedyncze ćwiczenia (' + ZE.moves.length + ')')] : null, h('p', {}, 'Dziś zrobione: ', h('b', {}, doneToday(set.key).length), ' · dni z rzędu: ', h('b', {}, streak(set.key))),
       h('div', { cls: 'chips' }, [''].concat(places).map(function (x) { return h('button', { cls: x === place ? 'on' : '', onclick: function () { location.hash = '#/' + id + (x ? '/' + encodeURIComponent(x) : ''); } }, x || 'Zestaw na dziś'); })),
-      h('button', { cls: 'btn ghost', onclick: function (e) { S.mute = !S.mute; save(); stopAll(); e.currentTarget.textContent = voiceLabel(); } }, voiceLabel()),
+      h('div', { cls: 'row' }, h('a', { cls: 'btn', href: '#/mysets' }, '❤️ Moje zestawy'),
+        h('button', { cls: 'btn ghost', onclick: function (e) { S.mute = !S.mute; save(); stopAll(); e.currentTarget.textContent = voiceLabel(); } }, voiceLabel())),
+      voiceChoice(),
       list.map(function (i) { return moveCard(set, i); }),
       h('div', { cls: 'card warn' }, 'Ćwicz spokojnie, bez bólu. Przy bólu, zawrotach głowy lub duszności przerwij. Jeśli masz kłopoty ze zdrowiem albo jesteś w ciąży, najpierw zapytaj lekarza.'));
   }
@@ -450,34 +511,35 @@
   }
   /* trening prowadzony: ćwiczenie po ćwiczeniu, z przerwami i głosem */
   function training(i) {
-    var pr = ZE.programs[+i]; if (!pr) return moves('');
-    var steps = pr[2].map(function (n) { return ZE.moves.filter(function (m) { return m[2] === n; })[0]; }).filter(Boolean);
+    var own = i.indexOf('m:') === 0 ? i.slice(2) : '', pr = own ? [own, ((sets()[own] || []).length) + ' ćwiczeń z Twojego zestawu', sets()[own] || []] : ZE.programs[+i];
+    if (!pr) return moves('');
+    var steps = pr[2].map(exercise).filter(Boolean); if (!steps.length) return mySets();
     var box = h('div', {}), k = 0, left = 0, rest = true, paused = false;
     var go = h('button', { cls: 'btn block', onclick: function () { clearInterval(timer); show(true); tick(); timer = setInterval(tick, 1000); } }, '▶ Zaczynamy');
     var time = h('div', { cls: 'bigtime' }), pause = h('button', { cls: 'btn ghost', onclick: function () { paused = !paused; pause.textContent = paused ? '▶ Dalej' : '⏸ Pauza'; if (paused && window.speechSynthesis) speechSynthesis.cancel(); } }, '⏸ Pauza');
     function show(start) {
       var m = steps[k], pic = h('div', { cls: 'pic' }); pic.innerHTML = ZE.draw(m[2]);
-      if (start) { rest = true; left = 10; paused = false; say('Przygotuj się. ' + m[2]); }
+      if (start) { rest = true; left = Math.max(10, Math.round(m[3].length / 12) + 5); paused = false; say('Następne ćwiczenie: ' + m[2] + '. ' + m[3]); }
       box.innerHTML = '';
       [h('p', { cls: 'muted' }, 'Ćwiczenie ' + (k + 1) + ' z ' + steps.length), h('h2', {}, m[2]), pic, h('p', {}, m[3]), time, pause,
         h('button', { cls: 'btn ghost', onclick: function () { next(); } }, 'Pomiń ⏭')].forEach(function (x) { box.appendChild(x); });
     }
     function next() {
       if (++k >= steps.length) {
-        clearInterval(timer); box.innerHTML = ''; box.appendChild(h('div', { cls: 'boost' }, 'Cały trening zrobiony! Brawo, Efka! 🏆')); say('Brawo! Cały trening zrobiony.');
-        steps.forEach(function (m) { markDone('moved', ZE.moves.indexOf(m)); }); return;
+        clearInterval(timer); box.innerHTML = ''; box.appendChild(h('div', { cls: 'boost' }, 'Cały trening zrobiony! Brawo, Efka! 🏆')); say('Brawo, kochana! Cały trening za Tobą. Jestem z Ciebie dumna.');
+        steps.forEach(function (m) { var k2 = ZE.moves.indexOf(m); if (k2 >= 0) markDone('moved', k2); else markDone('yoga', ZE.yoga.indexOf(m)); }); return;
       }
       show(true);
     }
     function tick() {
       if (paused) return;
       time.textContent = (rest ? 'Za chwilę: ' : 'Ćwicz: ') + left + ' s';
-      if (left <= 0) { if (rest) { rest = false; left = steps[k][4]; say('Start!'); } else next(); return; }
+      if (left <= 0) { if (rest) { rest = false; left = steps[k][4]; say('Zaczynamy!'); } else next(); return; }
       if (left <= 3) say(NUMS[left]); else if (!rest && left % 20 === 0 && left !== steps[k][4]) say('Jeszcze ' + left + ' sekund');
       left--;
     }
     box.appendChild(h('ol', {}, steps.map(function (m) { return h('li', {}, m[2]); }))); box.appendChild(go);
-    put(h('a', { href: '#/moves' }, '← Ćwiczenia'), h('h1', {}, pr[0]), h('p', { cls: 'muted' }, pr[1] + ' · między ćwiczeniami 10 sekund przerwy'), box);
+    put(h('a', { href: '#/moves' }, '← Ćwiczenia'), h('h1', {}, pr[0]), h('p', { cls: 'muted' }, pr[1] + ' · przed każdym ćwiczeniem krótka przerwa'), box);
   }
   function moves(place) { practice('moves', place); }
   function yoga(place) { practice('yoga', place); }
@@ -485,7 +547,7 @@
   function route() {
     stopAll();
     var p = location.hash.slice(2).split('/'), r = p[0] || 'home', a = p[1] ? decodeURIComponent(p[1]) : '';
-    var pages = { home: home, search: search, taxon: taxon, scan: scan, settings: settings, doctor: doctor, plants: plants, care: care, mine: mine, add: add, herbs: herbs, mushrooms: mushrooms, vinegar: vinegar, nature: nature, org: org, moves: moves, yoga: yoga, training: training };
+    var pages = { home: home, search: search, taxon: taxon, scan: scan, settings: settings, doctor: doctor, plants: plants, care: care, mine: mine, add: add, herbs: herbs, mushrooms: mushrooms, vinegar: vinegar, nature: nature, org: org, moves: moves, yoga: yoga, training: training, mysets: mySets };
     (pages[r] || home)(a);
     [].forEach.call(document.querySelectorAll('.tabs a'), function (t) { t.classList.toggle('on', t.getAttribute('data-t') === r); });
     window.scrollTo(0, 0);

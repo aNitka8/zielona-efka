@@ -1599,5 +1599,300 @@ ZE.photos = {
   "armillaria-ostoyae.jpg",
   "(c) Marco Floriani, some rights reserved (CC BY-NC), uploaded by Marco Floriani",
   "Armillaria ostoyae"
+ ],
+ "Pholiota microspora": [
+  "pholiota-microspora.jpg",
+  "(c) jamesho86, some rights reserved (CC BY-NC), uploaded by jamesho86",
+  "Pholiota microspora"
+ ],
+ "Pleurotus ostreatus": [
+  "pleurotus-ostreatus.jpg",
+  "(c) Kai Joaquin, some rights reserved (CC BY-NC), uploaded by Kai Joaquin",
+  "Pleurotus ostreatus"
+ ],
+ "Pleurotus pulmonarius": [
+  "pleurotus-pulmonarius.jpg",
+  "(c) Alan Rockefeller, some rights reserved (CC BY), uploaded by Alan Rockefeller",
+  "Pleurotus pulmonarius"
+ ],
+ "Flammulina velutipes": [
+  "flammulina-velutipes.jpg",
+  "(c) stephenjaygould, some rights reserved (CC BY-NC), uploaded by stephenjaygould",
+  "Flammulina velutipes"
+ ],
+ "Marasmius oreades": [
+  "marasmius-oreades.jpg",
+  "(c) Giorgio Bardelli, some rights reserved (CC BY-NC), uploaded by Giorgio Bardelli",
+  "Marasmius oreades"
+ ],
+ "Lepista nuda": [
+  "lepista-nuda.jpg",
+  "(c) Alan Rockefeller, some rights reserved (CC BY), uploaded by Alan Rockefeller",
+  "Collybia nuda"
+ ],
+ "Agaricus campestris": [
+  "agaricus-campestris.jpg",
+  "(c) Felipe Hidalgo, some rights reserved (CC BY-NC), uploaded by Felipe Hidalgo",
+  "Agaricus campestris"
+ ],
+ "Agaricus sylvaticus": [
+  "agaricus-sylvaticus.jpg",
+  "(c) Felipe Hidalgo, some rights reserved (CC BY-NC), uploaded by Felipe Hidalgo",
+  "Agaricus sylvaticus"
+ ],
+ "Coprinus comatus": [
+  "coprinus-comatus.jpg",
+  "(c) Tom Norton, some rights reserved (CC BY), uploaded by Tom Norton",
+  "Coprinus comatus"
+ ],
+ "Coprinopsis atramentaria": [
+  "coprinopsis-atramentaria.jpg",
+  "(c) Vincent B., some rights reserved (CC BY), uploaded by Vincent B.",
+  "Coprinopsis atramentaria"
+ ],
+ "Calvatia gigantea": [
+  "calvatia-gigantea.jpg",
+  "(c) Krys, some rights reserved (CC BY-NC), uploaded by Krys",
+  "Calvatia gigantea"
+ ],
+ "Lycoperdon perlatum": [
+  "lycoperdon-perlatum.jpg",
+  "(c) Stephan Pflume, some rights reserved (CC BY-NC), uploaded by Stephan Pflume",
+  "Lycoperdon perlatum"
+ ],
+ "Morchella esculenta": [
+  "morchella-esculenta.jpg",
+  "(c) k_eper, certains droits réservés (CC BY-NC-SA)",
+  "Morchella esculenta"
+ ],
+ "Verpa bohemica": [
+  "verpa-bohemica.jpg",
+  "(c) Taye Bright, some rights reserved (CC BY-NC), uploaded by Taye Bright",
+  "Verpa bohemica"
+ ],
+ "Sparassis crispa": [
+  "sparassis-crispa.jpg",
+  "(c) Aurelija, some rights reserved (CC BY-NC), uploaded by Aurelija",
+  "Sparassis crispa"
+ ],
+ "Fistulina hepatica": [
+  "fistulina-hepatica.jpg",
+  "(c) mycowalt, some rights reserved (CC BY-SA), uploaded by mycowalt",
+  "Fistulina hepatica"
+ ],
+ "Cerioporus squamosus": [
+  "cerioporus-squamosus.jpg",
+  "(c) Sarah DeLong-Duhon, some rights reserved (CC BY-NC-SA), uploaded by Sarah DeLong-Duhon",
+  "Cerioporus squamosus"
+ ],
+ "Laetiporus sulphureus": [
+  "laetiporus-sulphureus.jpg",
+  "(c) jonathantellerelsberg, some rights reserved (CC BY-NC-SA)",
+  "Laetiporus sulphureus"
+ ],
+ "Auricularia auricula-judae": [
+  "auricularia-auricula-judae.jpg",
+  "(c) Jurga Motiejūnaitė, some rights reserved (CC BY-NC), uploaded by Jurga Motiejūnaitė",
+  "Auricularia auricula-judae"
+ ],
+ "Amanita rubescens": [
+  "amanita-rubescens.jpg",
+  "(c) Nicoleta, some rights reserved (CC BY-NC), uploaded by Nicoleta",
+  "Amanita rubescens"
+ ],
+ "Hygrophorus lucorum": [
+  "hygrophorus-lucorum.jpg",
+  "(c) Gularjanz Grigoryi Mihajlovich, some rights reserved (CC BY-NC), uploaded by Gularjanz Grigoryi Mihajlovich",
+  "Hygrophorus lucorum"
+ ],
+ "Tricholoma portentosum": [
+  "tricholoma-portentosum.jpg",
+  "(c) Federico Calledda, some rights reserved (CC BY-NC), uploaded by Federico Calledda",
+  "Tricholoma portentosum"
+ ],
+ "Tylopilus felleus": [
+  "tylopilus-felleus.jpg",
+  "(c) Federico Calledda, some rights reserved (CC BY-NC), uploaded by Federico Calledda",
+  "Tylopilus felleus"
+ ],
+ "Hygrophoropsis aurantiaca": [
+  "hygrophoropsis-aurantiaca.jpg",
+  "(c) Matthieu Morin, some rights reserved (CC BY-NC), uploaded by Matthieu Morin",
+  "Hygrophoropsis aurantiaca"
+ ],
+ "Omphalotus olearius": [
+  "omphalotus-olearius.jpg",
+  "(c) rcaccia, some rights reserved (CC BY-NC), uploaded by rcaccia",
+  "Omphalotus olearius"
+ ],
+ "Amanita citrina": [
+  "amanita-citrina.jpg",
+  "(c) Federico Calledda, some rights reserved (CC BY-NC), uploaded by Federico Calledda",
+  "Amanita citrina"
+ ],
+ "Trametes versicolor": [
+  "trametes-versicolor.jpg",
+  "no rights reserved, uploaded by Ken Kneidel",
+  "Trametes versicolor"
+ ],
+ "Fomes fomentarius": [
+  "fomes-fomentarius.jpg",
+  "(c) Vladimir Travkin, some rights reserved (CC BY-NC), uploaded by Vladimir Travkin",
+  "Fomes fomentarius"
+ ],
+ "Fomitopsis betulina": [
+  "fomitopsis-betulina.jpg",
+  "(c) Bill MacIndewar, some rights reserved (CC BY-NC), uploaded by Bill MacIndewar",
+  "Fomitopsis betulina"
+ ],
+ "Ganoderma applanatum": [
+  "ganoderma-applanatum.jpg",
+  "(c) eventupa, some rights reserved (CC BY-NC), uploaded by eventupa",
+  "Ganoderma applanatum"
+ ],
+ "Sarcoscypha austriaca": [
+  "sarcoscypha-austriaca.jpg",
+  "(c) Björn Sothmann, some rights reserved (CC BY-SA), uploaded by Björn Sothmann",
+  "Sarcoscypha austriaca"
+ ],
+ "Phallus impudicus": [
+  "phallus-impudicus.jpg",
+  "(c) Chris Moody, some rights reserved (CC BY-NC)",
+  "Phallus impudicus"
+ ],
+ "Geastrum triplex": [
+  "geastrum-triplex.jpg",
+  "(c) aswad andriyanto, some rights reserved (CC BY-NC), uploaded by aswad andriyanto",
+  "Geastrum triplex"
+ ],
+ "Amanita pantherina": [
+  "amanita-pantherina.jpg",
+  "(c) Federico Calledda, some rights reserved (CC BY-NC), uploaded by Federico Calledda",
+  "Amanita pantherina"
+ ],
+ "Rubroboletus satanas": [
+  "rubroboletus-satanas.jpg",
+  "(c) Federico Calledda, some rights reserved (CC BY-NC), uploaded by Federico Calledda",
+  "Rubroboletus satanas"
+ ],
+ "Scleroderma citrinum": [
+  "scleroderma-citrinum.jpg",
+  "(c) Chris, some rights reserved (CC BY-NC-SA)",
+  "Scleroderma citrinum"
+ ],
+ "Hypholoma fasciculare": [
+  "hypholoma-fasciculare.jpg",
+  "(c) Nicolas Schwab, some rights reserved (CC BY-NC), uploaded by Nicolas Schwab",
+  "Hypholoma fasciculare"
+ ],
+ "Russula emetica": [
+  "russula-emetica.jpg",
+  "(c) noah_siegel, some rights reserved (CC BY-NC-SA), uploaded by noah_siegel",
+  "Russula emetica"
+ ],
+ "Lactarius torminosus": [
+  "lactarius-torminosus.jpg",
+  "(c) Davide Puddu, some rights reserved (CC BY), uploaded by Davide Puddu",
+  "Lactarius torminosus"
+ ],
+ "Agaricus xanthodermus": [
+  "agaricus-xanthodermus.jpg",
+  "(c) Damon Tighe, some rights reserved (CC BY-NC), uploaded by Damon Tighe",
+  "Agaricus xanthodermus"
+ ],
+ "Tricholoma pardinum": [
+  "tricholoma-pardinum.jpg",
+  "(c) Alan Rockefeller, some rights reserved (CC BY), uploaded by Alan Rockefeller",
+  "Tricholoma pardinum"
+ ],
+ "Tricholoma equestre": [
+  "tricholoma-equestre.jpg",
+  "(c) Christian Schwarz, some rights reserved (CC BY-NC), uploaded by Christian Schwarz",
+  "Tricholoma equestre"
+ ],
+ "Entoloma sinuatum": [
+  "entoloma-sinuatum.jpg",
+  "(c) Federico Calledda, certains droits réservés (CC BY-NC), publiées par Federico Calledda",
+  "Entoloma sinuatum"
+ ],
+ "Clitocybe rivulosa": [
+  "clitocybe-rivulosa.jpg",
+  "(c) Christian Schwarz, some rights reserved (CC BY-NC), uploaded by Christian Schwarz",
+  "Collybia rivulosa"
+ ],
+ "Lepiota cristata": [
+  "lepiota-cristata.jpg",
+  "(c) Chuangzao, some rights reserved (CC BY-NC), uploaded by Chuangzao",
+  "Lepiota cristata"
+ ],
+ "Psilocybe semilanceata": [
+  "psilocybe-semilanceata.jpg",
+  "(c) Christian Schwarz, some rights reserved (CC BY-NC), uploaded by Christian Schwarz",
+  "Psilocybe semilanceata"
+ ],
+ "Amanita virosa": [
+  "amanita-virosa.jpg",
+  "(c) Federico Calledda, some rights reserved (CC BY-NC), uploaded by Federico Calledda",
+  "Amanita virosa"
+ ],
+ "Amanita verna": [
+  "amanita-verna.jpg",
+  "(c) Davide Puddu, some rights reserved (CC BY), uploaded by Davide Puddu",
+  "Amanita verna"
+ ],
+ "Galerina marginata": [
+  "galerina-marginata.jpg",
+  "(c) Benjamin J. Dion, some rights reserved (CC BY-NC-SA), uploaded by Benjamin J. Dion",
+  "Galerina marginata"
+ ],
+ "Cortinarius orellanus": [
+  "cortinarius-orellanus.jpg",
+  "(c) Federico Calledda, certains droits réservés (CC BY-NC), publiées par Federico Calledda",
+  "Cortinarius orellanus"
+ ],
+ "Cortinarius rubellus": [
+  "cortinarius-rubellus.jpg",
+  "(c) Federico Calledda, some rights reserved (CC BY-NC), uploaded by Federico Calledda",
+  "Cortinarius rubellus"
+ ],
+ "Paxillus involutus": [
+  "paxillus-involutus.jpg",
+  "(c) Matthieu Morin, some rights reserved (CC BY-NC), uploaded by Matthieu Morin",
+  "Paxillus involutus"
+ ],
+ "Gyromitra esculenta": [
+  "gyromitra-esculenta.jpg",
+  "(c) Kari Pihlaviita, some rights reserved (CC BY-NC)",
+  "Gyromitra esculenta"
+ ],
+ "Inosperma erubescens": [
+  "inosperma-erubescens.jpg",
+  "(c) julian_alonso, certains droits réservés (CC BY-NC), publiées par julian_alonso",
+  "Inosperma erubescens"
+ ],
+ "Lepiota brunneoincarnata": [
+  "lepiota-brunneoincarnata.jpg",
+  "(c) salvatore_bacciu_paola_mereu, some rights reserved (CC BY-NC), uploaded by salvatore_bacciu_paola_mereu",
+  "Lepiota brunneoincarnata"
+ ],
+ "Angelica archangelica": [
+  "angelica-archangelica.jpg",
+  "(c) springlake1, some rights reserved (CC BY-NC), uploaded by springlake1",
+  "Angelica archangelica"
+ ],
+ "Plantago major": [
+  "plantago-major.jpg",
+  "(c) Reiner Richter, some rights reserved (CC BY-NC-SA), uploaded by Reiner Richter",
+  "Plantago major"
+ ],
+ "Ocimum tenuiflorum": [
+  "ocimum-tenuiflorum.jpg",
+  "(c) 小铖/Smalltown, some rights reserved (CC BY-NC), uploaded by 小铖/Smalltown",
+  "Ocimum tenuiflorum"
+ ],
+ "Glechoma hederacea": [
+  "glechoma-hederacea.jpg",
+  "(c) viktorie_kolouchova, some rights reserved (CC BY-NC)",
+  "Glechoma hederacea"
  ]
 };

@@ -1,5 +1,9 @@
 # Historia zmian
 
+## v0.11.0 (2026-12-16)
+- Moje zestawy ćwiczeń (ulubione, dni tygodnia, własne) i trening z zestawu.
+- Łagodny damski głos z zachętami, czyta instrukcję; wybór głosu.
+
 ## v0.10.0 (2026-12-16)
 - 97 ćwiczeń, w tym z ciężarkami; gotowe treningi prowadzone głosem; sarkopenia i test krzesła.
 - Grzyby: zdjęcia, pora roku, sobowtóry obok siebie, pierwsza pomoc.
