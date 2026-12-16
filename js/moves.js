@@ -1,0 +1,25 @@
+/* Ćwiczenia dla lenia: spokojne ruchy bez sprzętu. [miejsce, ikona, nazwa, jak zrobić, sekundy] */
+ZE.moves = [
+  ['W łóżku', '🛏️', 'Przeciąganie jak kot', 'Leżąc, wyciągnij ręce za głowę, a nogi w dół. Trzymaj i puść. Oddychaj spokojnie.', 30],
+  ['W łóżku', '🚲', 'Kółka stopami', 'Leżąc, kręć stopami w jedną, potem w drugą stronę.', 30],
+  ['W łóżku', '🤗', 'Kolana do brzucha', 'Przyciągnij kolana do brzucha i lekko pokołysz się na boki.', 40],
+  ['W łóżku', '🌉', 'Leniwy mostek', 'Nogi zgięte, stopy na materacu. Unieś biodra, policz do trzech i opuść.', 40],
+  ['W łóżku', '🌬️', 'Oddech brzuchem', 'Ręka na brzuchu. Wdech nosem – brzuch rośnie, długi wydech ustami.', 60],
+  ['Na kanapie', '🦵', 'Prostowanie nóg', 'Siedząc, wyprostuj jedną nogę, przytrzymaj i opuść. Na zmianę.', 45],
+  ['Na kanapie', '🧘', 'Skręt z oparciem', 'Usiądź prosto, obróć tułów w bok i przytrzymaj się oparcia. Potem druga strona.', 40],
+  ['Na kanapie', '🤲', 'Ściskanie poduszki', 'Trzymaj poduszkę między dłońmi i ściskaj przez 5 sekund, puść.', 30],
+  ['Na kanapie', '🦶', 'Palce i pięty', 'Stopy na podłodze: raz unoś palce, raz pięty.', 40],
+  ['Na krześle', '💆', 'Luźny kark', 'Powoli przechyl głowę do jednego ramienia, potem do drugiego. Bez szarpania.', 30],
+  ['Na krześle', '🤷', 'Krążenie ramion', 'Zataczaj barkami duże, wolne kółka do tyłu.', 30],
+  ['Na krześle', '🙌', 'Sięganie do sufitu', 'Wyciągnij jedną rękę wysoko, potem drugą – jakbyś zrywała jabłka.', 30],
+  ['Na krześle', '🚶', 'Marsz na siedząco', 'Siedząc, unoś kolana na zmianę i ruszaj rękami.', 45],
+  ['Na krześle', '✋', 'Dłonie po pracy', 'Zaciskaj pięści i szeroko rozkładaj palce.', 30],
+  ['Przy ścianie', '🧱', 'Pompki od ściany', 'Dłonie na ścianie, uginaj łokcie i odpychaj się. Plecy proste.', 40],
+  ['Przy ścianie', '🦩', 'Na jednej nodze', 'Trzymaj się ściany i stań na jednej nodze. Potem na drugiej.', 40],
+  ['Przy ścianie', '🐢', 'Rozciąganie łydek', 'Jedna noga z tyłu, pięta na podłodze, pochyl się do ściany. Zmień nogę.', 40],
+  ['Przy roślinach', '🌵', 'Konewkowy przysiad', 'Schodząc do niskiej doniczki, ugnij kolana zamiast schylać plecy.', 30],
+  ['Przy roślinach', '🚿', 'Spacer z konewką', 'Obejdź wszystkie rośliny spokojnym krokiem, prostując plecy.', 90],
+  ['Przy roślinach', '🌞', 'Powitanie słońca przy oknie', 'Stań przy oknie, unieś ręce, weź trzy głębokie oddechy i opuść.', 40],
+  ['Przy kuchni', '☕', 'Na palce, gdy woda się gotuje', 'Trzymając się blatu, wspinaj się na palce i opuszczaj.', 45],
+  ['Przy kuchni', '🕺', 'Taniec do jednej piosenki', 'Włącz ulubioną i ruszaj się, jak chcesz.', 180]
+];
