@@ -94,3 +94,4 @@ main .programs a { display: block; background: linear-gradient(135deg, #0f766e, 
 .logo small i { font-size: 1.45rem; color: #ffd54a; }
 .logo small em { font-style: normal; font-weight: 800; font-size: .82rem; letter-spacing: .14em; }
 @media (max-width: 360px) { .logo small { font-size: .62rem; } .logo img { width: 44px; height: 44px; } }
+.logo small em { margin-left: .25rem; }
