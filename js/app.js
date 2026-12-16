@@ -373,13 +373,24 @@
   function song(latin) {
     var box = h('div', {}), btn = h('button', { cls: 'btn block', onclick: function () {
       btn.disabled = true; btn.textContent = 'Szukam nagrania…';
-      get(INAT + 'observations?taxon_name=' + encodeURIComponent(latin) + '&sounds=true&sound_license=cc0,cc-by,cc-by-nc&quality_grade=research&order_by=votes&per_page=5').then(function (d) {
-        var snd = null; d.results.some(function (o) { snd = (o.sounds || []).filter(function (x) { return x.file_url; })[0]; return !!snd; });
-        btn.disabled = false; btn.textContent = '🔊 Posłuchaj głosu';
-        if (!snd) { toast('Nie ma nagrania tego ptaka.'); return; }
+      /* pojedyncze nagrania są krótkie, więc gramy kilkanaście po kolei */
+      get(INAT + 'observations?taxon_name=' + encodeURIComponent(latin) + '&sounds=true&sound_license=cc0,cc-by,cc-by-nc&quality_grade=research&order_by=votes&per_page=30').then(function (d) {
+        var list = d.results.map(function (o) { return (o.sounds || []).filter(function (x) { return x.file_url; })[0]; }).filter(Boolean).slice(0, 15);
+        btn.disabled = false; btn.textContent = '🔊 Posłuchaj od początku';
+        if (!list.length) { toast('Nie ma nagrania tego ptaka.'); return; }
         if (player) player.pause();
-        box.innerHTML = ''; player = h('audio', { controls: '', src: snd.file_url }); player.style.width = '100%';
-        box.appendChild(player); box.appendChild(h('p', { cls: 'muted' }, 'Nagranie: ' + snd.attribution)); player.play().catch(function () {});
+        var n = 0, who = h('p', { cls: 'muted' });
+        box.innerHTML = ''; player = h('audio', { controls: '' }); player.style.width = '100%';
+        var mine = player;
+        function play(k) {
+          n = k; mine.src = list[n].file_url; who.textContent = 'Nagranie ' + (n + 1) + ' z ' + list.length + ': ' + list[n].attribution;
+          mine.play().catch(function () {});
+        }
+        function next() { if (mine === player && mine.isConnected && n + 1 < list.length) play(n + 1); }
+        mine.onended = next; mine.onerror = next;
+        box.appendChild(mine); box.appendChild(who);
+        if (list.length > 1) box.appendChild(h('button', { cls: 'btn ghost', onclick: function () { if (player !== mine) mine.pause(); player = mine; play((n + 1) % list.length); } }, '⏭ Następne nagranie'));
+        play(0);
       }).catch(function () { btn.disabled = false; btn.textContent = '🔊 Posłuchaj głosu'; toast('Do nagrań potrzebny jest internet.'); });
     } }, '🔊 Posłuchaj głosu');
     return h('div', {}, btn, box);
@@ -747,6 +758,7 @@
 
   function route() {
     stopAll();
+    if (player) player.pause();
     var p = location.hash.slice(2).split('/'), r = p[0] || 'home', a = p[1] ? decodeURIComponent(p[1]) : '';
     var pages = { home: home, search: search, taxon: taxon, scan: scan, settings: settings, doctor: doctor, plants: plants, care: care, mine: mine, add: add, herbs: herbs, mushrooms: mushrooms, birds: birds, garden: garden, vinegar: vinegar, nature: nature, org: org, moves: moves, yoga: yoga, training: training, mysets: mySets, photos: photos };
     (pages[r] || home)(a);

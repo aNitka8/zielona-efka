@@ -1,5 +1,8 @@
 # Historia zmian
 
+## 0.32.0 – 2026-12-17
+- Głos ptaka: nagrania lecą jedno po drugim, więc śpiew trwa dłużej.
+
 ## 0.31.0 – 2026-12-17
 - Ptaki: 300 gatunków (dodane 60). Uzupełnione zdjęcia warzyw.
 
