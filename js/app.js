@@ -14,7 +14,7 @@
   function toast(m) { var t = document.getElementById('toast'); t.textContent = m; t.className = 'on'; clearTimeout(tt); tt = setTimeout(function () { t.className = ''; }, 3000); }
   function plain(s) { return String(s).toLowerCase().replace(/ł/g, 'l').normalize('NFD').replace(/[̀-ͯ]/g, ''); }
   function item(href, pic, title, sub) {
-    return h('div', { cls: 'card' }, h('a', { cls: 'item', href: href }, /^(https|data):/.test(pic) ? h('img', { src: pic, alt: '' }) : h('span', { cls: 'ico' }, pic), h('span', {}, h('b', {}, title), h('small', {}, sub))));
+    return h('div', { cls: 'card' }, h('a', { cls: 'item', href: href }, /^(https|data|img)/.test(pic) ? h('img', { src: pic, alt: '' }) : h('span', { cls: 'ico' }, pic), h('span', {}, h('b', {}, title), h('small', {}, sub))));
   }
   function mic(input, after) {
     var R = window.SpeechRecognition || window.webkitSpeechRecognition; if (!R) return null;
@@ -31,6 +31,16 @@
   function get(url) { return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
   var INAT = 'https://api.inaturalist.org/v1/';
 
+  function img(latin) { var p = (ZE.photos || {})[latin]; return p ? 'img/' + p[0] : null; }
+  function figure(latin, alt) {
+    var p = (ZE.photos || {})[latin]; if (!p) return null;
+    return h('figure', {}, h('img', { cls: 'big', src: 'img/' + p[0], alt: alt }), h('figcaption', { cls: 'muted' }, 'Zdjęcie: ' + p[1] + ', iNaturalist'));
+  }
+  function factCard() {
+    var i = Math.floor(Date.now() / 86400000) % ZE.facts.length, t = h('span', {}, ZE.facts[i]);
+    return h('div', { cls: 'card' }, h('b', {}, '💡 Czy wiesz, że… '), t, h('div', {}, h('button', { cls: 'btn ghost', onclick: function () { i = (i + 1) % ZE.facts.length; t.textContent = ZE.facts[i]; } }, 'Jeszcze jedną')));
+  }
+
   /* ===== Start ===== */
   function home() {
     var q = h('input', { cls: 'inp', type: 'search', placeholder: 'Roślina lub zwierzątko…' });
@@ -40,6 +50,7 @@
     put(h('h1', {}, 'Cześć, Efka! 🌿'), h('div', { cls: 'row' }, q, mic(q, go), h('button', { cls: 'btn', 'aria-label': 'Szukaj', onclick: go }, '🔎')),
       thirsty.length ? item('#/mine', '💧', 'Czas podlać: ' + thirsty.length, thirsty.map(function (p) { return p.name; }).join(', ')) : null,
       h('div', { cls: 'tiles' }, [['#/scan', '📷', 'Co to jest?'], ['#/doctor', '🩺', 'Doktor roślin'], ['#/mine', '🌺', 'Moje rośliny'], ['#/plants/k', '🌵', 'Kaktusy'], ['#/plants/d', '🌱', 'Doniczkowe'], ['#/herbs', '🌿', 'Zioła'], ['#/vinegar', '🍶', 'Octy'], ['#/nature/animals', '🐾', 'Zwierzątka'], ['#/nature/wild', '🌳', 'Przyroda']].map(function (t) { return h('a', { href: t[0] }, h('span', {}, t[1]), t[2]); })),
+      factCard(),
       h('div', { cls: 'card' }, h('b', {}, '📅 W tym miesiącu: '), ZE.months[new Date().getMonth()]));
   }
 
@@ -188,13 +199,13 @@
   function due(p) { return p.last + water(p) - today(); }
   function plants(g) {
     var q = h('input', { cls: 'inp', type: 'search', placeholder: 'Szukaj na liście…' }), box = h('div', {});
-    function draw() { box.innerHTML = ''; ZE.plants.forEach(function (p, i) { if (p[2] === g && plain(p[0] + ' ' + p[1]).indexOf(plain(q.value)) >= 0) box.appendChild(item('#/care/' + i, g === 'k' ? '🌵' : '🌺', p[0], p[1] + (p[6] ? ' · ⚠️ trująca dla zwierząt' : ''))); }); }
+    function draw() { box.innerHTML = ''; ZE.plants.forEach(function (p, i) { if (p[2] === g && plain(p[0] + ' ' + p[1]).indexOf(plain(q.value)) >= 0) box.appendChild(item('#/care/' + i, img(p[1]) || (g === 'k' ? '🌵' : '🌺'), p[0], p[1] + (p[6] ? ' · ⚠️ trująca dla zwierząt' : ''))); }); }
     q.oninput = draw; draw();
     put(h('h1', {}, g === 'k' ? 'Kaktusy i sukulenty' : 'Rośliny doniczkowe'), q, box, h('a', { cls: 'btn ghost block', href: '#/search' }, 'Nie ma na liście? Szukaj w encyklopedii'));
   }
   function care(i) {
     var p = ZE.plants[i]; if (!p) return home();
-    put(h('a', { href: '#/plants/' + p[2] }, '← Lista'), h('h1', {}, p[0]), h('p', { cls: 'muted' }, h('i', {}, p[1])),
+    put(h('a', { href: '#/plants/' + p[2] }, '← Lista'), h('h1', {}, p[0]), h('p', { cls: 'muted' }, h('i', {}, p[1])), figure(p[1], p[0]),
       h('div', { cls: 'card' }, h('p', {}, '☀️ ', h('b', {}, 'Światło: '), p[3]), h('p', {}, '💧 ', h('b', {}, 'Podlewanie: '), 'latem co ok. ' + p[4] + ' dni, zimą co ok. ' + p[5] + ' dni. Zawsze najpierw sprawdź ziemię.'), h('p', {}, '💡 ', p[7])),
       h('div', { cls: 'card' + (p[6] ? ' warn' : '') }, p[6] ? '⚠️ Trująca dla kotów i psów, niebezpieczna też dla małych dzieci. Postaw poza ich zasięgiem.' : '🐾 Uznawana za bezpieczną dla kotów i psów.'),
       h('a', { cls: 'btn block', href: '#/add/' + i }, '➕ Dodaj do moich roślin'), h('a', { cls: 'btn ghost block', href: '#/doctor' }, '🩺 Coś jej dolega?'), h('a', { cls: 'btn ghost block', href: '#/search/' + encodeURIComponent(p[1]) }, '📚 Zdjęcia i opis w encyklopedii'));
@@ -226,25 +237,38 @@
     var q = h('input', { cls: 'inp', type: 'search', placeholder: 'Zioło albo na co…' }), box = h('div', {});
     function draw() {
       box.innerHTML = '';
-      ZE.herbs.forEach(function (z) { if (plain(z.join(' ')).indexOf(plain(q.value)) < 0) return; box.appendChild(h('details', { cls: 'card' }, h('summary', {}, '🌿 ' + z[0] + ' – ' + z[2]), h('p', { cls: 'muted' }, h('i', {}, z[1])), h('p', {}, h('b', {}, 'Uprawa: '), z[3]), h('p', {}, h('b', {}, 'Suszenie i napar: '), z[4]), h('p', {}, '⚠️ ' + z[5]), h('a', { href: '#/search/' + encodeURIComponent(z[1]) }, '📚 Zdjęcia i opis'))); });
+      ZE.herbs.forEach(function (z) { if (plain(z.join(' ')).indexOf(plain(q.value)) < 0) return; box.appendChild(h('details', { cls: 'card' }, h('summary', {}, '🌿 ' + z[0] + ' – ' + z[2]), h('p', { cls: 'muted' }, h('i', {}, z[1])), figure(z[1], z[0]), h('p', {}, h('b', {}, 'Uprawa: '), z[3]), h('p', {}, h('b', {}, 'Suszenie i napar: '), z[4]), h('p', {}, '⚠️ ' + z[5]), h('a', { href: '#/search/' + encodeURIComponent(z[1]) }, '📚 Zdjęcia i opis'))); });
     }
     q.oninput = draw; draw();
     put(h('h1', {}, 'Zioła'), h('p', { cls: 'muted' }, 'Zioła nie zastępują lekarza. Przy lekach, ciąży i chorobach najpierw zapytaj.'), q, box);
   }
   function vinegar() {
-    put(h('h1', {}, 'Naturalne octy 🍶'), ZE.vinegars.map(function (v) { return h('details', { cls: 'card' }, h('summary', {}, v[1] + ' ' + v[0]), h('p', {}, h('b', {}, 'Potrzebne: '), v[2]), h('ol', {}, v[3].map(function (s) { return h('li', {}, s); }))); }),
+    var fruit = ['Malus domestica', 'Pyrus communis', 'Rubus idaeus', 'Rosa canina', 'Thymus vulgaris', 'Citrus limon', 'Prunus domestica', 'Fragaria ananassa', 'Vitis vinifera', 'Sambucus nigra', 'Urtica dioica', 'Allium sativum', 'Lavandula angustifolia'];
+    put(h('h1', {}, 'Naturalne octy 🍶'), ZE.vinegars.map(function (v, i) { return h('details', { cls: 'card' }, h('summary', {}, v[1] + ' ' + v[0]), figure(fruit[i], v[0]), h('p', {}, h('b', {}, 'Potrzebne: '), v[2]), h('ol', {}, v[3].map(function (s) { return h('li', {}, s); }))); }),
       h('div', { cls: 'card warn' }, h('h2', {}, 'Ważne'), ZE.vinegarWarn.map(function (w) { return h('p', {}, w); })));
   }
   function nature(kind) {
-    var list = kind === 'animals' ? [['🐈', 'Kot domowy', 'Felis catus'], ['🐕', 'Pies', 'Canis familiaris'], ['🦔', 'Jeże', 'Erinaceus'], ['🐿️', 'Wiewiórka', 'Sciurus vulgaris'], ['🐦', 'Sikora bogatka', 'Parus major'], ['🐸', 'Żaby', 'Anura'], ['🦋', 'Motyle', 'Lepidoptera'], ['🐝', 'Pszczoła miodna', 'Apis mellifera'], ['🐢', 'Żółwie', 'Testudines'], ['🐇', 'Królik', 'Oryctolagus cuniculus'], ['🦌', 'Sarna', 'Capreolus capreolus'], ['🦉', 'Sowy', 'Strigiformes']]
-      : [['🌳', 'Dęby', 'Quercus'], ['🌲', 'Sosny', 'Pinus'], ['🌼', 'Stokrotka', 'Bellis perennis'], ['🌻', 'Słonecznik', 'Helianthus annuus'], ['🌷', 'Tulipany', 'Tulipa'], ['🌸', 'Chaber bławatek', 'Centaurea cyanus'], ['🍄', 'Grzyby', 'Fungi'], ['🌾', 'Trawy', 'Poaceae']];
-    put(h('h1', {}, kind === 'animals' ? 'Zwierzątka 🐾' : 'Przyroda 🌳'), h('a', { cls: 'btn block', href: '#/search' }, '🔎 Szukaj dowolnego gatunku'),
-      list.map(function (x) { return item('#/search/' + encodeURIComponent(x[2]), x[0], x[1], x[2]); }));
+    var animals = kind === 'animals', all = animals ? ZE.animals : ZE.wild, chosen = '';
+    var q = h('input', { cls: 'inp', type: 'search', placeholder: 'Szukaj na liście…' }), box = h('div', {});
+    var groups = all.map(function (x) { return x[0]; }).filter(function (g, i, a) { return a.indexOf(g) === i; });
+    var chips = h('div', { cls: 'chips' }, [''].concat(groups).map(function (g) { return h('button', { cls: g ? '' : 'on', onclick: function (e) { chosen = g; [].forEach.call(chips.children, function (c) { c.className = ''; }); e.currentTarget.className = 'on'; draw(); } }, g || 'Wszystkie'); }));
+    function draw() {
+      box.innerHTML = '';
+      all.forEach(function (x, i) { if ((!chosen || x[0] === chosen) && plain(x[1] + ' ' + x[2]).indexOf(plain(q.value)) >= 0) box.appendChild(item('#/org/' + (animals ? 'a' : 'w') + i, img(x[2]) || (animals ? '🐾' : '🌳'), x[1], x[3])); });
+    }
+    q.oninput = draw; draw();
+    put(h('h1', {}, animals ? 'Zwierzątka 🐾' : 'Przyroda 🌳'), q, chips, box, h('a', { cls: 'btn ghost block', href: '#/search' }, '🔎 Nie ma na liście? Szukaj w encyklopedii'));
+  }
+  function org(id) {
+    var animals = id.charAt(0) === 'a', x = (animals ? ZE.animals : ZE.wild)[id.slice(1)]; if (!x) return home();
+    put(h('a', { href: '#/nature/' + (animals ? 'animals' : 'wild') }, '← Lista'), h('h1', {}, x[1]), h('p', { cls: 'muted' }, h('i', {}, x[2]), ' · ' + x[0]), figure(x[2], x[1]),
+      h('div', { cls: 'card' }, x[3]), h('div', { cls: 'card' }, h('b', {}, '💡 Ciekawostka: '), x[4]),
+      h('a', { cls: 'btn block', href: '#/search/' + encodeURIComponent(x[2]) }, '📚 Więcej w encyklopedii'));
   }
 
   function route() {
     var p = location.hash.slice(2).split('/'), r = p[0] || 'home', a = p[1] ? decodeURIComponent(p[1]) : '';
-    var pages = { home: home, search: search, taxon: taxon, scan: scan, settings: settings, doctor: doctor, plants: plants, care: care, mine: mine, add: add, herbs: herbs, vinegar: vinegar, nature: nature };
+    var pages = { home: home, search: search, taxon: taxon, scan: scan, settings: settings, doctor: doctor, plants: plants, care: care, mine: mine, add: add, herbs: herbs, vinegar: vinegar, nature: nature, org: org };
     (pages[r] || home)(a);
     [].forEach.call(document.querySelectorAll('.tabs a'), function (t) { t.classList.toggle('on', t.getAttribute('data-t') === r); });
     window.scrollTo(0, 0);

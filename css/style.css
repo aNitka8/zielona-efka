@@ -37,6 +37,8 @@ main a.item { display: flex; gap: .7rem; align-items: center; color: var(--text)
 a.item img, a.item .ico { width: 56px; height: 56px; border-radius: 12px; object-fit: cover; flex: none; display: grid; place-items: center; background: var(--light); font-size: 1.6rem; }
 a.item small { display: block; color: var(--muted); }
 .big { width: 100%; max-height: 320px; object-fit: cover; border-radius: 14px; }
+figure { margin: .4rem 0; }
+figcaption { font-size: .72rem; }
 .warn { border-left: 5px solid #d98e04; }
 details summary { cursor: pointer; font-weight: 700; }
 .chips { display: flex; flex-wrap: wrap; gap: .35rem; margin: .4rem 0; }
