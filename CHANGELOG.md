@@ -1,5 +1,8 @@
 # Historia zmian
 
+## v0.16.4 (2026-12-16)
+- Poprawiony wybór głosu: apka naprawdę wybiera damski.
+
 ## v0.16.0 (2026-12-16)
 - Doktor roślin: rozpoznawanie choroby ze zdjęcia (Pl@ntNet), wyszukanie zdjęciem w internecie, więcej objawów, plan odbudowy.
 - Naprawione przyciski aparatu.

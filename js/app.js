@@ -478,9 +478,11 @@
   function streak(k) { var n = 0, d = today(); if (!(S[k] || {})[d]) d--; while ((S[k] || {})[d]) { n++; d--; } return n; }
   /* głos: odlicza po polsku */
   var lead = null;
-  var FEMALE = /zofia|paulina|zosia|agnieszka|ewa|maja|ola|female|kobie/i, MALE = /adam|marek|pawe|jakub|krzysztof|(^|[^e])male/i;
+  /* płeć głosu po imieniu; najpierw usuwamy „Polish (Poland)”, bo „Poland” zawiera „ola” */
+  var FEMALE = /\b(zofia|paulina|zosia|agnieszka|ewa|maja|ola|female|kobiecy)\b/i, MALE = /\b(adam|marek|pawel|paweł|jakub|krzysztof|jacek|jan|male|męski)(?![a-z])/i;
+  function who(v) { var n = v.name.replace(/polish|poland|polski|\(.*?\)/gi, ' '); return FEMALE.test(n) ? 1 : MALE.test(n) ? -1 : 0; }
   function voices() { return window.speechSynthesis ? speechSynthesis.getVoices().filter(function (x) { return /^pl/i.test(x.lang); }) : []; }
-  function score(v) { return (v.name === S.voice ? 100 : 0) + (FEMALE.test(v.name) ? 10 : MALE.test(v.name) ? -10 : 0) + (/natural|neural|online|google/i.test(v.name) ? 3 : 0); }
+  function score(v) { return (v.name === S.voice2 ? 100 : 0) + who(v) * 20 + (/natural|neural|online/i.test(v.name) ? 5 : 0) + (/zofia/i.test(v.name) ? 2 : 0); }
   function voice() { return voices().sort(function (a, b) { return score(b) - score(a); })[0]; }
   /* mówi łagodnie i kobieco; done() po skończeniu (albo od razu, gdy głos wyłączony) */
   function say(text, done) {
@@ -488,12 +490,13 @@
     function end() { if (ended) return; ended = true; clearTimeout(guard); if (done) done(); }
     if (S.mute || !window.speechSynthesis) { if (done) setTimeout(end, 800); return; }
     speechSynthesis.cancel();
-    var u = new SpeechSynthesisUtterance(text), v = voice(); u.lang = 'pl-PL'; u.rate = .92; u.pitch = v && MALE.test(v.name) && !FEMALE.test(v.name) ? 1.5 : 1.12;
+    var u = new SpeechSynthesisUtterance(text), v = voice(); u.lang = 'pl-PL'; u.rate = .92; u.pitch = v && who(v) < 0 ? 1.6 : 1.1;
     if (v) u.voice = v;
     if (done) { var id = ++speaking; u.onend = u.onerror = function () { if (id === speaking) end(); }; guard = setTimeout(function () { if (id === speaking) end(); }, 3000 + text.length * 110); }
     speechSynthesis.speak(u);
   }
   var speaking = 0;
+  if (window.speechSynthesis) speechSynthesis.getVoices();
   var SOFT = ['Świetnie Ci idzie.', 'Pięknie, oddychaj spokojnie.', 'Jesteś wspaniała, tak trzymaj.', 'Bardzo dobrze, jeszcze troszeczkę.', 'Robisz to dla siebie. Brawo.'];
   function soft() { return SOFT[Math.floor(Math.random() * SOFT.length)]; }
   var NUMS = ['', 'jeden', 'dwa', 'trzy', 'cztery', 'pięć', 'sześć', 'siedem', 'osiem', 'dziewięć', 'dziesięć'];
@@ -582,10 +585,10 @@
   }
   function voiceLabel() { return S.mute ? '🔇 Głos wyłączony' : '🔊 Głos włączony'; }
   function voiceChoice() {
-    var sel = h('select', { cls: 'inp', 'aria-label': 'Głos', onchange: function () { S.voice = sel.value; save(); say('Cześć! Będę Ci towarzyszyć przy ćwiczeniach.'); } });
+    var sel = h('select', { cls: 'inp', 'aria-label': 'Głos', onchange: function () { S.voice2 = sel.value; save(); say('Cześć! Będę Ci towarzyszyć przy ćwiczeniach.'); } });
     function fill() {
       var v = voices(), best = voice(); sel.innerHTML = '';
-      v.forEach(function (x) { var o = h('option', { value: x.name }, x.name.replace(/Microsoft |\(.*?\)| - Polish.*$/g, '')); if (best && x.name === best.name) o.selected = true; sel.appendChild(o); });
+      v.forEach(function (x) { var o = h('option', { value: x.name }, x.name.replace(/Microsoft |\(.*?\)| - Polish.*$/g, '') + (who(x) > 0 ? ' – damski' : who(x) < 0 ? ' – męski' : '')); if (best && x.name === best.name) o.selected = true; sel.appendChild(o); });
     }
     fill(); if (window.speechSynthesis) speechSynthesis.onvoiceschanged = fill;
     return h('details', { cls: 'pick' }, h('summary', {}, '🎙 Wybierz głos'), sel, h('button', { cls: 'btn ghost', onclick: function () { say('Cześć! Świetnie, że jesteś. Zaczniemy spokojnie.'); } }, '▶ Posłuchaj'));
