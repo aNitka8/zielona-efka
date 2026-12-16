@@ -652,19 +652,26 @@
     if (!place) folds[0].open = true;
     var shelf = h('div', {}, folds), found = h('div', {});
     function plain(t) { return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l'); }
+    /* mówiąc używa się całych zdań i odmiany („pokaż ćwiczenia na nogi”), więc zostają same rdzenie słów */
+    function stems(text) {
+      return plain(text).split(/[^a-z]+/).filter(function (w) { return w.length > 2 && !/^(dla|cos|jakie|jakies|pokaz|znajdz|szukaj|wyszukaj|poprosze|prosze|chce|cwicz\w*|joga|jogi|joge)$/.test(w); })
+        .map(function (w) { return w.length < 4 ? w : w.slice(0, w.length < 6 ? -1 : -2); });
+    }
     var seek = h('input', { cls: 'inp', type: 'search', placeholder: '🔎 Szukaj, np. kark, plecy, krzesło', oninput: function () {
-      var q = plain(seek.value.trim()); stopAll(); found.innerHTML = ''; shelf.hidden = q.length > 1;
-      if (q.length < 2) return;
-      var ix = all.map(function (m, i) { return i; }).filter(function (i) { return plain(all[i][0] + ' ' + all[i][2] + ' ' + all[i][3]).indexOf(q) >= 0; });
+      var words = stems(seek.value); stopAll(); found.innerHTML = ''; shelf.hidden = words.length > 0;
+      if (!words.length) return;
+      var ix = all.map(function (m, i) { return i; }).filter(function (i) { var t = plain(all[i][0] + ' ' + all[i][2] + ' ' + all[i][3]); return words.every(function (w) { return t.indexOf(w) >= 0; }); });
       found.appendChild(h('p', { cls: 'muted' }, ix.length ? 'Znalazłam: ' + ix.length + (ix.length > 20 ? ' (pokazuję 20, dopisz coś więcej)' : '') : 'Nic nie znalazłam. Spróbuj innego słowa.'));
       cards(ix.slice(0, 20)).forEach(function (c) { found.appendChild(c); });
     } });
+    var talk = mic(seek, function () { seek.oninput(); });
+    if (talk) { var listen = talk.onclick; talk.onclick = function () { stopAll(); listen(); }; }
     put(h('h1', {}, set.title), h('div', { cls: 'boost' }, BOOST[(today() + (id === 'yoga' ? 5 : 0)) % BOOST.length]),
       id === 'moves' ? [sarco(), h('h2', {}, 'Gotowe treningi'), h('div', { cls: 'programs' }, ZE.programs.map(function (p, n) { return h('a', { href: '#/training/' + n }, h('b', {}, p[0]), h('small', {}, p[1])); })), h('h2', {}, 'Pojedyncze ćwiczenia (' + ZE.moves.length + ')')] : null, h('p', {}, 'Dziś zrobione: ', h('b', {}, doneToday(set.key).length), ' · dni z rzędu: ', h('b', {}, streak(set.key))),
       h('div', { cls: 'row' }, h('a', { cls: 'btn', href: '#/mysets' }, '❤️ Moje zestawy'),
         h('button', { cls: 'btn ghost', onclick: function (e) { S.mute = !S.mute; save(); stopAll(); e.currentTarget.textContent = voiceLabel(); } }, voiceLabel())),
       voiceChoice(), ambientChoice(),
-      seek, found, shelf,
+      h('div', { cls: 'row' }, seek, talk), found, shelf,
       h('div', { cls: 'card warn' }, 'Ćwicz spokojnie, bez bólu. Przy bólu, zawrotach głowy lub duszności przerwij. Jeśli masz kłopoty ze zdrowiem albo jesteś w ciąży, najpierw zapytaj lekarza.'));
   }
   /* sarkopenia: po co ćwiczyć siłowo + prosty test krzesła */

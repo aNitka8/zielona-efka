@@ -1,5 +1,8 @@
 # Historia zmian
 
+## 0.27.0 – 2026-12-16
+- Wyszukiwarka ćwiczeń i jogi działa też na głos (mikrofon).
+
 ## 0.26.0 – 2026-12-16
 - Ćwiczenia i joga: wyszukiwarka i zwijane działy.
 - Nowy folder „Moje zdjęcia”: Rośliny, Zwierzęta, Ze spacerów, Inne.
