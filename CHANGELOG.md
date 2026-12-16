@@ -1,5 +1,8 @@
 # Historia zmian
 
+## 0.21.0 – 2026-12-16
+- Postać zgodna z wybraną próbką B (smukła sylwetka z koczkiem), bardziej kolorowa.
+
 ## 0.20.0 – 2026-12-16
 - Nowa kolorowa, animowana postać w ćwiczeniach i jodze; dokładniejsze pozy.
 
