@@ -73,6 +73,11 @@
       h('p', {}, ios ? 'Otwórz tę stronę w Safari, kliknij „Udostępnij” (kwadrat ze strzałką), potem „Do ekranu początkowego”.' : 'Kliknij przycisk poniżej. Gdyby nic się nie stało, w menu przeglądarki (⋮) wybierz „Dodaj do ekranu głównego” albo „Zainstaluj aplikację”.'),
       ios ? null : h('button', { cls: 'btn block', onclick: function () { if (deferred) { deferred.prompt(); deferred = null; } else toast('Użyj menu przeglądarki ⋮ → Dodaj do ekranu głównego'); } }, 'Dodaj na ekran główny'));
   }
+  /* ===== Dziennik i przypomnienie (js/diary.js) ===== */
+  function ui() { return { h: h, put: put, toast: toast, mic: mic, S: S, save: save }; }
+  function diary() { ZE.diary(ui(), 0); }
+  function remind() { ZE.remind(ui()); }
+
   /* ===== Start ===== */
   function todayCard() {
     var t = ZE.today(new Date());
@@ -88,9 +93,9 @@
     function go() { if (q.value.trim()) location.hash = '#/search/' + encodeURIComponent(q.value.trim()); }
     q.onkeydown = function (e) { if (e.key === 'Enter') go(); };
     var thirsty = S.mine.filter(function (p) { return due(p) <= 0; });
-    put(h('h1', {}, 'Czym zajmuje się dziś Efcia? 🌿'), todayCard(), h('div', { cls: 'row' }, q, mic(q, go), h('button', { cls: 'btn', 'aria-label': 'Szukaj', onclick: go }, '🔎')),
+    put(h('h1', {}, 'Czym zajmuje się dziś Efcia? 🌿'), todayCard(), ZE.remindCard(ui()), h('div', { cls: 'row' }, q, mic(q, go), h('button', { cls: 'btn', 'aria-label': 'Szukaj', onclick: go }, '🔎')),
       thirsty.length ? item('#/mine', '💧', 'Czas podlać: ' + thirsty.length, thirsty.map(function (p) { return p.name; }).join(', ')) : null,
-      h('div', { cls: 'tiles' }, [['#/scan', '📷', 'Co to jest?'], ['#/doctor', '🩺', 'Doktor roślin'], ['#/mine', '🌺', 'Moje rośliny'], ['#/plants/k', '🌵', 'Kaktusy'], ['#/plants/d', '🌱', 'Doniczkowe'], ['#/herbs', '🌿', 'Zioła'], ['#/vinegar', '🍶', 'Octy'], ['#/nature/animals', '🐾', 'Zwierzątka'], ['#/nature/wild', '🌳', 'Przyroda'], ['#/mushrooms', '🍄', 'Grzyby'], ['#/birds', '🐦', 'Ptaki'], ['#/garden', '🥕', 'Mój ogródek'], ['#/photos', '📸', 'Moje zdjęcia']].map(function (t) { return h('a', { href: t[0] }, h('span', {}, t[1]), t[2]); })),
+      h('div', { cls: 'tiles' }, [['#/scan', '📷', 'Co to jest?'], ['#/doctor', '🩺', 'Doktor roślin'], ['#/mine', '🌺', 'Moje rośliny'], ['#/diary', '📔', 'Dziennik'], ['#/remind', '⏰', 'Przypomnienie'], ['#/plants/k', '🌵', 'Kaktusy'], ['#/plants/d', '🌱', 'Doniczkowe'], ['#/herbs', '🌿', 'Zioła'], ['#/vinegar', '🍶', 'Octy'], ['#/nature/animals', '🐾', 'Zwierzątka'], ['#/nature/wild', '🌳', 'Przyroda'], ['#/mushrooms', '🍄', 'Grzyby'], ['#/birds', '🐦', 'Ptaki'], ['#/garden', '🥕', 'Mój ogródek'], ['#/photos', '📸', 'Moje zdjęcia']].map(function (t) { return h('a', { href: t[0] }, h('span', {}, t[1]), t[2]); })),
       h('div', { cls: 'duo' }, [['#/moves', 'Butelki nad głowę', 1, 'Ćwiczenia dla lenia'], ['#/yoga', 'Drzewo', 2, 'Joga dla Boga']].map(function (t) { var pic = h('span', {}); pic.innerHTML = ZE.icon(t[1], t[2]); return h('a', { href: t[0] }, pic, t[3]); })),
       factCard(),
       h('div', { cls: 'card' }, h('b', {}, '📅 W tym miesiącu: '), ZE.months[new Date().getMonth()]),
@@ -754,7 +759,7 @@
     stopAll();
     if (player) player.pause();
     var p = location.hash.slice(2).split('/'), r = p[0] || 'home', a = p[1] ? decodeURIComponent(p[1]) : '';
-    var pages = { home: home, search: search, taxon: taxon, scan: scan, settings: settings, doctor: doctor, plants: plants, care: care, mine: mine, add: add, herbs: herbs, mushrooms: mushrooms, birds: birds, garden: garden, vinegar: vinegar, nature: nature, org: org, moves: moves, yoga: yoga, training: training, mysets: mySets, photos: photos };
+    var pages = { home: home, search: search, taxon: taxon, scan: scan, settings: settings, doctor: doctor, plants: plants, care: care, mine: mine, add: add, herbs: herbs, mushrooms: mushrooms, birds: birds, garden: garden, vinegar: vinegar, nature: nature, org: org, moves: moves, yoga: yoga, training: training, mysets: mySets, photos: photos, diary: diary, remind: remind };
     (pages[r] || home)(a);
     [].forEach.call(document.querySelectorAll('.tabs a'), function (t) { t.classList.toggle('on', t.getAttribute('data-t') === r); });
     window.scrollTo(0, 0);

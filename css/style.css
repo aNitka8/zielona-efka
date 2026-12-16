@@ -120,3 +120,9 @@ main .gallery a { text-decoration: none; color: var(--muted); text-align: center
 .gallery img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; display: block; }
 label.btn { display: block; text-align: center; box-sizing: border-box; cursor: pointer; }
 .symptom { scroll-margin-top: 6rem; }
+textarea.inp { resize: vertical; }
+.moods { display: flex; justify-content: space-between; gap: .3rem; margin: .3rem 0; }
+.moods button { flex: 1; font-size: 1.6rem; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: .2rem 0; }
+.moods button.on { background: var(--light); border-color: var(--green); border-width: 2px; }
+.entry p { white-space: pre-wrap; margin: .4rem 0; }
+.remind { border-color: var(--green); border-width: 2px; }

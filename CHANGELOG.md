@@ -1,5 +1,9 @@
 # Historia zmian
 
+## 0.36.0 – 2026-12-17
+- Dziennik Efki: wpisy z datą, buźką nastroju i dyktowaniem, można poprawiać i usuwać.
+- Codzienne przypomnienie: do kalendarza w telefonie oraz kartka w apce.
+
 ## 0.35.0 – 2026-12-17
 - Doktor roślin nie zaznacza już sam objawów po kolorach zdjęcia.
 
