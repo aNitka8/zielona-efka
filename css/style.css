@@ -95,3 +95,5 @@ main .programs a { display: block; background: linear-gradient(135deg, #0f766e, 
 .logo small em { font-style: normal; font-weight: 800; font-size: .82rem; letter-spacing: .14em; }
 @media (max-width: 360px) { .logo small { font-size: .62rem; } .logo img { width: 44px; height: 44px; } }
 .logo small em { margin-left: .25rem; }
+.good { color: #2f8f5b; margin: .3rem 0; }
+.bad { color: #c2410c; margin: .3rem 0; }

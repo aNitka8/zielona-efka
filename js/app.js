@@ -71,7 +71,7 @@
     var thirsty = S.mine.filter(function (p) { return due(p) <= 0; });
     put(h('h1', {}, 'Czym zajmuje się dziś Efcia? 🌿'), todayCard(), h('div', { cls: 'row' }, q, mic(q, go), h('button', { cls: 'btn', 'aria-label': 'Szukaj', onclick: go }, '🔎')),
       thirsty.length ? item('#/mine', '💧', 'Czas podlać: ' + thirsty.length, thirsty.map(function (p) { return p.name; }).join(', ')) : null,
-      h('div', { cls: 'tiles' }, [['#/scan', '📷', 'Co to jest?'], ['#/doctor', '🩺', 'Doktor roślin'], ['#/mine', '🌺', 'Moje rośliny'], ['#/plants/k', '🌵', 'Kaktusy'], ['#/plants/d', '🌱', 'Doniczkowe'], ['#/herbs', '🌿', 'Zioła'], ['#/vinegar', '🍶', 'Octy'], ['#/nature/animals', '🐾', 'Zwierzątka'], ['#/nature/wild', '🌳', 'Przyroda'], ['#/mushrooms', '🍄', 'Grzyby'], ['#/birds', '🐦', 'Ptaki']].map(function (t) { return h('a', { href: t[0] }, h('span', {}, t[1]), t[2]); })),
+      h('div', { cls: 'tiles' }, [['#/scan', '📷', 'Co to jest?'], ['#/doctor', '🩺', 'Doktor roślin'], ['#/mine', '🌺', 'Moje rośliny'], ['#/plants/k', '🌵', 'Kaktusy'], ['#/plants/d', '🌱', 'Doniczkowe'], ['#/herbs', '🌿', 'Zioła'], ['#/vinegar', '🍶', 'Octy'], ['#/nature/animals', '🐾', 'Zwierzątka'], ['#/nature/wild', '🌳', 'Przyroda'], ['#/mushrooms', '🍄', 'Grzyby'], ['#/birds', '🐦', 'Ptaki'], ['#/garden', '🥕', 'Mój ogródek']].map(function (t) { return h('a', { href: t[0] }, h('span', {}, t[1]), t[2]); })),
       h('div', { cls: 'duo' }, [['#/moves', 'Butelki nad głowę', 1, 'Ćwiczenia dla lenia'], ['#/yoga', 'Drzewo', 2, 'Joga dla Boga']].map(function (t) { var pic = h('span', {}); pic.innerHTML = ZE.icon(t[1], t[2]); return h('a', { href: t[0] }, pic, t[3]); })),
       factCard(),
       h('div', { cls: 'card' }, h('b', {}, '📅 W tym miesiącu: '), ZE.months[new Date().getMonth()]));
@@ -346,6 +346,43 @@
       fold('🌻 Dokarmianie zimą', function () { return [h('ul', {}, ['Ziarna słonecznika, proso, płatki owsiane, niesolona słonina (dla sikor, nie dłużej niż ok. 2 tygodnie), jabłka dla kosów.', 'Nigdy: chleb, sól, przyprawy, spleśniałe jedzenie.', 'Jak zaczniesz, dokarmiaj regularnie do wiosny i czyść karmnik.', 'Obok miseczka z wodą, jeśli nie zamarza.'].map(function (t) { return h('li', {}, t); }))]; }),
       q, chips, box);
   }
+  /* Mój ogródek */
+  function garden(tab) {
+    var now = new Date(), m = now.getMonth() + 1, day = Math.floor((now - now.getTimezoneOffset() * 6e4) / 864e5);
+    var tabs = [['', '🗓 Teraz'], ['veg', '🥕 Warzywa i owoce'], ['pairs', '🤝 Sąsiedztwo'], ['guides', '📚 Porady']];
+    var body = h('div', {});
+    function vegCard(v) {
+      var card = fold(v[1] + ' ' + v[0], function () {
+        function row(t, x) { return x ? h('p', {}, h('b', {}, t + ': '), x) : null; }
+        function months(a) { return a.map(function (n) { return MIES[n]; }).join(', '); }
+        var ph = (ZE.gardenPhotos || {})[v[2]];
+        return [ph ? h('img', { cls: 'big', src: 'img/' + ph[0], alt: v[0], loading: 'lazy' }) : null, ph ? h('p', { cls: 'muted' }, 'Zdjęcie: ' + ph[1]) : null,
+          row('Na rozsadę', months(v[3])), row('Do gruntu', months(v[4])), row('Zbiór', v[5]), row('☀️ Stanowisko', v[6]), row('🌍 Ziemia', v[7]), row('💧 Woda', v[8]), row('📏 Siew', v[9]),
+          h('p', { cls: 'good' }, h('b', {}, '✅ Sadź obok: '), v[10]), h('p', { cls: 'bad' }, h('b', {}, '❌ Nie łącz z: '), v[11]), row('💡 Rada', v[12])];
+      });
+      return card;
+    }
+    function list(q) { body.innerHTML = ''; ZE.veg.filter(function (v) { return plain(v[0]).indexOf(plain(q)) >= 0; }).forEach(function (v) { body.appendChild(vegCard(v)); }); }
+    var content;
+    if (tab === 'veg') {
+      var q = h('input', { cls: 'inp', type: 'search', placeholder: 'Szukaj: marchew, pomidor…', oninput: function () { list(q.value); } }); list(''); content = [q, body];
+    } else if (tab === 'pairs') {
+      content = [h('p', { cls: 'muted' }, 'Sąsiedztwo to wskazówki z praktyki ogrodników – różne źródła czasem podają inaczej.'),
+        ZE.veg.map(function (v) { return h('div', { cls: 'card' }, h('b', {}, v[1] + ' ' + v[0]), h('p', { cls: 'good' }, '✅ ' + v[10]), h('p', { cls: 'bad' }, '❌ ' + v[11])); })];
+    } else if (tab === 'guides') {
+      content = ZE.gardenGuides.map(function (g) { return fold(g[0], function () { return g[1].map(function (s) { return h('div', {}, h('h3', {}, s[0]), h('ul', {}, s[1].map(function (t) { return h('li', {}, t); }))); }); }); });
+    } else {
+      var now_ = ZE.veg.filter(function (v) { return v[3].indexOf(m) >= 0 || v[4].indexOf(m) >= 0; });
+      content = [h('div', { cls: 'card' }, h('b', {}, '📅 Prace w tym miesiącu'), h('p', {}, ZE.gardenMonths[m - 1])),
+        h('h2', {}, 'Teraz możesz siać lub sadzić'), now_.length ? now_.map(vegCard) : h('p', {}, 'O tej porze grządki odpoczywają. Czas na planowanie.'),
+        h('h2', {}, 'Cały rok'), ZE.gardenMonths.map(function (t) { var p = t.split(': '); return fold(p[0], function () { return [h('p', {}, p.slice(1).join(': '))]; }); })];
+    }
+    put(h('h1', {}, 'Mój ogródek'),
+      h('div', { cls: 'chips wrap' }, tabs.map(function (t) { return h('button', { cls: (tab || '') === t[0] ? 'on' : '', onclick: function () { location.hash = '#/garden' + (t[0] ? '/' + t[0] : ''); } }, t[1]); })),
+      content,
+      h('div', { cls: 'boost' }, '🌼 Ciekawostka dnia: ' + ZE.gardenFacts[day % ZE.gardenFacts.length]),
+      h('div', { cls: 'card' }, h('b', {}, '🧤 Porada dnia: '), ZE.gardenTips[day % ZE.gardenTips.length]));
+  }
   function herbs() {
     var q = h('input', { cls: 'inp', type: 'search', placeholder: 'Zioło albo na co…' }), box = h('div', {});
     function draw() {
@@ -589,7 +626,7 @@
   function route() {
     stopAll();
     var p = location.hash.slice(2).split('/'), r = p[0] || 'home', a = p[1] ? decodeURIComponent(p[1]) : '';
-    var pages = { home: home, search: search, taxon: taxon, scan: scan, settings: settings, doctor: doctor, plants: plants, care: care, mine: mine, add: add, herbs: herbs, mushrooms: mushrooms, birds: birds, vinegar: vinegar, nature: nature, org: org, moves: moves, yoga: yoga, training: training, mysets: mySets };
+    var pages = { home: home, search: search, taxon: taxon, scan: scan, settings: settings, doctor: doctor, plants: plants, care: care, mine: mine, add: add, herbs: herbs, mushrooms: mushrooms, birds: birds, garden: garden, vinegar: vinegar, nature: nature, org: org, moves: moves, yoga: yoga, training: training, mysets: mySets };
     (pages[r] || home)(a);
     [].forEach.call(document.querySelectorAll('.tabs a'), function (t) { t.classList.toggle('on', t.getAttribute('data-t') === r); });
     window.scrollTo(0, 0);

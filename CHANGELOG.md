@@ -1,5 +1,8 @@
 # Historia zmian
 
+## v0.15.0 (2026-12-16)
+- Mój ogródek: warzywa i owoce, kalendarz, sąsiedztwo, kompost, ziemia, szkodniki, ciekawostka i porada dnia.
+
 ## v0.14.0 (2026-12-16)
 - Nowy dział Ptaki: zdjęcia, opisy, śpiew, dokarmianie.
 
