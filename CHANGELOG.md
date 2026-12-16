@@ -1,5 +1,8 @@
 # Historia zmian
 
+## v0.4.2
+- Joga nazywa się teraz „Joga od boga”.
+
 ## v0.4.1
 - Joga ma nową nazwę: „Joga dla szukających wymówki”.
 
