@@ -97,3 +97,12 @@ main .programs a { display: block; background: linear-gradient(135deg, #0f766e, 
 .logo small em { margin-left: .25rem; }
 .good { color: #2f8f5b; margin: .3rem 0; }
 .bad { color: #c2410c; margin: .3rem 0; }
+
+.frames { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; margin: .4rem 0; }
+.frames.wide, .frames.one { grid-template-columns: 1fr; }
+.frames figure { margin: 0; text-align: center; min-width: 0; }
+.frames svg { display: block; width: 100%; max-height: 230px; border-radius: 12px; background: #e6f7f0; }
+.frames figcaption { font-size: .8rem; font-weight: 700; color: #2f8f5b; }
+.steps { margin: .4rem 0; padding-left: 1.3rem; }
+.steps li { padding: .15rem .3rem; border-radius: 8px; }
+.steps li.now { background: #ffe9a8; color: #1d2b22; font-weight: 700; }

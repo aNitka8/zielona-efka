@@ -1,5 +1,10 @@
 # Historia zmian
 
+## 0.18.0 – 2026-12-16
+- Głos czyta po kolei, jak się ustawić i co robić; czytany krok jest podświetlony. W jodze każda pozycja ma rozpisane kroki.
+- Wyraźniejsze rysunki: obrazek 1 (start) i 2 (ruch).
+- Nowa, spokojna i motywująca muzyka w ćwiczeniach (joga bez zmian).
+
 ## v0.17.0 (2026-12-16)
 - Spokojniejszy głos i łagodne słowa; relaksujące tło (muzyka, śpiew kosa, drozda i słowika – nagrania CC0 z iNaturalist) w ćwiczeniach i jodze.
 

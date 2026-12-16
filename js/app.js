@@ -488,14 +488,42 @@
   function say(text, done) {
     var ended = false, guard;
     function end() { if (ended) return; ended = true; clearTimeout(guard); if (done) done(); }
-    if (S.mute || !window.speechSynthesis) { if (done) setTimeout(end, 800); return; }
+    if (S.mute || !window.speechSynthesis) { if (done) setTimeout(end, 1000 + text.length * 55); return; }
     speechSynthesis.cancel();
     var calm = text.replace(/!/g, '.').replace(/\. /g, '.  '), u = new SpeechSynthesisUtterance(calm), v = voice(); u.lang = 'pl-PL'; u.rate = .8; u.volume = .85; u.pitch = v && who(v) < 0 ? 1.4 : 1;
     if (v) u.voice = v;
     if (done) { var id = ++speaking; u.onend = u.onerror = function () { if (id === speaking) end(); }; guard = setTimeout(function () { if (id === speaking) end(); }, 4000 + text.length * 140); }
-    speechSynthesis.speak(u);
+    saying = u; speechSynthesis.speak(u);
   }
+  var saying = null; /* bez tej referencji przeglądarka gubi koniec zdania */
   var speaking = 0;
+  /* czyta kroki po kolei, zdanie po zdaniu; mark(k) podświetla czytany krok */
+  function sayAll(list, mark, done) {
+    var k = 0;
+    clearTimeout(lead);
+    (function next() {
+      if (k >= list.length) { mark(-1); done(); return; }
+      mark(k);
+      say(list[k++], function () { lead = setTimeout(next, 600); });
+    })();
+  }
+  function moving(m) { return ZE.moves.indexOf(m) >= 0; }
+  function ambient(m) { ZE.ambient.start(S.amb || (moving(m) ? 'music' : 'both'), moving(m) ? 'move' : 'calm'); }
+  function stepList(m) {
+    var list = h('ol', { cls: 'steps' }, ZE.steps(m).map(function (t) { return h('li', {}, t); }));
+    return { el: list, mark: function (k) { Array.prototype.forEach.call(list.children, function (li, n) { li.className = n === k ? 'now' : ''; }); } };
+  }
+  /* dwa obrazki obok siebie: 1 początek, 2 ruch */
+  function pictures(name) {
+    var box = h('div', {}), f = ZE.frames(name);
+    box.className = 'frames' + (f.wide ? ' wide' : '') + (f.list.length < 2 ? ' one' : '');
+    f.list.forEach(function (svg, n) {
+      var c = h('figure', {}); c.innerHTML = svg;
+      if (f.list.length > 1) c.appendChild(h('figcaption', {}, n ? '2 · ruch' : '1 · start'));
+      box.appendChild(c);
+    });
+    return box;
+  }
   if (window.speechSynthesis) speechSynthesis.getVoices();
   var SOFT = ['Oddychaj spokojnie.', 'Pięknie. Delikatnie, bez pośpiechu.', 'Jesteś we właściwym miejscu.', 'Rozluźnij ramiona. Dobrze Ci idzie.', 'Ten czas jest tylko dla Ciebie.', 'Czujesz, jak ciało budzi się do życia.', 'Każdy ruch Cię wzmacnia.'];
   function soft() { return SOFT[Math.floor(Math.random() * SOFT.length)]; }
@@ -554,6 +582,7 @@
           if (left !== last) {
             last = left;
             if (left <= 10) say(NUMS[left]);
+            else if (m[4] >= 30 && left === Math.round(m[4] / 2)) say('Przypominam. ' + m[3].replace(/(\d)–(\d)/g, 'od $1 do $2'));
             else if (left % 10 === 0) say(left % 20 === 0 ? soft() : 'Jeszcze ' + left + ' sekund.');
           }
           return;
@@ -562,13 +591,13 @@
       }
       timer = setInterval(tick, 250); tick();
     }
+    var steps = stepList(m), more = h('details', { cls: 'pick' }, h('summary', {}, '📋 Krok po kroku'), steps.el);
     b.onclick = function () {
-      var running = b.classList.contains('on'); stopAll();
+      var running = b.classList.contains('on'); stopAll(); steps.mark(-1);
       if (running) return;
-      ZE.ambient.start(S.amb || 'both');
+      ambient(m);
       b.classList.add('on'); b.setAttribute('data-t', label);
-      b.textContent = '⏸ Posłuchaj, co robić…';
-      var mine = ++speaking;
+      b.textContent = '⏸ Posłuchaj, co robić…'; more.open = true;
       function begin() {
         if (!b.classList.contains('on')) return;
         var n = 3;
@@ -578,11 +607,9 @@
         }
         count(); lead = setInterval(count, 1500);
       }
-      say(m[2] + '. ' + m[3], begin);
+      sayAll([m[2] + '.'].concat(ZE.steps(m)), function (k) { steps.mark(k - 1); }, begin);
     };
-    var pic = h('div', { cls: 'pic' }); pic.innerHTML = ZE.draw(m[2]);
-    var ico = h('span', {}); ico.innerHTML = ZE.icon(m[2], i);
-    return h('div', { cls: 'card move' }, h('div', { cls: 'mhead' }, ico, h('div', {}, h('b', {}, m[2] + (done ? ' ✅' : '')), h('div', { cls: 'muted' }, m[0]))), pic, h('p', {}, m[3]), b, setPicker(m[2]));
+    return h('div', { cls: 'card move' }, h('div', { cls: 'mhead' }, h('div', {}, h('b', {}, m[2] + (done ? ' ✅' : '')), h('div', { cls: 'muted' }, m[0]))), pictures(m[2]), h('p', {}, m[3]), more, b, setPicker(m[2]));
   }
   function voiceLabel() { return S.mute ? '🔇 Głos wyłączony' : '🔊 Głos włączony'; }
   function voiceChoice() {
@@ -597,7 +624,7 @@
   function ambientChoice() {
     var sel = h('select', { cls: 'inp', 'aria-label': 'Tło', onchange: function () { S.amb = sel.value; save(); ZE.ambient.stop(); } },
       [['both', '🎶 Muzyka i ptaki'], ['birds', '🐦 Same ptaki'], ['music', '🎵 Sama muzyka'], ['off', '🔕 Bez tła']].map(function (o) { var x = h('option', { value: o[0] }, o[1]); if ((S.amb || 'both') === o[0]) x.selected = true; return x; }));
-    return h('details', { cls: 'pick' }, h('summary', {}, '🌿 Relaksujące tło'), sel, h('button', { cls: 'btn ghost', onclick: function () { ZE.ambient.start(S.amb || 'both'); } }, '▶ Posłuchaj'), h('button', { cls: 'btn ghost', onclick: function () { ZE.ambient.stop(); } }, '⏹ Cisza'));
+    return h('details', { cls: 'pick' }, h('summary', {}, '🌿 Relaksujące tło'), sel, h('button', { cls: 'btn ghost', onclick: function () { ZE.ambient.start(S.amb || 'both', /moves/.test(location.hash) ? 'move' : 'calm'); } }, '▶ Posłuchaj'), h('button', { cls: 'btn ghost', onclick: function () { ZE.ambient.stop(); } }, '⏹ Cisza'));
   }
   function practice(id, place) {
     var set = SETS[id], all = ZE[set.list];
@@ -635,15 +662,17 @@
     var own = i.indexOf('m:') === 0 ? i.slice(2) : '', pr = own ? [own, ((sets()[own] || []).length) + ' ćwiczeń z Twojego zestawu', sets()[own] || []] : ZE.programs[+i];
     if (!pr) return moves('');
     var steps = pr[2].map(exercise).filter(Boolean); if (!steps.length) return mySets();
-    var box = h('div', {}), k = 0, left = 0, rest = true, paused = false;
-    var go = h('button', { cls: 'btn block', onclick: function () { clearInterval(timer); ZE.ambient.start(S.amb || 'both'); show(true); tick(); timer = setInterval(tick, 1000); } }, '▶ Zaczynamy');
-    var time = h('div', { cls: 'bigtime' }), pause = h('button', { cls: 'btn ghost', onclick: function () { paused = !paused; pause.textContent = paused ? '▶ Dalej' : '⏸ Pauza'; if (paused && window.speechSynthesis) speechSynthesis.cancel(); } }, '⏸ Pauza');
+    var box = h('div', {}), k = 0, left = 0, rest = true, paused = false, talking = false;
+    var go = h('button', { cls: 'btn block', onclick: function () { clearInterval(timer); show(true); tick(); timer = setInterval(tick, 1000); } }, '▶ Zaczynamy');
+    var time = h('div', { cls: 'bigtime' }), pause = h('button', { cls: 'btn ghost', onclick: function () { paused = !paused; pause.textContent = paused ? '▶ Dalej' : '⏸ Pauza'; if (paused) { speaking++; clearTimeout(lead); if (window.speechSynthesis) speechSynthesis.cancel(); } else if (talking) { show(true); pause.textContent = '⏸ Pauza'; } } }, '⏸ Pauza');
     function show(start) {
-      var m = steps[k], pic = h('div', { cls: 'pic' }); pic.innerHTML = ZE.draw(m[2]);
-      if (start) { rest = true; left = Math.max(10, Math.round(m[3].length / 12) + 5); paused = false; say('Następne ćwiczenie: ' + m[2] + '. ' + m[3]); }
+      var m = steps[k], how = stepList(m);
       box.innerHTML = '';
-      [h('p', { cls: 'muted' }, 'Ćwiczenie ' + (k + 1) + ' z ' + steps.length), h('h2', {}, m[2]), pic, h('p', {}, m[3]), time, pause,
+      [h('p', { cls: 'muted' }, 'Ćwiczenie ' + (k + 1) + ' z ' + steps.length), h('h2', {}, m[2]), pictures(m[2]), how.el, time, pause,
         h('button', { cls: 'btn ghost', onclick: function () { next(); } }, 'Pomiń ⏭')].forEach(function (x) { box.appendChild(x); });
+      if (!start) return;
+      rest = true; talking = true; paused = false; pause.textContent = '⏸ Pauza'; time.textContent = 'Posłuchaj, co robić…'; ambient(m);
+      sayAll(['Następne ćwiczenie: ' + m[2] + '.'].concat(ZE.steps(m)), function (n) { how.mark(n - 1); }, function () { talking = false; left = 4; });
     }
     function next() {
       if (++k >= steps.length) {
@@ -653,7 +682,7 @@
       show(true);
     }
     function tick() {
-      if (paused) return;
+      if (paused || talking) return;
       time.textContent = (rest ? 'Za chwilę: ' : 'Ćwicz: ') + left + ' s';
       if (left <= 0) { if (rest) { rest = false; left = steps[k][4]; say('Zacznijmy, spokojnie.'); } else next(); return; }
       if (left <= 3) say(NUMS[left]); else if (!rest && left % 20 === 0 && left !== steps[k][4]) say('Jeszcze ' + left + ' sekund');
