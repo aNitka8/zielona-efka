@@ -1,5 +1,8 @@
 # Historia zmian
 
+## 0.33.0 – 2026-12-17
+- Doktor roślin: 10 nowych objawów, m.in. opadające liście.
+
 ## 0.32.0 – 2026-12-17
 - Głos ptaka: nagrania lecą jedno po drugim, więc śpiew trwa dłużej.
 
