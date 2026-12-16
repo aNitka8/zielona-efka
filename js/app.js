@@ -273,24 +273,57 @@
   function doneToday(k) { return (S[k] || {})[today()] || []; }
   function markDone(k, i) { S[k] = S[k] || {}; var d = S[k][today()] = doneToday(k); if (d.indexOf(i) < 0) d.push(i); save(); }
   function streak(k) { var n = 0, d = today(); if (!(S[k] || {})[d]) d--; while ((S[k] || {})[d]) { n++; d--; } return n; }
+  /* głos: odlicza po polsku */
+  var lead = null;
+  function say(text) {
+    if (S.mute || !window.speechSynthesis) return;
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text); u.lang = 'pl-PL'; u.rate = 1;
+    var v = speechSynthesis.getVoices().filter(function (x) { return /^pl/i.test(x.lang); })[0]; if (v) u.voice = v;
+    speechSynthesis.speak(u);
+  }
+  var NUMS = ['', 'jeden', 'dwa', 'trzy', 'cztery', 'pięć', 'sześć', 'siedem', 'osiem', 'dziewięć', 'dziesięć'];
+  function stopAll() {
+    clearInterval(timer); clearInterval(lead);
+    if (window.speechSynthesis) speechSynthesis.cancel();
+    [].forEach.call(document.querySelectorAll('button.on[data-t]'), function (x) { x.classList.remove('on'); x.textContent = x.getAttribute('data-t'); });
+  }
   function moveCard(set, i) {
     var m = ZE[set.list][i], done = doneToday(set.key).indexOf(i) >= 0;
-    var label = function () { return '▶ Start (' + m[4] + ' s)'; };
-    var b = h('button', { cls: 'btn' }, label());
-    b.onclick = function () {
-      var running = b.classList.contains('on'); clearInterval(timer);
-      [].forEach.call(document.querySelectorAll('button.on[data-t]'), function (x) { x.classList.remove('on'); x.textContent = x.getAttribute('data-t'); });
-      if (running) return;
-      var end = Date.now() + m[4] * 1000; b.classList.add('on'); b.setAttribute('data-t', label());
+    var label = '▶ Start (' + m[4] + ' s)';
+    var b = h('button', { cls: 'btn block' }, label);
+    function run() {
+      var end = Date.now() + m[4] * 1000, last = m[4];
       function tick() {
         var left = Math.ceil((end - Date.now()) / 1000);
-        if (left > 0) { b.textContent = '⏸ Stop – zostało ' + left + ' s'; return; }
-        clearInterval(timer); b.classList.remove('on'); b.textContent = '✅ Brawo! Jeszcze raz?'; markDone(set.key, i); if (navigator.vibrate) navigator.vibrate(300); toast('Zrobione! 🦥💪');
+        if (left > 0) {
+          b.textContent = '⏸ Stop – zostało ' + left + ' s';
+          if (left !== last) {
+            last = left;
+            if (left <= 10) say(NUMS[left]);
+            else if (left % 10 === 0) say('Jeszcze ' + left + ' sekund');
+          }
+          return;
+        }
+        clearInterval(timer); b.classList.remove('on'); b.textContent = '✅ Brawo! Jeszcze raz?'; markDone(set.key, i); say('Brawo! Koniec.'); if (navigator.vibrate) navigator.vibrate(300); toast('Zrobione! 🦥💪');
       }
-      tick(); timer = setInterval(tick, 250);
+      timer = setInterval(tick, 250); tick();
+    }
+    b.onclick = function () {
+      var running = b.classList.contains('on'); stopAll();
+      if (running) return;
+      b.classList.add('on'); b.setAttribute('data-t', label);
+      var n = 3;
+      function count() {
+        if (n > 0) { b.textContent = '⏸ Przygotuj się… ' + n; say((n === 3 ? m[2] + '. ' : '') + NUMS[n]); n--; return; }
+        clearInterval(lead); say('Start!'); run();
+      }
+      count(); lead = setInterval(count, 1500);
     };
-    return h('div', { cls: 'card' }, h('b', {}, m[1] + ' ' + m[2] + (done ? ' ✅' : '')), h('div', { cls: 'muted' }, m[0]), h('p', {}, m[3]), b);
+    var pic = h('div', { cls: 'pic' }); pic.innerHTML = ZE.draw(m[2]);
+    return h('div', { cls: 'card' }, h('b', {}, m[1] + ' ' + m[2] + (done ? ' ✅' : '')), h('div', { cls: 'muted' }, m[0]), pic, h('p', {}, m[3]), b);
   }
+  function voiceLabel() { return S.mute ? '🔇 Głos wyłączony' : '🔊 Głos włączony'; }
   function practice(id, place) {
     var set = SETS[id], all = ZE[set.list];
     var places = all.map(function (m) { return m[0]; }).filter(function (x, i, a) { return a.indexOf(x) === i; });
@@ -298,6 +331,7 @@
     var list = all.map(function (m, i) { return i; }).filter(function (i) { return place ? all[i][0] === place : daily.indexOf(i) >= 0; });
     put(h('h1', {}, set.title), h('p', {}, 'Dziś zrobione: ', h('b', {}, doneToday(set.key).length), ' · dni z rzędu: ', h('b', {}, streak(set.key))),
       h('div', { cls: 'chips' }, [''].concat(places).map(function (x) { return h('button', { cls: x === place ? 'on' : '', onclick: function () { location.hash = '#/' + id + (x ? '/' + encodeURIComponent(x) : ''); } }, x || 'Zestaw na dziś'); })),
+      h('button', { cls: 'btn ghost', onclick: function (e) { S.mute = !S.mute; save(); stopAll(); e.currentTarget.textContent = voiceLabel(); } }, voiceLabel()),
       list.map(function (i) { return moveCard(set, i); }),
       h('div', { cls: 'card warn' }, 'Ćwicz spokojnie, bez bólu. Przy bólu, zawrotach głowy lub duszności przerwij. Jeśli masz kłopoty ze zdrowiem albo jesteś w ciąży, najpierw zapytaj lekarza.'));
   }
@@ -305,7 +339,7 @@
   function yoga(place) { practice('yoga', place); }
 
   function route() {
-    clearInterval(timer);
+    stopAll();
     var p = location.hash.slice(2).split('/'), r = p[0] || 'home', a = p[1] ? decodeURIComponent(p[1]) : '';
     var pages = { home: home, search: search, taxon: taxon, scan: scan, settings: settings, doctor: doctor, plants: plants, care: care, mine: mine, add: add, herbs: herbs, vinegar: vinegar, nature: nature, org: org, moves: moves, yoga: yoga };
     (pages[r] || home)(a);

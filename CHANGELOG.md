@@ -1,5 +1,8 @@
 # Historia zmian
 
+## v0.5.0
+- Ruszające się rysunki do ćwiczeń i jogi; głosowe odliczanie po naciśnięciu Start.
+
 ## v0.4.3
 - „Joga od Boga” – Boga wielką literą.
 
