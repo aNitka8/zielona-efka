@@ -80,7 +80,7 @@
     var thirsty = S.mine.filter(function (p) { return due(p) <= 0; });
     put(h('h1', {}, 'Czym zajmuje się dziś Efcia? 🌿'), todayCard(), h('div', { cls: 'row' }, q, mic(q, go), h('button', { cls: 'btn', 'aria-label': 'Szukaj', onclick: go }, '🔎')),
       thirsty.length ? item('#/mine', '💧', 'Czas podlać: ' + thirsty.length, thirsty.map(function (p) { return p.name; }).join(', ')) : null,
-      h('div', { cls: 'tiles' }, [['#/scan', '📷', 'Co to jest?'], ['#/doctor', '🩺', 'Doktor roślin'], ['#/mine', '🌺', 'Moje rośliny'], ['#/plants/k', '🌵', 'Kaktusy'], ['#/plants/d', '🌱', 'Doniczkowe'], ['#/herbs', '🌿', 'Zioła'], ['#/vinegar', '🍶', 'Octy'], ['#/nature/animals', '🐾', 'Zwierzątka'], ['#/nature/wild', '🌳', 'Przyroda'], ['#/mushrooms', '🍄', 'Grzyby'], ['#/birds', '🐦', 'Ptaki'], ['#/garden', '🥕', 'Mój ogródek']].map(function (t) { return h('a', { href: t[0] }, h('span', {}, t[1]), t[2]); })),
+      h('div', { cls: 'tiles' }, [['#/scan', '📷', 'Co to jest?'], ['#/doctor', '🩺', 'Doktor roślin'], ['#/mine', '🌺', 'Moje rośliny'], ['#/plants/k', '🌵', 'Kaktusy'], ['#/plants/d', '🌱', 'Doniczkowe'], ['#/herbs', '🌿', 'Zioła'], ['#/vinegar', '🍶', 'Octy'], ['#/nature/animals', '🐾', 'Zwierzątka'], ['#/nature/wild', '🌳', 'Przyroda'], ['#/mushrooms', '🍄', 'Grzyby'], ['#/birds', '🐦', 'Ptaki'], ['#/garden', '🥕', 'Mój ogródek'], ['#/photos', '📸', 'Moje zdjęcia']].map(function (t) { return h('a', { href: t[0] }, h('span', {}, t[1]), t[2]); })),
       h('div', { cls: 'duo' }, [['#/moves', 'Butelki nad głowę', 1, 'Ćwiczenia dla lenia'], ['#/yoga', 'Drzewo', 2, 'Joga dla Boga']].map(function (t) { var pic = h('span', {}); pic.innerHTML = ZE.icon(t[1], t[2]); return h('a', { href: t[0] }, pic, t[3]); })),
       factCard(),
       h('div', { cls: 'card' }, h('b', {}, '📅 W tym miesiącu: '), ZE.months[new Date().getMonth()]),
@@ -641,14 +641,30 @@
     var set = SETS[id], all = ZE[set.list];
     var places = all.map(function (m) { return m[0]; }).filter(function (x, i, a) { return a.indexOf(x) === i; });
     var start = today() % all.length, daily = [0, 1, 2, 3, 4].map(function (k) { return (start + k * Math.floor(all.length / 5)) % all.length; });
-    var list = all.map(function (m, i) { return i; }).filter(function (i) { return place ? all[i][0] === place : daily.indexOf(i) >= 0; });
+    /* działy zwijane: karty powstają dopiero po otwarciu */
+    function cards(ix) { return ix.map(function (i) { return moveCard(set, i); }); }
+    var folds = [fold('⭐ Zestaw na dziś (5)', function () { return cards(daily); }, 'sec')].concat(places.map(function (x) {
+      var ix = all.map(function (m, i) { return i; }).filter(function (i) { return all[i][0] === x; });
+      var f = fold(x + ' (' + ix.length + ')', function () { return cards(ix); }, 'sec');
+      if (x === place) f.open = true;
+      return f;
+    }));
+    if (!place) folds[0].open = true;
+    var shelf = h('div', {}, folds), found = h('div', {});
+    function plain(t) { return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l'); }
+    var seek = h('input', { cls: 'inp', type: 'search', placeholder: '🔎 Szukaj, np. kark, plecy, krzesło', oninput: function () {
+      var q = plain(seek.value.trim()); stopAll(); found.innerHTML = ''; shelf.hidden = q.length > 1;
+      if (q.length < 2) return;
+      var ix = all.map(function (m, i) { return i; }).filter(function (i) { return plain(all[i][0] + ' ' + all[i][2] + ' ' + all[i][3]).indexOf(q) >= 0; });
+      found.appendChild(h('p', { cls: 'muted' }, ix.length ? 'Znalazłam: ' + ix.length + (ix.length > 20 ? ' (pokazuję 20, dopisz coś więcej)' : '') : 'Nic nie znalazłam. Spróbuj innego słowa.'));
+      cards(ix.slice(0, 20)).forEach(function (c) { found.appendChild(c); });
+    } });
     put(h('h1', {}, set.title), h('div', { cls: 'boost' }, BOOST[(today() + (id === 'yoga' ? 5 : 0)) % BOOST.length]),
       id === 'moves' ? [sarco(), h('h2', {}, 'Gotowe treningi'), h('div', { cls: 'programs' }, ZE.programs.map(function (p, n) { return h('a', { href: '#/training/' + n }, h('b', {}, p[0]), h('small', {}, p[1])); })), h('h2', {}, 'Pojedyncze ćwiczenia (' + ZE.moves.length + ')')] : null, h('p', {}, 'Dziś zrobione: ', h('b', {}, doneToday(set.key).length), ' · dni z rzędu: ', h('b', {}, streak(set.key))),
-      h('div', { cls: 'chips' }, [''].concat(places).map(function (x) { return h('button', { cls: x === place ? 'on' : '', onclick: function () { location.hash = '#/' + id + (x ? '/' + encodeURIComponent(x) : ''); } }, x || 'Zestaw na dziś'); })),
       h('div', { cls: 'row' }, h('a', { cls: 'btn', href: '#/mysets' }, '❤️ Moje zestawy'),
         h('button', { cls: 'btn ghost', onclick: function (e) { S.mute = !S.mute; save(); stopAll(); e.currentTarget.textContent = voiceLabel(); } }, voiceLabel())),
       voiceChoice(), ambientChoice(),
-      list.map(function (i) { return moveCard(set, i); }),
+      seek, found, shelf,
       h('div', { cls: 'card warn' }, 'Ćwicz spokojnie, bez bólu. Przy bólu, zawrotach głowy lub duszności przerwij. Jeśli masz kłopoty ze zdrowiem albo jesteś w ciąży, najpierw zapytaj lekarza.'));
   }
   /* sarkopenia: po co ćwiczyć siłowo + prosty test krzesła */
@@ -705,10 +721,12 @@
   function moves(place) { practice('moves', place); }
   function yoga(place) { practice('yoga', place); }
 
+  function photos(cat) { ZE.myPhotos({ h: h, put: put, toast: toast }, cat, location.hash.split('/')[3] || ''); }
+
   function route() {
     stopAll();
     var p = location.hash.slice(2).split('/'), r = p[0] || 'home', a = p[1] ? decodeURIComponent(p[1]) : '';
-    var pages = { home: home, search: search, taxon: taxon, scan: scan, settings: settings, doctor: doctor, plants: plants, care: care, mine: mine, add: add, herbs: herbs, mushrooms: mushrooms, birds: birds, garden: garden, vinegar: vinegar, nature: nature, org: org, moves: moves, yoga: yoga, training: training, mysets: mySets };
+    var pages = { home: home, search: search, taxon: taxon, scan: scan, settings: settings, doctor: doctor, plants: plants, care: care, mine: mine, add: add, herbs: herbs, mushrooms: mushrooms, birds: birds, garden: garden, vinegar: vinegar, nature: nature, org: org, moves: moves, yoga: yoga, training: training, mysets: mySets, photos: photos };
     (pages[r] || home)(a);
     [].forEach.call(document.querySelectorAll('.tabs a'), function (t) { t.classList.toggle('on', t.getAttribute('data-t') === r); });
     window.scrollTo(0, 0);

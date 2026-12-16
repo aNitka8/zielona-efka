@@ -1,5 +1,9 @@
 # Historia zmian
 
+## 0.26.0 – 2026-12-16
+- Ćwiczenia i joga: wyszukiwarka i zwijane działy.
+- Nowy folder „Moje zdjęcia”: Rośliny, Zwierzęta, Ze spacerów, Inne.
+
 ## 0.25.0 – 2026-12-16
 - Nowa nazwa: Eko Świat Efki (adres strony bez zmian).
 
