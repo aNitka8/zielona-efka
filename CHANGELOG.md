@@ -1,5 +1,8 @@
 # Historia zmian
 
+## 0.28.0 – 2026-12-16
+- Nazwa: Świat Eko Efki.
+
 ## 0.27.0 – 2026-12-16
 - Wyszukiwarka ćwiczeń i jogi działa też na głos (mikrofon).
 
