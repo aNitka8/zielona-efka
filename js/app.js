@@ -186,8 +186,8 @@
         });
       }).catch(function () { model = null; out.textContent = 'Nie udało się uruchomić rozpoznawania. Sprawdź internet.'; });
   }
-  /* adres pośrednika (folder posrednik/) – dzięki niemu nikt nie musi wpisywać klucza; pusty = jeszcze nie włączony */
-  var PROXY = '';
+  /* adres pośrednika (folder posrednik/) – dzięki niemu nikt nie musi wpisywać klucza; klucz trzyma Cloudflare, nie ma go w apce */
+  var PROXY = 'https://swiat-efki-zdjecia.aanita.workers.dev';
   function canRecognise() { return !!(S.key || PROXY); }
   /* własny klucz z Ustawień ma pierwszeństwo */
   function pnUrl(kind, query) { return S.key ? 'https://my-api.plantnet.org/v2/' + query + '&api-key=' + encodeURIComponent(S.key) : PROXY + '/' + kind; }
@@ -228,14 +228,15 @@
         .then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (d) {
           out.innerHTML = '';
           out.appendChild(h('h2', {}, 'Co to może być'));
-          (d.results || []).slice(0, 4).forEach(function (r) {
+          /* poniżej 30% to zgadywanie (np. korniki na fikusie) – lepiej nie straszyć */
+          (d.results || []).filter(function (r) { return r.score >= 0.3; }).slice(0, 4).forEach(function (r) {
             var name = r.description || r.label || r.name, pic = r.images && r.images[0], src = pic && pic.url && (pic.url.m || pic.url.s), more = h('p', {});
             var card = h('div', { cls: 'card' }, h('b', {}, name + (r.score ? ' – ' + Math.round(r.score * 100) + '%' : '')), src ? h('img', { cls: 'big', src: src, alt: name }) : null, src && pic.author ? h('p', { cls: 'muted' }, 'Zdjęcie przykładowe: ' + pic.author) : null, more,
               h('a', { cls: 'btn block', href: 'https://www.google.com/search?q=' + encodeURIComponent(name + ' roślina jak leczyć zwalczanie'), target: '_blank', rel: 'noopener' }, '💊 Jak to leczyć (internet)'));
             out.appendChild(card);
             wiki(name.split(' – ')[0]).then(function (w) { more.textContent = w.extract.split('\n==')[0].slice(0, 500) + '… (Wikipedia)'; }).catch(function () {});
           });
-          if (!out.querySelector('.card')) out.appendChild(h('div', { cls: 'card' }, 'Nie widzę na zdjęciu znanej choroby. Zrób ostre zdjęcie chorego liścia z bliska.'));
+          if (!out.querySelector('.card')) out.appendChild(h('div', { cls: 'card' }, 'Nie widzę na zdjęciu pewnej choroby. Zrób ostre zdjęcie chorego liścia z bliska albo zaznacz objawy poniżej.'));
         }).catch(function (s) { out.textContent = s === 404 ? 'Nie widzę na zdjęciu znanej mi choroby (ta usługa zna głównie rośliny uprawne). Zobacz objawy poniżej albo wyszukaj zdjęcie w internecie.' : s === 401 || s === 403 ? 'Klucz Pl@ntNet nie działa – sprawdź go w Ustawieniach.' : s === 429 ? 'Dzisiejszy darmowy limit się skończył.' : 'Nie udało się połączyć. Potrzebny jest internet.'; });
     }, 'image/jpeg', 0.9);
   }

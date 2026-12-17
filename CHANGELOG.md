@@ -1,5 +1,9 @@
 # Historia zmian
 
+## 0.38.0 – 2026-12-17
+- Rozpoznawanie roślin i chorób ze zdjęcia działa dla wszystkich, bez wpisywania klucza.
+- Niepewne podpowiedzi chorób (poniżej 30%) są ukryte.
+
 ## 0.37.0 – 2026-12-17
 - Przygotowany pośrednik (posrednik/), dzięki któremu rozpoznawanie ze zdjęcia będzie działać bez wpisywania klucza. Jeszcze nie włączony.
 
