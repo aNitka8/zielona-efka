@@ -216,7 +216,7 @@
       PROXY ? h('p', {}, h('b', {}, '✅ Działa od razu, nic nie musisz wpisywać. '), 'Własny klucz poniżej jest tylko dla chętnych.') : null,
       h('ol', {}, h('li', {}, 'Załóż darmowe konto na ', h('a', { href: 'https://my.plantnet.org/', target: '_blank', rel: 'noopener' }, 'my.plantnet.org'), '.'), h('li', {}, 'W ustawieniach klucza zaznacz „expose my API key” i dopisz domenę ' + location.origin), h('li', {}, 'Skopiuj klucz i wklej tutaj.')),
       inp, h('button', { cls: 'btn block', onclick: function () { S.key = inp.value.trim(); if (save()) toast('Zapisano'); } }, 'Zapisz klucz'),
-      h('p', { cls: 'muted' }, 'Klucz zostaje tylko w tym telefonie. Zdjęcie jest wysyłane do Pl@ntNet, gdy wybierzesz „To roślina”. Zwierzątka apka rozpoznaje sama w telefonie.')));
+      h('p', { cls: 'muted' }, 'Klucz zostaje tylko w tym telefonie. Zdjęcie rośliny jest wysyłane do Pl@ntNet (w Doktorze także do Cloudflare). Zwierzątka apka rozpoznaje sama w telefonie.')));
   }
   /* choroby ze zdjęcia: Pl@ntNet (darmowy klucz), a bez klucza – wyszukanie zdjęciem w Google */
   function diseases(canvas, out) {
@@ -295,7 +295,8 @@
         note.textContent = 'Na zdjęciu widzę: ' + seen + '. Porady są niżej. Popraw zaznaczenie, jeśli się mylę.';
       });
       var who = h('div', {}), ill = h('div', {}); online.innerHTML = ''; online.appendChild(who); online.appendChild(ill); if (canRecognise()) plantnet(c, who); diseases(c, ill);
-    }, 1000), view, online, note, h('h2', {}, 'Co widzisz na roślinie?'), h('p', { cls: 'muted' }, 'Dotknij objawu, a pokażę poradę.'), chips, out);
+    }, 1000), view, online, note, h('h2', {}, 'Co widzisz na roślinie?'), h('p', { cls: 'muted' }, 'Dotknij objawu, a pokażę poradę.'), chips, out,
+      h('p', { cls: 'muted' }, 'Zdjęcie z Doktora jest wysyłane do sprawdzenia do usług Pl@ntNet i Cloudflare. Ocena bywa błędna.'));
   }
 
   /* ===== Katalogi i moje rośliny ===== */

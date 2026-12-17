@@ -1,5 +1,8 @@
 # Historia zmian
 
+## 0.39.2 – 2026-12-17
+- Lepsze rozpoznawanie objawów na zdjęciu; informacja, dokąd trafia zdjęcie.
+
 ## 0.39.0 – 2026-12-17
 - Doktor roślin sam „ogląda” zdjęcie i zaznacza widoczne objawy (np. żółte liście).
 
