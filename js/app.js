@@ -186,12 +186,17 @@
         });
       }).catch(function () { model = null; out.textContent = 'Nie udało się uruchomić rozpoznawania. Sprawdź internet.'; });
   }
+  /* adres pośrednika (folder posrednik/) – dzięki niemu nikt nie musi wpisywać klucza; pusty = jeszcze nie włączony */
+  var PROXY = '';
+  function canRecognise() { return !!(S.key || PROXY); }
+  /* własny klucz z Ustawień ma pierwszeństwo */
+  function pnUrl(kind, query) { return S.key ? 'https://my-api.plantnet.org/v2/' + query + '&api-key=' + encodeURIComponent(S.key) : PROXY + '/' + kind; }
   function plantnet(canvas, out) {
-    if (!S.key) { out.textContent = ''; out.appendChild(h('div', { cls: 'card warn' }, 'Rozpoznawanie roślin wymaga darmowego klucza Pl@ntNet. Wpisz go w ', h('a', { href: '#/settings' }, 'Ustawieniach'), '.')); return; }
+    if (!canRecognise()) { out.textContent = ''; out.appendChild(h('div', { cls: 'card warn' }, 'Rozpoznawanie roślin wymaga darmowego klucza Pl@ntNet. Wpisz go w ', h('a', { href: '#/settings' }, 'Ustawieniach'), '.')); return; }
     out.textContent = 'Pytam Pl@ntNet…';
     canvas.toBlob(function (blob) {
       var f = new FormData(); f.append('organs', 'auto'); f.append('images', blob, 'foto.jpg');
-      fetch('https://my-api.plantnet.org/v2/identify/all?lang=pl&nb-results=5&api-key=' + encodeURIComponent(S.key), { method: 'POST', body: f })
+      fetch(pnUrl('identify', 'identify/all?lang=pl&nb-results=5'), { method: 'POST', body: f })
         .then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (d) {
           out.textContent = '';
           d.results.slice(0, 5).forEach(function (r) { var s = r.species, latin = s.scientificNameWithoutAuthor; out.appendChild(item('#/search/' + encodeURIComponent(latin), '🌿', (s.commonNames || [])[0] || latin, latin + ' – ' + Math.round(r.score * 100) + '%')); });
@@ -208,17 +213,18 @@
   function settings() {
     var inp = h('input', { cls: 'inp', value: S.key, placeholder: 'Klucz Pl@ntNet', autocomplete: 'off' });
     put(h('h1', {}, 'Ustawienia'), h('div', { cls: 'card' }, h('h2', {}, 'Rozpoznawanie roślin'),
+      PROXY ? h('p', {}, h('b', {}, '✅ Działa od razu, nic nie musisz wpisywać. '), 'Własny klucz poniżej jest tylko dla chętnych.') : null,
       h('ol', {}, h('li', {}, 'Załóż darmowe konto na ', h('a', { href: 'https://my.plantnet.org/', target: '_blank', rel: 'noopener' }, 'my.plantnet.org'), '.'), h('li', {}, 'W ustawieniach klucza zaznacz „expose my API key” i dopisz domenę ' + location.origin), h('li', {}, 'Skopiuj klucz i wklej tutaj.')),
       inp, h('button', { cls: 'btn block', onclick: function () { S.key = inp.value.trim(); if (save()) toast('Zapisano'); } }, 'Zapisz klucz'),
       h('p', { cls: 'muted' }, 'Klucz zostaje tylko w tym telefonie. Zdjęcie jest wysyłane do Pl@ntNet, gdy wybierzesz „To roślina”. Zwierzątka apka rozpoznaje sama w telefonie.')));
   }
   /* choroby ze zdjęcia: Pl@ntNet (darmowy klucz), a bez klucza – wyszukanie zdjęciem w Google */
   function diseases(canvas, out) {
-    if (!S.key) { out.innerHTML = ''; out.appendChild(h('div', { cls: 'card warn' }, 'Żeby apka sama rozpoznawała chorobę ze zdjęcia, potrzebny jest darmowy klucz Pl@ntNet – raz wpisany w ', h('a', { href: '#/settings' }, 'Ustawieniach'), '. Bez niego użyj przycisku „Wyszukaj to zdjęcie w internecie”.')); return; }
+    if (!canRecognise()) { out.innerHTML = ''; out.appendChild(h('div', { cls: 'card warn' }, 'Żeby apka sama rozpoznawała chorobę ze zdjęcia, potrzebny jest darmowy klucz Pl@ntNet – raz wpisany w ', h('a', { href: '#/settings' }, 'Ustawieniach'), '. Bez niego użyj przycisku „Wyszukaj to zdjęcie w internecie”.')); return; }
     out.textContent = 'Sprawdzam zdjęcie w internecie…';
     canvas.toBlob(function (blob) {
       var f = new FormData(); f.append('organs', 'auto'); f.append('images', blob, 'foto.jpg');
-      fetch('https://my-api.plantnet.org/v2/diseases/identify?lang=pl&nb-results=4&include-related-images=true&api-key=' + encodeURIComponent(S.key), { method: 'POST', body: f })
+      fetch(pnUrl('diseases', 'diseases/identify?lang=pl&nb-results=4&include-related-images=true'), { method: 'POST', body: f })
         .then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (d) {
           out.innerHTML = '';
           out.appendChild(h('h2', {}, 'Co to może być'));
@@ -270,7 +276,7 @@
       view.appendChild(h('button', { cls: 'btn block', onclick: function () { webSearch(c); } }, '🌐 Wyszukaj to zdjęcie w internecie'));
       /* objawy zaznacza tylko Efka – zgadywanie po kolorach myliło tło z chorobą */
       on = {}; note.textContent = 'Zaznacz poniżej, co widzisz na roślinie.'; draw();
-      var who = h('div', {}), ill = h('div', {}); online.innerHTML = ''; online.appendChild(who); online.appendChild(ill); if (S.key) plantnet(c, who); diseases(c, ill);
+      var who = h('div', {}), ill = h('div', {}); online.innerHTML = ''; online.appendChild(who); online.appendChild(ill); if (canRecognise()) plantnet(c, who); diseases(c, ill);
     }, 1000), view, online, note, h('h2', {}, 'Co widzisz na roślinie?'), h('p', { cls: 'muted' }, 'Dotknij objawu, a pokażę poradę.'), chips, out);
   }
 

@@ -1,5 +1,8 @@
 # Historia zmian
 
+## 0.37.0 – 2026-12-17
+- Przygotowany pośrednik (posrednik/), dzięki któremu rozpoznawanie ze zdjęcia będzie działać bez wpisywania klucza. Jeszcze nie włączony.
+
 ## 0.36.0 – 2026-12-17
 - Dziennik Efki: wpisy z datą, buźką nastroju i dyktowaniem, można poprawiać i usuwać.
 - Codzienne przypomnienie: do kalendarza w telefonie oraz kartka w apce.
