@@ -1,5 +1,8 @@
 # Historia zmian
 
+## 0.39.0 – 2026-12-17
+- Doktor roślin sam „ogląda” zdjęcie i zaznacza widoczne objawy (np. żółte liście).
+
 ## 0.38.0 – 2026-12-17
 - Rozpoznawanie roślin i chorób ze zdjęcia działa dla wszystkich, bez wpisywania klucza.
 - Niepewne podpowiedzi chorób (poniżej 30%) są ukryte.

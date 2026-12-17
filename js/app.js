@@ -240,6 +240,15 @@
         }).catch(function (s) { out.textContent = s === 404 ? 'Nie widzę na zdjęciu znanej mi choroby (ta usługa zna głównie rośliny uprawne). Zobacz objawy poniżej albo wyszukaj zdjęcie w internecie.' : s === 401 || s === 403 ? 'Klucz Pl@ntNet nie działa – sprawdź go w Ustawieniach.' : s === 429 ? 'Dzisiejszy darmowy limit się skończył.' : 'Nie udało się połączyć. Potrzebny jest internet.'; });
     }, 'image/jpeg', 0.9);
   }
+  /* objawy widoczne na zdjęciu (model przez pośrednika); zwraca klucze z ZE.problems */
+  function look(canvas, done) {
+    canvas.toBlob(function (blob) {
+      var f = new FormData(); f.append('images', blob, 'foto.jpg');
+      fetch(PROXY + '/look', { method: 'POST', body: f })
+        .then(function (r) { if (!r.ok) throw r.status; return r.json(); })
+        .then(function (d) { done(d.objawy || []); }).catch(function () { done(null); });
+    }, 'image/jpeg', 0.85);
+  }
   /* telefon: „Udostępnij” zdjęcie do Obiektywu Google; komputer: otwiera Obiektyw */
   function webSearch(canvas) {
     canvas.toBlob(function (blob) {
@@ -249,6 +258,7 @@
       window.open('https://lens.google.com/', '_blank', 'noopener'); toast('Zdjęcie zapisane – dodaj je w Obiektywie Google.');
     }, 'image/jpeg', 0.9);
   }
+  var shots = 0;
   function doctor() {
     var on = {}, out = h('div', {}), view = h('div', {}), note = h('p', { cls: 'muted' }), online = h('div', {});
     /* przyciski w grupach, żeby łatwiej było znaleźć objaw */
@@ -272,11 +282,18 @@
       });
       if (out.firstChild) out.appendChild(h('div', { cls: 'card' }, h('h2', {}, '🌱 Jak odbudować roślinę'), h('ol', {}, ['Odstaw ją od innych roślin na 2 tygodnie.', 'Obetnij czystymi nożyczkami to, co zgniłe lub mocno chore. Nie wyrzucaj na kompost.', 'Postaw w jasnym miejscu bez ostrego słońca i przeciągu.', 'Podlewaj dopiero, gdy ziemia przeschnie. Nie nawoź, dopóki nie pojawi się nowy listek.', 'Obejrzyj co kilka dni i zrób zdjęcie, żeby porównać.', 'Gdy się nie da uratować – zetnij zdrowy pęd i ukorzeń go w wodzie (kaktus: obeschnięty odrost w suchej ziemi).'].map(function (t) { return h('li', {}, t); }))));
     }
-    put(h('h1', {}, 'Doktor roślin 🩺'), h('p', { cls: 'muted' }, 'Zrób zdjęcie chorego liścia z bliska – poszukam, co mu dolega.'), picker(function (c) {
+    put(h('h1', {}, 'Doktor roślin 🩺'), h('p', { cls: 'muted' }, 'Zrób zdjęcie rośliny lub chorego liścia – poszukam, co jej dolega.'), picker(function (c) {
       view.innerHTML = ''; view.appendChild(h('img', { cls: 'big', src: c.toDataURL('image/jpeg', 0.85), alt: 'Chora roślina' }));
       view.appendChild(h('button', { cls: 'btn block', onclick: function () { webSearch(c); } }, '🌐 Wyszukaj to zdjęcie w internecie'));
-      /* objawy zaznacza tylko Efka – zgadywanie po kolorach myliło tło z chorobą */
-      on = {}; note.textContent = 'Zaznacz poniżej, co widzisz na roślinie.'; draw();
+      on = {}; draw();
+      var mine = ++shots; note.textContent = 'Oglądam zdjęcie…';
+      look(c, function (keys) {
+        if (mine !== shots) return; /* w międzyczasie wybrano inne zdjęcie */
+        if (!keys || !keys.length) { note.textContent = (keys ? 'Nie widzę wyraźnych objawów. ' : 'Nie udało się obejrzeć zdjęcia. ') + 'Zaznacz poniżej, co widzisz na roślinie.'; return; }
+        keys.forEach(function (k) { on[k] = true; }); draw();
+        var seen = ZE.problems.filter(function (p) { return keys.indexOf(p[0]) >= 0; }).map(function (p) { return p[1]; }).join(', ');
+        note.textContent = 'Na zdjęciu widzę: ' + seen + '. Porady są niżej. Popraw zaznaczenie, jeśli się mylę.';
+      });
       var who = h('div', {}), ill = h('div', {}); online.innerHTML = ''; online.appendChild(who); online.appendChild(ill); if (canRecognise()) plantnet(c, who); diseases(c, ill);
     }, 1000), view, online, note, h('h2', {}, 'Co widzisz na roślinie?'), h('p', { cls: 'muted' }, 'Dotknij objawu, a pokażę poradę.'), chips, out);
   }
