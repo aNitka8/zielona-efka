@@ -1,5 +1,8 @@
 # Historia zmian
 
+## 0.40.0 – 2026-12-17
+- Tłumacz na pierwszej stronie: mówienie (polski ↔ angielski) i tłumaczenie ze zdjęcia.
+
 ## 0.39.2 – 2026-12-17
 - Lepsze rozpoznawanie objawów na zdjęciu; informacja, dokąd trafia zdjęcie.
 
