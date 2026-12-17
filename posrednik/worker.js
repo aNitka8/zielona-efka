@@ -59,7 +59,7 @@ const FORMAT = 'Output plain lines only, no markdown. First line: LANG|<ISO 639-
   'Tags: only from this list: ' + TAGS.join(', ') + '. Give every tag for something the food or ingredient contains or usually contains (bread, pasta, breaded dishes, soy sauce, beer: gluten; ' +
   'shellfish and seafood: ryby; peanuts: orzechy). Leave the last field empty if none or if it is not food.';
 
-const TARGETS = { pl: 'Polish', en: 'English', de: 'German', ru: 'Russian', zh: 'Chinese (Simplified)', ka: 'Georgian', hy: 'Armenian', uk: 'Ukrainian', fr: 'French', it: 'Italian' };
+const TARGETS = { pl: 'Polish', en: 'English', de: 'German', ru: 'Russian', zh: 'Chinese (Simplified)', ka: 'Georgian', hy: 'Armenian', uk: 'Ukrainian', fr: 'French', it: 'Italian', hr: 'Croatian' };
 
 async function read(form, env) {
   const photo = form.get('images'), typed = String(form.get('text') || '').trim().slice(0, 1000), code = String(form.get('to') || 'pl'), to = TARGETS[code] || 'Polish';
